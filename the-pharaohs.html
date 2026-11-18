@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Pharaohs: What We Know, What We Guess</title>
+<style>
+:root{
+  --bg:#f0e2c2;--panel:#f8efd9;--panel2:#ecdcb6;--ink:#33230f;--mut:#7a6445;--line:#d2b97f;
+  --gold:#b5842a;--gold2:#e2bb5c;--lapis:#23507c;--turq:#1f7a6c;--carn:#a5432c;--plum:#6b4a7a;--ochre:#b5701a;
+  --serif:Georgia,"Palatino Linotype",Palatino,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.6;
+ background-image:repeating-linear-gradient(0deg,rgba(120,90,40,.045) 0 1px,transparent 1px 5px),repeating-linear-gradient(90deg,rgba(120,90,40,.03) 0 1px,transparent 1px 7px)}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px 80px}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{font-family:var(--serif);margin:0;font-weight:700}
+/* hero */
+.hero{position:relative;margin:0 -16px;overflow:hidden;background:#2a1a0b}
+.hero svg{display:block;width:100%;height:auto}
+.hero .ttl{position:absolute;left:0;right:0;top:5%;text-align:center;color:#fbeecb;padding:0 14px}
+.hero .ttl small{font-family:var(--serif);letter-spacing:.34em;font-size:11px;color:var(--gold2);text-transform:uppercase}
+.hero h1{font-size:clamp(34px,10vw,58px);letter-spacing:.06em;text-shadow:0 2px 18px rgba(0,0,0,.55);line-height:1.05;margin-top:4px}
+.hero .ttl p{margin:8px auto 0;max-width:420px;font-size:14.5px;color:#f1dfb2;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+@keyframes tw{50%{opacity:.15}}
+@keyframes rise{from{transform:translateY(26px)}to{transform:none}}
+@keyframes shim{to{stroke-dashoffset:-40}}
+@keyframes sail{from{transform:translateX(0)}to{transform:translateX(60px)}}
+@keyframes pulse{0%{r:7;opacity:.7}100%{r:17;opacity:0}}
+.star{animation:tw 3s ease-in-out infinite}
+.sun{animation:rise 5s ease-out both}
+.shim{stroke-dasharray:14 26;animation:shim 3s linear infinite}
+.boat{animation:sail 40s linear infinite alternate}
+/* nav */
+nav{position:sticky;top:0;z-index:10;margin:0 -16px;background:rgba(51,35,15,.96);display:flex;gap:6px;overflow-x:auto;padding:8px 12px;scrollbar-width:none;border-bottom:2px solid var(--gold)}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;color:#f1dfb2;text-decoration:none;font-size:12.5px;letter-spacing:.06em;padding:6px 11px;border:1px solid rgba(226,187,92,.4);border-radius:999px;font-family:var(--serif)}
+/* sections */
+.sec{padding-top:38px}
+.sh{text-align:center;margin-bottom:14px}
+.sh small{font-family:var(--serif);letter-spacing:.3em;font-size:11px;color:var(--gold);text-transform:uppercase}
+.sh h2{font-size:27px;letter-spacing:.03em;line-height:1.2}
+.sh svg{width:170px;height:16px;margin-top:6px}
+p.lead{margin:0 0 14px;color:#4a3519}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;box-shadow:0 1px 0 #fff8e6 inset,0 6px 18px rgba(90,60,20,.08)}
+.cart{display:inline-block;border:2px solid var(--gold);border-radius:999px;padding:2px 14px;position:relative;font-family:var(--serif)}
+/* badges */
+.b{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:2px 8px;border-radius:4px;color:#fff;vertical-align:middle;white-space:nowrap}
+.b.C{background:var(--turq)}.b.L{background:var(--lapis)}.b.H{background:var(--ochre)}.b.F{background:var(--carn)}.b.Q{background:var(--plum)}
+.legend{display:grid;gap:8px}
+.legend div{display:grid;grid-template-columns:104px 1fr;gap:10px;align-items:start;font-size:14.5px}
+/* numbers */
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:620px){.nums{grid-template-columns:repeat(4,1fr)}}
+.num{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:8px;padding:12px 10px;text-align:center}
+.num b{display:block;font-family:var(--serif);font-size:30px;color:var(--carn);line-height:1.1}
+.num span{font-size:13px;color:var(--mut);line-height:1.3;display:block;margin-top:4px}
+.callout{border-left:4px solid var(--gold);background:var(--panel2);padding:10px 12px;border-radius:0 8px 8px 0;margin-top:12px;font-size:15px}
+/* timeline */
+.ribbon{display:flex;overflow-x:auto;gap:3px;padding:4px 0 10px;scrollbar-width:thin}
+.per{flex:none;border:0;border-radius:6px;color:#fff;padding:9px 6px 8px;text-align:center;font-family:var(--serif);font-size:12.5px;line-height:1.2;opacity:.62;min-height:62px;transition:opacity .2s,transform .2s}
+.per small{display:block;font-family:var(--sans);font-size:10px;opacity:.9;margin-top:3px}
+.per.on{opacity:1;transform:translateY(-3px);box-shadow:0 5px 0 var(--gold2)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 11px;font-size:12.5px;color:var(--mut)}
+.chip.on{background:var(--ink);color:#f8efd9;border-color:var(--ink)}
+.ev{border-left:3px solid var(--line);margin-left:6px;padding:0 0 4px 14px;position:relative}
+.ev:before{content:"";position:absolute;left:-8px;top:14px;width:11px;height:11px;border-radius:50%;background:var(--gold);border:2px solid var(--bg)}
+.ev button{display:block;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 11px;margin-bottom:8px}
+.ev .yr{font-family:var(--serif);font-size:12.5px;color:var(--carn);letter-spacing:.04em}
+.ev h3{font-size:16px;font-family:var(--sans);font-weight:650;display:inline}
+.ev p{margin:6px 0 2px;font-size:15px;display:none}
+.ev button.open p{display:block}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:left;display:flex;flex-direction:column;gap:4px}
+.card:active{background:var(--panel2)}
+.card h3{font-size:16px}
+.card small{color:var(--mut);font-size:12.5px;line-height:1.3}
+.card svg.bust{width:100%;height:auto;max-height:120px}
+.card .ph{aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:#e3d1a4;display:grid;place-items:center}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph svg{width:44%;opacity:.55}
+/* scenes */
+.scene{position:relative;border-radius:10px;overflow:hidden;border:2px solid var(--gold);background:#e9d5a3}
+.scene svg{display:block;width:100%;height:auto}
+.hs{cursor:pointer}
+.hs .ring{fill:none;stroke:#fff3c9;stroke-width:2;animation:pulse 2.2s ease-out infinite}
+.hs circle.dot{fill:var(--carn);stroke:#fff3c9;stroke-width:2}
+.hs.seen circle.dot{fill:var(--turq)}
+.hs text{fill:#fff;font:700 10px var(--sans);text-anchor:middle;pointer-events:none}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.tabs button{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px;font-family:var(--serif);font-size:14px}
+.tabs button.on{background:var(--ink);color:#f8efd9;border-color:var(--ink)}
+.hint{font-size:13px;color:var(--mut);text-align:center;margin:8px 0 0}
+/* theories */
+.th{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin-bottom:10px;overflow:hidden}
+.th>button{width:100%;display:grid;grid-template-columns:74px 1fr;gap:10px;align-items:center;text-align:left;background:none;border:0;padding:10px}
+.th svg.mini{width:74px;height:54px}
+.th h3{font-size:16.5px;font-family:var(--sans);font-weight:650}
+.th .body{display:none;padding:0 12px 12px;font-size:15px}
+.th.open .body{display:block}
+.th .body p{margin:6px 0}
+.pc{display:grid;gap:6px;margin-top:6px}
+.pc div{padding:7px 9px;border-radius:6px;font-size:14.5px}
+.pro{background:rgba(31,122,108,.11);border-left:3px solid var(--turq)}
+.con{background:rgba(165,67,44,.09);border-left:3px solid var(--carn)}
+/* calc */
+.calc label{display:grid;grid-template-columns:1fr auto;font-size:14px;margin-top:8px}
+.calc input{grid-column:1/3;width:100%;accent-color:var(--gold)}
+.calc .out{text-align:center;margin-top:12px;font-family:var(--serif)}
+.calc .out b{font-size:34px;color:var(--carn);display:block;line-height:1.1}
+/* tech */
+.tech{display:grid;gap:8px}
+@media(min-width:620px){.tech{grid-template-columns:1fr 1fr}}
+.tk{display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:left;width:100%}
+.tk svg{width:38px;height:38px;stroke:var(--gold);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tk h3{font-size:15.5px;font-family:var(--sans);font-weight:650}
+.tk p{margin:3px 0 0;font-size:14.5px;display:none}
+.tk.open p{display:block}
+.tk small{color:var(--mut);font-size:13px}
+/* questions */
+.q{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--plum);border-radius:8px;padding:11px 12px;margin-bottom:9px;width:100%;text-align:left;display:block}
+.q h3{font-size:16.5px}
+.q p{margin:6px 0 0;font-size:15px;display:none}
+.q.open p{display:block}
+/* sheet */
+#veil{position:fixed;inset:0;background:rgba(40,25,8,.55);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+#veil.on{opacity:1;pointer-events:auto}
+#sheet{position:fixed;left:0;right:0;bottom:0;max-height:86vh;background:var(--panel);border-top:4px solid var(--gold);border-radius:16px 16px 0 0;transform:translateY(103%);transition:transform .26s ease;z-index:21;display:flex;flex-direction:column;max-width:780px;margin:0 auto;box-shadow:0 -10px 30px rgba(40,25,8,.3)}
+#sheet.on{transform:none}
+.shd{display:flex;gap:10px;padding:14px 16px 6px;align-items:flex-start}
+.shd h3{flex:1;font-size:21px;line-height:1.2}
+.x{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);font-size:17px}
+.sbd{overflow-y:auto;padding:0 16px 14px;-webkit-overflow-scrolling:touch}
+.sbd p{margin:8px 0;font-size:15.5px}
+.sbd .ph{aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:#e3d1a4;display:grid;place-items:center;margin:6px 0}
+.sbd .cred{font-size:12px;color:var(--mut)}
+.sbd a{color:var(--lapis)}
+.kv{font-family:var(--serif);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-top:10px}
+.sft{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.sft button{background:var(--ink);color:#f8efd9;border:0;border-radius:8px;padding:11px;font-family:var(--serif);font-size:14px}
+footer{margin-top:34px;font-size:13px;color:var(--mut);border-top:1px solid var(--line);padding-top:14px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hero">
+<svg viewBox="0 0 400 300" role="img" aria-label="The three pyramids of Giza at sunrise beside the Nile">
+ <defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1026"/><stop offset=".45" stop-color="#6b3320"/><stop offset=".72" stop-color="#d58a2e"/><stop offset="1" stop-color="#f6d27a"/></linearGradient>
+  <radialGradient id="sg"><stop offset="0" stop-color="#fff6cf"/><stop offset=".35" stop-color="#ffd76a"/><stop offset="1" stop-color="#ffb23a" stop-opacity="0"/></radialGradient>
+  <linearGradient id="lit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e7b65a"/><stop offset="1" stop-color="#9a6426"/></linearGradient>
+  <linearGradient id="shd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b4218"/><stop offset="1" stop-color="#2e1a09"/></linearGradient>
+  <linearGradient id="nile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9a94a"/><stop offset="1" stop-color="#5b3a1c"/></linearGradient>
+ </defs>
+ <rect width="400" height="300" fill="url(#sky)"/>
+ <g fill="#fff3c9" id="stars"></g>
+ <g class="sun"><circle cx="205" cy="196" r="92" fill="url(#sg)"/><circle cx="205" cy="196" r="26" fill="#fff3c0"/>
+  <g stroke="#ffe08a" stroke-width="1.2" opacity=".55" id="rays"></g></g>
+ <!-- far dunes -->
+ <path d="M0 214 Q90 196 190 210 T400 204 V300 H0z" fill="#8a5a22"/>
+ <!-- pyramids -->
+ <g>
+  <path d="M258 214 L330 96 L352 214z" fill="url(#lit)"/><path d="M330 96 L352 214 L400 208z" fill="url(#shd)"/>
+  <path d="M112 216 L196 84 L226 216z" fill="url(#lit)"/><path d="M196 84 L226 216 L286 208z" fill="url(#shd)"/>
+  <path d="M179 111 L196 84 L202 111 L198 109 L193 113 L187 109z" fill="#f6dca0"/><path d="M196 84 L202 111 L214 110z" fill="#8f6a3a"/>
+  <path d="M30 218 L78 146 L96 218z" fill="url(#lit)"/><path d="M78 146 L96 218 L130 213z" fill="url(#shd)"/>
+  <g stroke="#5a3814" stroke-width=".5" opacity=".35" id="courses"></g>
+ </g>
+ <!-- nile & foreground -->
+ <path d="M0 232 Q120 220 220 232 T400 226 V262 H0z" fill="url(#nile)"/>
+ <g stroke="#fff0b8" stroke-width="1.4" opacity=".7"><path class="shim" d="M150 240 H260"/><path class="shim" d="M170 248 H250" style="animation-delay:-1s"/><path class="shim" d="M185 255 H235" style="animation-delay:-2s"/></g>
+ <g class="boat" fill="#2a1708"><path d="M40 240 q14 8 34 0 l-4 5 h-26z"/><path d="M56 240 V222 l12 14z"/></g>
+ <path d="M0 258 Q110 246 210 260 T400 252 V300 H0z" fill="#3a2410"/>
+ <g fill="#24150a" stroke="#24150a">
+  <path d="M30 262 q2-26 0-44" fill="none" stroke-width="3"/><path d="M30 218 q-16-6-22 6 q12-8 22-4 q-10-12-24-10 q16-6 24 6 q2-16 16-18 q-10 8-14 20 q12-10 24-4 q-14-2-22 8z"/>
+  <path d="M366 264 q-3-22 2-38" fill="none" stroke-width="3"/><path d="M368 226 q-14-8-22 2 q12-6 22 0 q-8-12-20-12 q14-4 22 8 q4-14 18-14 q-10 6-14 18 q12-8 22 0 q-14-4-22 4z"/>
+ </g>
+</svg>
+<div class="ttl"><small>Three thousand years on the Nile</small><h1>THE PHARAOHS</h1><p>What the evidence proves, what scholars infer, and what nobody knows yet.</p></div>
+</div>
+
+<nav>
+ <a href="#read">How to read</a><a href="#time">Timeline</a><a href="#kings">Pharaohs</a><a href="#giza">Giza</a><a href="#build">How built</a><a href="#sphinx">Sphinx</a><a href="#tech">Technology</a><a href="#museum">Museum</a><a href="#alt">Aliens?</a><a href="#qs">Big questions</a>
+</nav>
+
+<section class="sec" id="read">
+ <div class="sh"><small>Before you start</small><h2>Four kinds of knowing</h2><svg viewBox="0 0 170 16"><use href="#div"/></svg></div>
+ <p class="lead">Almost everything here carries one of these tags. Egypt is unusual: its people wrote things down, labelled their buildings, and left their rubbish, bakeries and bones behind. So a surprising amount is solid. The gaps are real too, and they are marked.</p>
+ <div class="panel legend">
+  <div><span class="b C">Confirmed</span><span>Physical evidence or contemporary writing, accepted across the field.</span></div>
+  <div><span class="b L">Likely</span><span>No single proof, but several lines of evidence point the same way.</span></div>
+  <div><span class="b H">Hypothesis</span><span>A serious proposal that specialists still argue about.</span></div>
+  <div><span class="b F">No evidence</span><span>Popular claims that the physical record does not support.</span></div>
+  <div><span class="b Q">Open</span><span>We do not know.</span></div>
+ </div>
+ <div class="nums" style="margin-top:14px" id="nums"></div>
+ <div class="callout"><b>How many pharaohs?</b> There is no exact count. About <b>170</b> is the usual figure, arranged in roughly <b>30 dynasties</b>. The number shifts depending on whether you count co-rulers, rival kings ruling different halves of the country at once, and foreign conquerors. The dynasty system itself comes from Manetho, an Egyptian priest writing in Greek around 280 BC, more than 2,700 years after the first king. <span class="b L">Likely</span></div>
+ <div class="callout"><b>A sense of scale.</b> Cleopatra lived closer in time to the Moon landing than to the building of the Great Pyramid. When she was born, that pyramid was already about 2,500 years old. <span class="b C">Confirmed</span></div>
+</section>
+
+<section class="sec" id="time">
+ <div class="sh"><small>Part one</small><h2>The timeline</h2><svg viewBox="0 0 170 16"><use href="#div"/></svg></div>
+ <p class="lead">Ten ages. Bar widths follow their real length. The three "kingdoms" were centuries of unity; the "intermediate periods" between them were times when the country split. Pick an age, then open any event.</p>
+ <div class="ribbon" id="ribbon"></div>
+ <div class="panel" id="perinfo"></div>
+ <div class="chips" id="evchips"></div>
+ <div id="events"></div>
+ <p class="hint">Dates before about 690 BC are estimates and can shift by decades between scholars.</p>
+</section>
+
+<section class="sec" id="kings">
+ <div class="sh"><small>Part two</small><h2>Seventeen who mattered</h2><svg viewBox="0 0 170 16"><use href="#div"/></svg></div>
+ <p class="lead">Each bust wears the crown that king is best known for. Tap for what is established and what is argued over.</p>
+ <div class="grid" id="kgrid"></div>
+ <div class="panel" style="margin-top:12px;font-size:14.5px"><b>Reading the crowns.</b> <span class="cart">White</span> Upper Egypt, the southern valley. <span class="cart">Red</span> Lower Egypt, the delta. <span class="cart">Double</span> both together, the united country. <span class="cart">Nemes</span> the striped headcloth of Tutankhamun's mask. <span class="cart">Blue</span> the war crown of the New Kingdom.</div>
+</section>
+
+<section class="sec" id="giza">
+ <div class="sh"><small>Part three</small><h2>The Giza plateau</h2><svg viewBox="0 0 170 16"><use href="#div"/></svg></div>
+ <p class="lead">Three pyramids, three kings, about seventy years. Tap the numbered points. Then switch to the cut-away to go inside the Great Pyramid.</p>
+ <div class="tabs"><button class="on" data-v="plat">The plateau</button><button data-v="in">Inside Khufu's pyramid</button></div>
+ <div class="scene" id="sc-plat"></div>
+ <div class="scene" id="sc-in" hidden></div>
+ <p class="hint" id="gzhint"></p>
+</section>
+
+<section class="sec" id="build">
+ <div class="sh"><small>Part four</small><h2>How did they raise it?</h2><svg viewBox="0 0 170 16"><use href="#div"/></svg></div>
+ <p class="lead">We know who, when, with what tools and with what stone. The part still argued over is narrow: how blocks reached the upper two thirds. The likely answer is a mix of the methods below, changing as the building rose.</p>
+ <div id="theories"></div>
+ <div class="panel calc">
+  <h3 style="font-size:18px">Do the arithmetic yourself</h3>
+  <p style="margin:4px 0 0;font-size:14.5px;color:var(--mut)">About 2.3 million blocks. Change the assumptions and see the pace it demands.</p>
+  <label><span>Years of building</span><b id="vy"></b><input type="range" id="sy" min="10" max="30" value="23"></label>
+  <label><span>Working days per year</span><b id="vd"></b><input type="range" id="sd" min="200" max="365" value="320"></label>
+  <label><span>Daylight hours worked</span><b id="vh"></b><input type="range" id="sh" min="6" max="13" value="10"></label>
+  <div class="out"><span>One block set every</span><b id="rate"></b><span id="perday"></span></div>
+  <p style="font-size:14px;margin:10px 0 0">It sounds impossible until you remember many gangs worked at once, and that a pyramid is mostly bottom: <b>half of all the stone sits in the lowest 30 metres</b>, where a short, gentle ramp is enough. <span class="b C">Confirmed</span> <span style="color:var(--mut)">(that part is plain geometry)</span></p>
+ </div>
+</section>
+
+<section class="sec" id="sphinx">
+ <div class="sh"><small>Part five</small><h2>The lion with a king's face</h2><svg viewBox="0 0 170 16"><use href="#div"/></svg></div>
+ <p class="lead">73 metres long, 20 high, cut from a single outcrop of bedrock. It is the largest statue of the ancient world and it carries no inscription from the people who made it. Tap the points.</p>
+ <div class="scene" id="sc-sph"></div>
+</section>
+
+<section class="sec" id="tech">
+ <div class="sh"><small>Part six</small><h2>What they worked out</h2><svg viewBox="0 0 170 16"><use href="#div"/></svg></div>
+ <p class="lead">No iron, no pulleys, no wheels for heavy haulage in the pyramid age. What they had was copper, stone, rope, wood, water, mathematics and an administration that could feed thousands of people far from home. Tap a row to open it.</p>
+ <div class="chips" id="tchips"></div>
+ <div class="tech" id="techlist"></div>
+</section>
+
+<section class="sec" id="museum">
+ <div class="sh"><small>Part seven</small><h2>The evidence you can go and see</h2><svg viewBox="0 0 170 16"><use href="#div"/></svg></div>
+ <p class="lead">Much of what is "confirmed" above rests on these objects. Photographs load from Wikipedia when you have a connection.</p>
+ <div class="grid" id="mgrid"></div>
+ <p class="hint" id="phnote"></p>
+</section>
+
+<section class="sec" id="alt">
+ <div class="sh"><small>Part eight</small><h2>Aliens, lost civilisations and power plants</h2><svg viewBox="0 0 170 16"><use href="#div"/></svg></div>
+ <p class="lead">These ideas are popular, so they deserve a straight hearing: the claim, why it appeals, and what the ground actually shows.</p>
+ <div id="altlist"></div>
+ <div class="callout"><b>The strongest answer to all of them</b> is that we can watch the Egyptians learning. A step pyramid first. Then one at Meidum whose outer casing collapsed. Then one at Dahshur that changes angle halfway up because it was cracking. Then the first clean one. Then Giza. A visitor with advanced machines would not need a century of mistakes. <span class="b C">Confirmed</span></div>
+</section>
+
+<section class="sec" id="qs">
+ <div class="sh"><small>Part nine</small><h2>The big questions</h2><svg viewBox="0 0 170 16"><use href="#div"/></svg></div>
+ <p class="lead">What is still open, stated as plainly as possible. Tap each for where the argument stands.</p>
+ <div id="qlist"></div>
+</section>
+
+<footer>
+ <p><b>Where this comes from.</b> Mark Lehner and Zahi Hawass on the Giza workers' town and tombs; Pierre Tallet on the Wadi al-Jarf papyri; the ScanPyramids muon surveys (2017, 2023); the Amsterdam wet-sand experiments (2014); the Hatnub quarry ramp (2018); the Ahramat Nile branch study (2024); and standard reference chronologies. Dates follow the widely used Oxford chronology and are approximate before the 7th century BC.</p>
+ <p>Written from memory, not checked against sources today. Museum locations in Cairo are changing as collections move to the Grand Egyptian Museum. The drawings are illustrations, not surveys.</p>
+</footer>
+</div>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+ <g id="div" fill="none" stroke="#b5842a" stroke-width="1.3"><path d="M0 8H62M108 8H170"/><path d="M85 2c-6 5-6 9 0 12c6-3 6-7 0-12z" fill="#e2bb5c"/><path d="M74 6c0 5 4 8 11 8M96 6c0 5-4 8-11 8"/><circle cx="66" cy="8" r="1.6" fill="#b5842a"/><circle cx="104" cy="8" r="1.6" fill="#b5842a"/></g>
+</defs></svg>
+
+<div id="veil"></div>
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="st">
+ <div class="shd"><h3 id="st"></h3><button class="x" id="sx" aria-label="Close">✕</button></div>
+ <div class="sbd" id="sb"></div>
+ <div class="sft"><button id="prev">‹ Previous</button><button id="next">Next ›</button></div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const ST={C:'Confirmed',L:'Likely',H:'Hypothesis',F:'No evidence',Q:'Open'};
+const badge=s=>`<span class="b ${s}">${ST[s]}</span>`;
+
+/* hero decoration */
+(()=>{let s='',r='',c='';
+ for(let i=0;i<46;i++){const x=(i*83.7)%400,y=(i*37.3)%120,z=(i%3)*.4+.5;s+=`<circle class="star" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${z}" style="animation-delay:-${(i%7)*.45}s"/>`}
+ for(let i=0;i<18;i++){const a=Math.PI+(i/17)*Math.PI;r+=`<path d="M${205+34*Math.cos(a)} ${196+34*Math.sin(a)}L${205+150*Math.cos(a)} ${196+150*Math.sin(a)}"/>`}
+ for(let k=1;k<9;k++){const t=k/9;c+=`<path d="M${112+84*t} ${216-132*t}L${226-30*t} ${216-132*t}"/><path d="M${258+72*t} ${214-118*t}L${352-22*t} ${214-118*t}"/>`}
+ $('#stars').innerHTML=s;$('#rays').innerHTML=r;$('#courses').innerHTML=c})();
+
+/* numbers */
+[['~3,000','years of pharaonic rule, from about 3100 BC to 30 BC'],['~170','pharaohs, in about 30 dynasties'],['118+','pyramids identified in Egypt'],['146.6 m','original height of the Great Pyramid, the tallest building on Earth for about 3,800 years']]
+.forEach(n=>{const d=el('div','num');d.innerHTML=`<b>${n[0]}</b><span>${n[1]}</span>`;$('#nums').appendChild(d)});
+
+/* ---------- generic sheet ---------- */
+let SL=[],SI=0,lastF=null;
+function sheet(list,i){SL=list;SI=i;const d=list[i];
+ if(!$('#sheet').classList.contains('on'))lastF=document.activeElement;
+ $('#st').textContent=d.t;$('#sb').innerHTML=(d.s?`<p style="margin-top:0">${badge(d.s)} ${d.sub?`<span style="color:var(--mut);font-size:14px">${d.sub}</span>`:''}</p>`:'')+d.h;
+ $('#sb').scrollTop=0;$('#sheet').classList.add('on');$('#veil').classList.add('on');
+ $('.sft').style.display=list.length>1?'grid':'none';
+ if(d.wiki)loadPhoto(d.wiki,$('#sb .ph'),$('#sb .cred'));
+ if(d.on)d.on();$('#sx').focus({preventScroll:true})}
+function closeS(){$('#sheet').classList.remove('on');$('#veil').classList.remove('on');if(lastF)lastF.focus({preventScroll:true})}
+$('#sx').onclick=closeS;$('#veil').onclick=closeS;
+$('#prev').onclick=()=>sheet(SL,(SI-1+SL.length)%SL.length);$('#next').onclick=()=>sheet(SL,(SI+1)%SL.length);
+document.addEventListener('keydown',e=>{if(!$('#sheet').classList.contains('on'))return;if(e.key=='Escape')closeS();if(e.key=='ArrowRight')$('#next').click();if(e.key=='ArrowLeft')$('#prev').click()});
+
+/* ---------- timeline ---------- */
+const P=[
+{n:'Before the kings',d:'c. 5000–3100 BC',y:500,c:'#8a6a3a',b:`Farming villages along the Nile grow into rival chiefdoms. The river floods every summer, leaves black silt, and makes a strip of desert into the richest farmland of the ancient world. Everything later depends on that flood.`,
+ e:[['c. 3500 BC','The first embalming recipes','C',`Chemical tests on linen wrappings from prehistoric burials found plant oil, conifer resin and gum already mixed in the proportions used two thousand years later. Mummification was not invented by the pharaohs; they inherited it.`],
+    ['c. 3250 BC','The earliest hieroglyphs','C',`Small bone and ivory labels from tomb U-j at Abydos carry signs that record place names and quantities. They are among the oldest writing found anywhere, roughly as old as the first writing in Mesopotamia.`],
+    ['c. 3200 BC','Egyptian blue','C',`The first synthetic pigment in history: sand, copper ore, lime and natron fired at around 900°C. It appears before the first dynasty and stays in use for three thousand years.`]]},
+{n:'Early Dynastic',d:'c. 3100–2686 BC',y:414,c:'#a5432c',b:`One king, one state, a capital at Memphis where valley meets delta. Kings are buried at Abydos in brick-lined pits. The tools of government appear: writing, a calendar, taxes counted in cattle.`,
+ e:[['c. 3100 BC','Unification under Narmer','L',`The Narmer Palette shows a king wearing the white crown on one face and the red crown on the other, striking down an enemy. Later Egyptians remembered a founder called Menes. Whether union came in one conquest or over generations is debated; that it happened around this time is not.`],
+    ['c. 3000 BC','Servants buried with the king','C',`Around the tombs of King Djer and others at Abydos lie hundreds of small graves, apparently filled at the same moment as the royal burial. The practice stops within a few generations and never returns. Later tombs hold small servant figurines instead.`],
+    ['c. 2900 BC','The oldest papyrus','C',`A blank roll placed in the tomb of the official Hemaka at Saqqara. The writing material that carried Mediterranean literature for the next 3,500 years already existed.`],
+    ['c. 2800 BC','A 365 day year','L',`Twelve months of thirty days plus five extra days, tied to the flood and the dawn rising of the star Sirius. It lacked a leap day, so it drifted by a day every four years. Our own calendar descends from it by way of Julius Caesar.`]]},
+{n:'Old Kingdom',d:'c. 2686–2181 BC',y:505,c:'#b5842a',b:`The age of the pyramids. In about a century Egypt goes from the first large stone building on Earth to the Great Pyramid. The king is treated as a god on earth and the whole economy bends toward his tomb.`,
+ e:[['c. 2670 BC','The Step Pyramid of Djoser','C',`Six stacked platforms of cut limestone at Saqqara, 62 metres high, inside a walled complex of dummy buildings carved to imitate reeds and timber. Its architect, Imhotep, is named on a statue base found at the site. Nothing this large had been built in stone before.`],
+    ['c. 2600 BC','Sneferu builds three','C',`Meidum, where the outer casing later collapsed. The Bent Pyramid, begun at 54° and finished at 43° after cracks appeared. Then the Red Pyramid, the first true smooth-sided pyramid. Together they contain more stone than the Great Pyramid.`],
+    ['c. 2560 BC','The Great Pyramid of Khufu','C',`Workers' graffiti naming Khufu inside sealed chambers, the adjoining cemetery of his relatives and officials, and a logbook written by a man who shipped stone to the site all agree on the owner and the date.`],
+    ['c. 2530 BC','Khafre and the Sphinx','L',`Khafre's pyramid, his valley temple and the Sphinx are laid out as a single plan and cut from the same quarry. No text says he carved it. See Part five.`],
+    ['c. 2350 BC','The Pyramid Texts','C',`The burial chamber of King Unas is covered in columns of spells to raise the king to the sky. It is the oldest substantial religious writing in the world, and our best statement by the Egyptians themselves of what a pyramid was for.`],
+    ['c. 2278 BC','Pepi II, the longest reign?','H',`Manetho gives him more than ninety years on the throne. Contemporary records only reach the sixties. Either way, a very old king, powerful provincial governors and a string of weak floods came together.`],
+    ['c. 2181 BC','The centre fails','L',`Royal building stops and the provinces go their own way. Climate records from across the region show a severe drying around 2200 BC. How much was drought and how much was politics is still argued.`]]},
+{n:'First Intermediate',d:'c. 2181–2055 BC',y:126,c:'#7a6445',b:`No single king. Local governors rule their own districts and boast in their tombs of feeding their towns through famine. Two rival courts emerge, at Herakleopolis in the north and Thebes in the south.`,
+ e:[['c. 2150 BC','Governors become kings in all but name','C',`Tomb inscriptions such as Ankhtifi's describe hunger, raids and self-reliance. The afterlife, once a royal privilege, starts to be claimed by ordinary people with painted coffins.`]]},
+{n:'Middle Kingdom',d:'c. 2055–1650 BC',y:405,c:'#23507c',b:`Reunited from Thebes. Later Egyptians looked back on this as their classical age: the best literature, the finest jewellery, sober portraits of tired-looking kings. Pyramids return, built with mud-brick cores.`,
+ e:[['c. 2055 BC','Mentuhotep II reunites the country','C',`A Theban king defeats the northern court. Later king lists honour him beside Narmer as a founder.`],
+    ['c. 1880 BC','How to move 58 tons','C',`A painting in the tomb of the governor Djehutihotep shows 172 men hauling a colossal statue on a sledge while one man stands on its base pouring liquid on the sand in front. In 2014 physicists showed that wetting sand to the right dampness halves the force needed.`],
+    ['c. 1870 BC','Senusret III pushes south','C',`A chain of massive mud-brick fortresses along the Nile in Nubia, with ditches, bastions and written dispatches between them, controls the gold route.`],
+    ['c. 1850 BC','Draining the Fayum','C',`Canals and dykes turn a marshy lake basin into new farmland. It is one of the earliest state land-reclamation projects on record.`],
+    ['c. 1800 BC','The Labyrinth','L',`Greek visitors described a temple at Hawara with thousands of rooms, more impressive to them than the pyramids. Petrie found its vast foundation bed beside the pyramid of Amenemhat III. The building itself was quarried away in Roman times.`]]},
+{n:'Second Intermediate',d:'c. 1650–1550 BC',y:100,c:'#7a6445',b:`Rulers of Levantine origin, the Hyksos, govern the delta from Avaris while Egyptian kings hold Thebes. It was remembered as a humiliation, yet it brought the technology that built the empire that followed.`,
+ e:[['c. 1650 BC','Horse, chariot and composite bow','C',`None existed in pyramid-age Egypt. All three arrive in this period, with better bronze working and new weaving. A century later Egyptian armies use them to conquer the Levant.`],
+    ['c. 1550 BC','A scribe copies an old maths book','C',`The Rhind Papyrus, signed by the scribe Ahmose, gives 84 worked problems: fractions, areas, volumes, the slope of a pyramid. He says he is copying a text two centuries older.`],
+    ['c. 1550 BC','Ahmose I takes Avaris','C',`A soldier's autobiography carved in his tomb at El-Kab describes the campaign. The New Kingdom begins.`]]},
+{n:'New Kingdom',d:'c. 1550–1069 BC',y:481,c:'#1f7a6c',b:`Empire. Egypt rules from Syria to deep in Sudan. Kings now hide their tombs in the Valley of the Kings and pour their wealth into temples instead. The names most people know belong here.`,
+ e:[['c. 1500 BC','No more pyramids','L',`Every earlier pyramid had been robbed. Kings begin cutting hidden tombs into a desert valley at Thebes under a peak shaped, perhaps not by chance, like a pyramid. The security reason is inferred; no text states it outright.`],
+    ['c. 1470 BC','Hatshepsut rules as king','C',`A woman takes full royal titles for about twenty years, sends ships to the land of Punt for incense trees, and raises obelisks nearly 30 metres tall. After her death her name was cut out of monuments.`],
+    ['c. 1457 BC','Thutmose III at Megiddo','C',`The first battle in history recorded in tactical detail, on the walls of Karnak. Seventeen campaigns build the largest state Egypt ever controlled.`],
+    ['c. 1400 BC','A clock that runs at night','C',`A stone vessel from Karnak that drips water at a steady rate past hour marks. It is the oldest water clock to survive, made under Amenhotep III.`],
+    ['c. 1350 BC','Akhenaten and the one sun','C',`A king closes the old temples, worships only the sun disc, founds a new capital at Amarna and has himself shown with a long face and soft belly. His diplomatic mail survives on clay tablets. Within a generation it was all reversed.`],
+    ['c. 1323 BC','Tutankhamun is buried','C',`A minor king who died at about nineteen. His importance is that his tomb, found in 1922, was nearly intact: more than 5,000 objects, including a dagger whose iron fell from the sky as a meteorite.`],
+    ['c. 1274 BC','Kadesh, and the first peace treaty','C',`Ramesses II fights the Hittites to a draw in Syria and carves it as a triumph. About fifteen years later the two powers sign a treaty. Both versions survive, the Egyptian on temple walls and the Hittite on clay.`],
+    ['c. 1208 BC','The word "Israel"','C',`A victory stela of King Merneptah lists defeated peoples in Canaan. One of them is the earliest known mention of Israel outside the Bible.`],
+    ['c. 1157 BC','The first recorded strike','C',`Tomb builders at Deir el-Medina, unpaid for weeks, put down their tools and sat down behind a temple. A scribe recorded their words on papyrus: they were hungry.`],
+    ['c. 1155 BC','A king is murdered','C',`Court records describe a harem plot against Ramesses III. In 2012 a CT scan of his mummy found his throat cut to the bone.`]]},
+{n:'Third Intermediate',d:'c. 1069–664 BC',y:405,c:'#7a6445',b:`Divided again. Kings in the delta, high priests in Thebes, then dynasties of Libyan descent, then kings from Kush in what is now Sudan who saw themselves as restorers of the old religion.`,
+ e:[['c. 1000 BC','The silver pharaoh','C',`At Tanis in 1939 Pierre Montet found untouched royal tombs, including Psusennes I in a coffin of solid silver. The news was buried by the outbreak of the Second World War.`],
+    ['c. 950 BC','A working false toe','C',`A carved wooden big toe with leather straps, found on a woman's mummy near Thebes, shows wear from use. It is one of the oldest functional prosthetics known.`],
+    ['c. 744 BC','The Kushite kings','C',`Piye marches north from Nubia and takes Egypt. His dynasty revives pyramid burial at home. Sudan today has more pyramids than Egypt, smaller and steeper.`],
+    ['663 BC','Thebes is sacked','C',`An Assyrian army loots the religious capital. The shock is remembered even in the Hebrew Bible.`]]},
+{n:'Late Period',d:'664–332 BC',y:332,c:'#6b4a7a',b:`A last native revival that deliberately copied Old Kingdom art, then two Persian occupations. From here on, dates are secure to the year.`,
+ e:[['525 BC','Persia conquers Egypt','C',`Cambyses defeats the last Saite king at Pelusium. Egypt becomes a province of the largest empire the world had seen.`],
+    ['c. 450 BC','Herodotus visits','C',`A Greek tourist is told by priests that 100,000 men built the Great Pyramid. He is writing two thousand years after the event. The figure is not supported by the workers' town.`],
+    ['343 BC','The last Egyptian pharaoh','C',`Nectanebo II flees south before a second Persian invasion. No native Egyptian rules the country again until the twentieth century.`]]},
+{n:'Ptolemaic',d:'332–30 BC',y:302,c:'#a5432c',b:`Alexander the Great takes Egypt without a fight. His general Ptolemy founds a Greek-speaking dynasty that rules as pharaohs from Alexandria for three centuries.`,
+ e:[['c. 280 BC','Alexandria','C',`The Library, the great lighthouse and the scholars who measured the Earth. Manetho writes his history of Egypt here, creating the dynasty numbers still used.`],
+    ['196 BC','A decree in three scripts','C',`Priests at Memphis issue a decree for Ptolemy V in hieroglyphs, everyday Egyptian script and Greek. One copy turns up at Rosetta in 1799 and unlocks the language.`],
+    ['30 BC','Cleopatra VII dies','C',`The last ruling pharaoh, and reportedly the first of her family to learn Egyptian. Egypt becomes Roman property.`],
+    ['AD 394','The last hieroglyphs','C',`A short inscription at Philae is the latest dated one known. Within a few generations nobody alive could read the script. That silence lasted until Champollion's decipherment in 1822.`]]}
+];
+let pi=2,evf='all';
+function drawRibbon(){const r=$('#ribbon');r.innerHTML='';
+ P.forEach((p,i)=>{const b=el('button','per'+(i==pi?' on':''));b.style.cssText=`background:${p.c};width:${Math.max(64,p.y*.3)}px`;b.innerHTML=`${p.n}<small>${p.d.replace('c. ','')}</small>`;b.onclick=()=>{pi=i;drawRibbon();drawEv()};r.appendChild(b)});
+ const on=r.querySelector('.on');if(on)r.scrollLeft=on.offsetLeft-r.clientWidth/2+on.offsetWidth/2}
+function drawEv(){const p=P[pi];$('#perinfo').innerHTML=`<h3 style="font-size:19px">${p.n} <span style="font-weight:400;color:var(--mut);font-size:14px">${p.d}</span></h3><p style="margin:6px 0 0;font-size:15.5px">${p.b}</p>`;
+ const ch=$('#evchips');ch.innerHTML='';[['all','Everything'],['C','Confirmed'],['L','Likely'],['H','Hypothesis']].forEach(([k,l])=>{const b=el('button','chip'+(evf==k?' on':''));b.textContent=l;b.onclick=()=>{evf=k;drawEv()};ch.appendChild(b)});
+ const box=$('#events');box.innerHTML='';const list=p.e.filter(e=>evf=='all'||e[2]==evf);
+ if(!list.length)box.innerHTML='<p class="hint">Nothing with that tag in this age.</p>';
+ list.forEach(e=>{const d=el('div','ev');const b=el('button','',`<span class="yr">${e[0]}</span><br><h3>${e[1]}</h3> ${badge(e[2])}<p>${e[3]}</p>`);b.onclick=()=>b.classList.toggle('open');d.appendChild(b);box.appendChild(d)})}
+drawRibbon();drawEv();
+
+/* ---------- pharaoh busts ---------- */
+function bust(k,skin='#c98a4f'){
+ const G='#d9a93a',B='#23507c';let head='',top='';
+ const stripes=(x1,x2)=>{let s='';for(let y=34;y<86;y+=7)s+=`<path d="M${x1-(y-34)*.12} ${y}H${x2+(y-34)*.12}" stroke="${B}" stroke-width="3"/>`;return s};
+ if(k=='nemes'||k=='nemesq') head=`<path d="M22 88L29 40Q50 14 71 40L78 88z" fill="${G}"/><clipPath id="c${k}"><path d="M22 88L29 40Q50 14 71 40L78 88z"/></clipPath><g clip-path="url(#c${k})">${stripes(22,78)}</g>`;
+ if(k=='wig') head=`<path d="M24 90L30 42Q50 18 70 42L76 90z" fill="#1d130a"/><path d="M31 40Q50 30 69 40" stroke="${G}" stroke-width="4" fill="none"/>`;
+ if(k=='white'||k=='double') top+=`<path d="M38 44Q35 12 50 2Q57 0 56 9Q65 24 62 44z" fill="#f7f0dc" stroke="#b9a777"/>`;
+ if(k=='red'||k=='double') top=`<path d="M33 46V30H58L63 3H68L67 46z" fill="#b23b2a"/><path d="M58 30q-8-8-2-16" stroke="#7a2317" fill="none" stroke-width="1.5"/>`+top;
+ if(k=='blue') top=`<path d="M31 46Q28 16 52 9Q72 14 69 46z" fill="${B}"/><g fill="${G}">${[...Array(14)].map((_,i)=>`<circle cx="${37+(i%5)*6+(i>9?3:0)}" cy="${22+Math.floor(i/5)*8}" r="1.3"/>`).join('')}</g>`;
+ const beard=k!='wig'?`<path d="M46 76h8l-1 14h-6z" fill="#3a2a17"/>`:'';
+ return `<svg class="bust" viewBox="0 0 100 110"><rect width="100" height="110" rx="8" fill="#ead7a8"/>${head}
+ <path d="M18 110Q20 88 50 86Q80 88 82 110z" fill="${G}"/><path d="M26 110Q28 94 50 92Q72 94 74 110" fill="none" stroke="${B}" stroke-width="3"/><path d="M33 110Q35 100 50 98Q65 100 67 110" fill="none" stroke="#a5432c" stroke-width="3"/>
+ <rect x="43" y="70" width="14" height="18" fill="${skin}"/>${beard}
+ <ellipse cx="50" cy="58" rx="15" ry="18" fill="${skin}"/><ellipse cx="34.5" cy="58" rx="3" ry="5" fill="${skin}"/><ellipse cx="65.5" cy="58" rx="3" ry="5" fill="${skin}"/>
+ ${top}
+ <path d="M39 55q4-3 8 0M53 55q4-3 8 0" stroke="#1d130a" stroke-width="1.8" fill="none"/><path d="M39 55h-4M61 55h4" stroke="#1d130a" stroke-width="1.2"/><circle cx="43" cy="55.5" r="1.4"/><circle cx="57" cy="55.5" r="1.4"/>
+ <path d="M38 50q5-3 10 0M52 50q5-3 10 0" stroke="#1d130a" stroke-width="1.3" fill="none"/><path d="M50 57v7l-2 1" stroke="#8a5a2e" fill="none"/><path d="M45 69q5 2 10 0" stroke="#7a3320" stroke-width="1.6" fill="none"/>
+ ${k!='white'&&k!='red'?`<path d="M50 ${k=='blue'?40:k=='double'?40:36}q-3-6 0-9q3 3 0 9z" fill="${G}" stroke="#7a5a14" stroke-width=".6"/>`:''}</svg>`}
+const K=[
+['Narmer','c. 3100 BC','double','The unifier',`<p><b>Established.</b> A real king, named on sealings and on the great carved palette that shows him in both crowns. Buried at Abydos.</p><p><b>Argued.</b> Whether he is the "Menes" of later legend, and whether he conquered the north himself or inherited a union already under way.</p>`],
+['Djoser','c. 2670 BC','nemes','The first pyramid',`<p><b>Established.</b> Owner of the Step Pyramid at Saqqara. A life-size seated statue of him was found in a sealed chamber beside it, looking out through two drilled eye holes.</p><p><b>Argued.</b> How much of the design was planned from the start. The pyramid shows at least five changes of mind during building.</p>`],
+['Sneferu','c. 2613–2589 BC','white','The great experimenter',`<p><b>Established.</b> Built three large pyramids and solved the geometry of the smooth-sided form. Remembered in later stories as a kindly king.</p><p><b>Argued.</b> Why three. The leading view is structural failure and restarts; others think each had a different ritual role.</p>`],
+['Khufu','c. 2589–2566 BC','red','The Great Pyramid',`<p><b>Established.</b> The pyramid is his: his name appears in gang graffiti inside sealed spaces and in the logbook of a stone-shipping crew. His full-size cedar ship survives.</p><p><b>Argued.</b> What he was like. Herodotus calls him a tyrant, two thousand years later. The only certain portrait of him is an ivory figure 7.5 cm tall. His body has never been found.</p>`],
+['Khafre','c. 2558–2532 BC','nemes','The second pyramid',`<p><b>Established.</b> Son of Khufu. His pyramid still wears its smooth casing near the tip. A superb hard-stone statue shows him with the falcon god behind his head.</p><p><b>Argued.</b> Whether the Sphinx carries his face. Most Egyptologists say yes; a few argue for his father.</p>`],
+['Pepi II','c. 2278–2184 BC','nemes','The longest reign?',`<p><b>Established.</b> Came to the throne as a small child. A letter he sent as a boy survives, begging an expedition leader to bring home a dancing pygmy safely.</p><p><b>Argued.</b> The length of his reign. Ninety-plus years comes from a source written two thousand years later.</p>`],
+['Mentuhotep II','c. 2055–2004 BC','white','The re-unifier',`<p><b>Established.</b> Ended the first age of division and built a terraced temple at Deir el-Bahri that Hatshepsut later copied next door.</p><p><b>Argued.</b> How long and how violent the reunification was. A mass grave of soldiers nearby may or may not belong to it.</p>`],
+['Senusret III','c. 1878–1839 BC','nemes','The careworn king',`<p><b>Established.</b> Fortified Nubia and broke the power of provincial governors. His statues show heavy eyelids and a downturned mouth, unlike any earlier royal face.</p><p><b>Argued.</b> What that face meant: honest portrait, or a message about the burden of rule.</p>`],
+['Ahmose I','c. 1550–1525 BC','blue','Founder of the empire',`<p><b>Established.</b> Drove out the Hyksos and reunited the country. Built the last royal pyramid in Egypt, at Abydos, as a memorial.</p><p><b>Argued.</b> Where he was actually buried. His mummy was found in a cache, not in a tomb of his own.</p>`],
+['Hatshepsut','c. 1479–1458 BC','nemesq','The woman who was king',`<p><b>Established.</b> Ruled as full pharaoh, shown with the royal beard. Sent the Punt expedition and built one of Egypt's most elegant temples.</p><p><b>Argued.</b> Why her images were destroyed about twenty years after her death. Older writers assumed a stepson's revenge; the timing fits a tidier succession better. The identification of her mummy in 2007 is also not universally accepted.</p>`],
+['Thutmose III','c. 1479–1425 BC','blue','The conqueror',`<p><b>Established.</b> Seventeen campaigns recorded year by year at Karnak. He also had new plants and animals from Syria carved on a temple wall, a kind of botanical record.</p><p><b>Argued.</b> His relationship with Hatshepsut during the years they shared the throne.</p>`],
+['Amenhotep III','c. 1390–1353 BC','blue','The sun at noon',`<p><b>Established.</b> Ruled at the height of Egypt's wealth with almost no warfare. Built Luxor temple and the two seated giants known as the Colossi of Memnon.</p><p><b>Argued.</b> Whether he shared the throne with his son Akhenaten for a time.</p>`],
+['Akhenaten','c. 1353–1336 BC','blue','The heretic',`<p><b>Established.</b> Replaced the gods with a single sun disc, moved the court to a new city, and was erased from the king lists afterwards.</p><p><b>Argued.</b> Nearly everything else: whether this was true monotheism, whether his strange portraits show illness or symbolism, and who ruled straight after him.</p>`],
+['Tutankhamun','c. 1332–1323 BC','nemes','The intact tomb',`<p><b>Established.</b> Restored the old gods as a child king and died at about nineteen. His tomb was found nearly complete in 1922.</p><p><b>Argued.</b> How he died. A 2010 genetic study pointed to malaria and a badly broken leg. Others dispute both the method and the conclusion. Murder, once popular, has little support now.</p>`],
+['Ramesses II','c. 1279–1213 BC','blue','The great builder',`<p><b>Established.</b> Sixty-six years on the throne, around a hundred children, his name on more monuments than any other king. Signed the first surviving peace treaty.</p><p><b>Argued.</b> Whether he is the pharaoh of the Exodus story. No Egyptian record mentions those events under any king.</p>`],
+['Ramesses III','c. 1186–1155 BC','blue','The last great king',`<p><b>Established.</b> Fought off the Sea Peoples, faced the first recorded strike, and was killed in a palace plot. The trial records survive and so does the wound.</p><p><b>Argued.</b> Who the Sea Peoples were and where they came from.</p>`],
+['Cleopatra VII','51–30 BC','wig','The last pharaoh',`<p><b>Established.</b> Greek by descent, ruled for twenty-one years, allied with Julius Caesar and then Mark Antony, and died after Rome's victory.</p><p><b>Argued.</b> How she died. The snake comes from Roman writers a century or more later. Her tomb has never been found.</p>`]
+].map(k=>({t:k[0],sub:k[1]+' · '+k[3],s:'',h:`<div style="max-width:150px;margin:0 auto">${bust(k[2],k[2]=='wig'||k[2]=='nemesq'?'#d29a63':'#c98a4f')}</div><p style="text-align:center;color:var(--mut);margin:4px 0 0">${k[1]} · ${k[3]}</p>${k[4]}`,k}));
+K.forEach((d,i)=>{const b=el('button','card',`${bust(d.k[2],d.k[2]=='wig'||d.k[2]=='nemesq'?'#d29a63':'#c98a4f')}<h3>${d.t}</h3><small>${d.k[1]}<br>${d.k[3]}</small>`);b.onclick=()=>sheet(K,i);$('#kgrid').appendChild(b)});
+
+/* ---------- hotspot scenes ---------- */
+function hot(list,key,r=9){return list.map((d,i)=>`<g class="hs" data-k="${key}" data-i="${i}" tabindex="0" role="button" aria-label="${d.t}"><circle class="ring" cx="${d.x}" cy="${d.y}" r="7"/><circle class="dot" cx="${d.x}" cy="${d.y}" r="${r}"/><text x="${d.x}" y="${d.y+r*.4}" style="font-size:${r+1}px">${i+1}</text></g>`).join('')}
+const SC={};
+function wire(key,list){SC[key]=list;$$(`.hs[data-k="${key}"]`).forEach(g=>{const go=()=>{g.classList.add('seen');sheet(list,+g.dataset.i);hint()};g.onclick=go;g.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();go()}}})}
+function hint(){const n=$$('#giza .hs.seen').length,t=$$('#giza .hs').length;$('#gzhint').textContent=n?`${n} of ${t} points opened`:'Red points are unread. They turn green once opened.'}
+
+const GZ=[
+{x:331,y:92,s:'C',t:'Who built it',h:`<p>King <b>Khufu</b>, second king of the fourth dynasty, around 2560 BC. The works were run by his relative <b>Hemiunu</b>, whose tomb and portly statue lie in the cemetery beside the pyramid, and later by his half-brother Ankhhaf, who is named in the Merer logbook.</p><p>Inside the sealed stress-relieving chambers above the King's Chamber, red-painted gang marks include Khufu's name. They run behind and between blocks where no later hand could reach.</p>`},
+{x:300,y:160,s:'C',t:'The stones',h:`<p>About <b>2.3 million blocks</b>, averaging roughly 2.5 tons. Most are coarse local limestone cut a few hundred metres to the south. The smooth white casing came by boat from Tura across the river. The granite of the King's Chamber, with beams of 25 to 80 tons, came 800 km downriver from Aswan.</p><p>The base is level to within about two centimetres and its sides differ in length by only a few centimetres over 230 metres.</p>`},
+{x:196,y:98,s:'C',t:'The missing skin',h:`<p>All three pyramids were once sheathed in polished white limestone, so they shone. Khafre's still keeps a cap of it near the top. Most of the rest was stripped in the Middle Ages to build Cairo, especially after an earthquake in 1303.</p><p><span class="b H">Hypothesis</span> The capstones may have been gilded. Later pyramids had them, and one text mentions gold on a capstone. None from Giza survives.</p>`},
+{x:76,y:168,s:'C',t:'Three kings, seventy years',h:`<p>Khufu, his son Khafre, and Khafre's son Menkaure. The third pyramid has a tenth of the volume of the first, but its lower courses were cased in red Aswan granite, far harder to work.</p><p><span class="b H">Hypothesis</span> Why it is smaller: less room on the plateau, a strained treasury, or a deliberate shift of resources toward temples. No text explains it.</p>`},
+{x:60,y:252,s:'C',t:'The builders',h:`<p>South of a massive stone wall lies a planned town: long dormitory galleries, bakeries with hundreds of bread moulds, breweries, fish-processing rooms and the bones of enough cattle, sheep and goats to feed thousands on meat daily.</p><p>Beside it is a cemetery of workers, buried with honour within sight of the king's tomb. Their skeletons show hard labour, healed fractures and even successful amputations.</p><p>They were <b>not slaves</b>. Estimates run to 20,000–30,000 people at peak, many on rotation from farming villages. Gangs gave themselves names like "Friends of Khufu".</p>`},
+{x:352,y:268,s:'C',t:'The harbour and the logbook',h:`<p>In 2013 Pierre Tallet's team found the oldest inscribed papyri in the world at an ancient Red Sea port. One is the work diary of an inspector called <b>Merer</b>, who led about forty men ferrying casing stone from Tura to "the Horizon of Khufu" in the king's final years.</p><p>He records the round trip, the overnight stops and a harbour basin at the foot of the plateau. Drill cores at Giza have found that basin, fed by a branch of the Nile that has since dried up.</p>`},
+{x:232,y:226,s:'C',t:'The quarry',h:`<p>The great horseshoe-shaped pit south of the pyramid is where most of its core came from. You can still see the grid of channels where blocks were cut free, with the removed volume roughly matching what the pyramid needed.</p><p>Tools found on site: copper chisels, wooden mallets, stone pounders and levers.</p>`},
+{x:384,y:192,s:'C',t:'The buried ships',h:`<p>Five boat-shaped pits surround the pyramid. In 1954 one was opened and found to hold 1,224 pieces of cedar: a complete ship, 43 metres long, dismantled and stacked. Its planks are sewn with rope, with no nails.</p><p><span class="b H">Hypothesis</span> Whether it carried the king's body on the river, or was meant to carry him across the sky with the sun, is unsettled. Marks on the wood suggest it had been in water.</p>`},
+{x:150,y:40,s:'C',t:'Pointed at true north',h:`<p>The Great Pyramid's sides are aligned to the cardinal points with an error of about one fifteenth of a degree. There was no pole star at the time and no compass.</p><p><span class="b H">Hypothesis</span> How it was done: by marking where a star rises and sets on an artificial horizon and bisecting the angle; by watching two stars line up vertically; or with a shadow stick at the equinox. Each has been tested and each can reach this accuracy.</p>`},
+{x:270,y:118,s:'L',t:'Why a pyramid?',h:`<p><b>A tomb</b> is the short answer, and the evidence is broad: each stands inside a funerary complex of temples and causeways, among the graves of the king's court, and several held stone coffins. Later pyramids are covered inside with spells for the dead king.</p><p><b>More than a tomb</b> is also true. The Egyptians called these buildings places of ascent. The shape echoes the primeval mound of creation and the spreading rays of the sun. It was a machine for turning a dead king into a god, with priests serving his cult there for generations.</p><p><span class="b Q">Open</span> No original royal burial has ever been found intact inside a large pyramid. See the big questions.</p>`},
+{x:120,y:226,s:'C',t:'How we know the date',h:`<p>Three independent methods agree. King lists and reign lengths counted backwards. Radiocarbon dating of charcoal and plant fibre trapped in the mortar, which clusters around 2600–2500 BC. And the star alignment itself, which fits the sky of that period.</p><p>The radiocarbon results run a little older than the historical dates on average, probably because builders burned old wood.</p>`},
+{x:303,y:236,s:'L',t:'The guardian',h:`<p>The Sphinx sits beside Khafre's causeway, carved from a knob of rock left standing in his quarry. Part five looks at it closely.</p>`},
+{x:372,y:150,s:'C',t:'A city of the dead',h:`<p>East and west of the Great Pyramid, in streets as regular as a planned town, lie the flat-topped tombs of Khufu's family and officials. Their inscriptions give names, titles and family ties.</p><p>This is why "who built it" is not a mystery: an entire royal court is buried around it, and they say who they worked for.</p>`}
+];
+$('#sc-plat').innerHTML=`<svg viewBox="0 0 400 300" role="img" aria-label="The Giza plateau with numbered points">
+ <defs><linearGradient id="s2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb3c9"/><stop offset=".6" stop-color="#e8d7a6"/><stop offset="1" stop-color="#e9c97c"/></linearGradient>
+ <linearGradient id="l2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1d28a"/><stop offset="1" stop-color="#c79a4a"/></linearGradient>
+ <linearGradient id="d2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a87a36"/><stop offset="1" stop-color="#6e4a1c"/></linearGradient></defs>
+ <rect width="400" height="300" fill="url(#s2)"/>
+ <g stroke="#fff" stroke-width="1" opacity=".8"><path d="M150 30v20M140 40h20M143 33l14 14M157 33l-14 14" /></g>
+ <path d="M0 176Q100 166 200 178T400 170V300H0z" fill="#e0bd72"/>
+ <path d="M30 190L78 122L98 190z" fill="url(#l2)"/><path d="M78 122L98 190L128 186z" fill="url(#d2)"/>
+ <g fill="#c79a4a"><path d="M8 194l8-12l6 12z"/><path d="M22 197l8-12l6 12z"/><path d="M36 200l8-12l6 12z"/></g>
+ <path d="M112 186L196 58L226 186z" fill="url(#l2)"/><path d="M196 58L226 186L282 178z" fill="url(#d2)"/>
+ <path d="M178 86L196 58L203 86L199 84L194 88L188 84z" fill="#fbf0cf"/><path d="M196 58L203 86L216 85z" fill="#b89a62"/>
+ <path d="M252 178L330 66L352 178z" fill="url(#l2)"/><path d="M330 66L352 178L398 172z" fill="url(#d2)"/>
+ <g stroke="#8a6426" stroke-width=".5" opacity=".4">${[...Array(10)].map((_,k)=>{const t=(k+1)/11;return `<path d="M${252+78*t} ${178-112*t}L${352-22*t} ${178-112*t}"/><path d="M${112+84*t} ${186-128*t}L${226-30*t} ${186-128*t}"/>`}).join('')}</g>
+ <g fill="#b98d44" stroke="#8a6426" stroke-width=".5">${[0,1,2,3,4,5].map(i=>`<rect x="${358+(i%3)*12}" y="${140+Math.floor(i/3)*9}" width="9" height="5"/>`).join('')}</g>
+ <ellipse cx="384" cy="194" rx="13" ry="4" fill="#7a5524"/><path d="M373 194q11 5 22 0" stroke="#3a2410" fill="none"/>
+ <path d="M214 214h40v22h-40z" fill="#b98d44" stroke="#8a6426"/><g stroke="#8a6426" stroke-width=".7"><path d="M222 214v22M230 214v22M238 214v22M246 214v22M214 221h40M214 229h40"/></g>
+ <path d="M228 188Q262 214 292 236" stroke="#f6e7b8" stroke-width="5" fill="none"/><path d="M228 188Q262 214 292 236" stroke="#b98d44" stroke-width="1" fill="none" stroke-dasharray="3 3"/>
+ <g transform="translate(288 228) scale(.26)"><path d="M0 60C-8 30 0 12 40 10H120C132 10 136 18 136 28V44H190L194 60z" fill="#c79a4a" stroke="#6e4a1c" stroke-width="3"/><path d="M118 -28Q134 -40 150 -28L160 14H110z" fill="#d9a93a" stroke="#6e4a1c" stroke-width="3"/></g>
+ <g fill="#9a7436" stroke="#6e4a1c" stroke-width=".6"><rect x="20" y="244" width="34" height="5"/><rect x="20" y="252" width="34" height="5"/><rect x="20" y="260" width="34" height="5"/><rect x="60" y="246" width="12" height="10"/><rect x="76" y="250" width="10" height="12"/><path d="M14 238h84" stroke-width="3" stroke="#8a6426"/></g>
+ <path d="M300 300Q310 262 400 250V300z" fill="#6fa3b5"/><path d="M322 290h30M340 280h40" stroke="#cfe6ee" stroke-width="1.5" class="shim"/>
+ <g fill="#3a2410"><path d="M336 272q10 6 24 0l-3 4h-18z"/><path d="M347 272v-12l8 9z"/></g>
+ <g font-family="Georgia,serif" font-size="9" fill="#5a3d16" font-style="italic"><text x="66" y="206">Menkaure</text><text x="150" y="200">Khafre</text><text x="300" y="194">Khufu</text><text x="18" y="278">workers' town</text><text x="360" y="296" fill="#fff">harbour</text></g>
+ ${hot(GZ,'gz')}</svg>`;
+wire('gz',GZ);
+
+const IN=[
+{x:46,y:304,s:'C',t:'The entrance',h:`<p>The original doorway is on the north face, about 17 metres up, under huge gabled blocks. Tourists today use a rougher tunnel a little lower, cut by treasure hunters in the Middle Ages and traditionally credited to the caliph al-Ma'mun around AD 820.</p>`},
+{x:228,y:392,s:'H',t:'The underground chamber',h:`<p>Thirty metres below the base, cut into bedrock and left rough and unfinished, with a pit in the floor and a blind passage leading nowhere.</p><p>The usual reading is an abandoned first plan for the burial. Others see a deliberate symbolic cave of the underworld. The builders left no note.</p>`},
+{x:262,y:306,s:'H',t:'The "Queen\'s Chamber"',h:`<p>The name is a medieval guess. No queen was buried here; the queens have their own small pyramids outside. It sits exactly on the central axis and has a tall niche in one wall.</p><p>It may have held a statue of the king's spirit, or been a second abandoned burial plan.</p>`},
+{x:198,y:262,s:'C',t:'The Grand Gallery',h:`<p>A sloping hall 47 metres long and 8.6 metres high, its walls stepping inward in seven overlapping courses. Nothing like it had been built before.</p><p><span class="b H">Hypothesis</span> Its purpose. Slots along its side benches suggest it stored the granite plugs that later sealed the passage below. One proposal makes it a slipway for a counterweight that hauled the roof beams up.</p>`},
+{x:316,y:240,s:'C',t:'The King\'s Chamber',h:`<p>Lined entirely in red Aswan granite, with a lidless granite coffin slightly wider than the doorway, so it was placed before the roof went on. Above are five low compartments roofed with enormous beams and topped with a gable, built to spread the weight of the pyramid above.</p><p>Those compartments are where the builders' graffiti naming Khufu was found in 1837.</p>`},
+{x:352,y:176,s:'H',t:'The four narrow shafts',h:`<p>Two rise from the King's Chamber to the outside. Two from the Queen's Chamber stop inside the masonry. All are about 20 cm square, too small for a person.</p><p>They are too steep and too long to be useful for air. The leading idea is that they are ritual paths for the king's spirit toward the northern stars and toward Orion, which the Pyramid Texts link to the king. The angles fit roughly, not precisely.</p>`},
+{x:166,y:206,s:'Q',t:'The little doors',h:`<p>In 1993 a robot climbing the southern Queen's Chamber shaft was stopped after 63 metres by a small limestone slab with two copper pins. In 2002 a hole was drilled through it: a small empty space, then another slab. In 2011 a camera found red ochre marks on the floor behind.</p><p>Nobody knows what the slabs are for or what lies past the second one.</p>`},
+{x:240,y:216,s:'C',t:'The Big Void',h:`<p>In 2017 three teams using detectors for cosmic-ray muons reported a large empty space above the Grand Gallery, at least 30 metres long. The result was published in <i>Nature</i> and confirmed with three different detector types.</p><p><span class="b Q">Open</span> What it is. A second gallery, a construction gap to relieve weight, or an internal ramp are all on the table. Nobody has seen inside.</p>`},
+{x:98,y:268,s:'C',t:'The north-face corridor',h:`<p>The same muon project detected a cavity behind the gabled blocks over the entrance. In 2023 a 6 mm endoscope was pushed through a joint and filmed it: an empty corridor nine metres long with a pointed roof, sealed since construction.</p><p><span class="b H">Hypothesis</span> It may simply spread weight around the entrance below, or lead somewhere. It was the first new room found in the pyramid since the nineteenth century.</p>`},
+{x:420,y:300,s:'Q',t:'What is missing',h:`<p>No body, no burial goods and no inscription on any wall. The granite coffin was empty when first described by Arab writers in the ninth century.</p><p>The pyramid was almost certainly robbed in antiquity, perhaps during the collapse four centuries after it was built. But the absence of any text inside is not robbery: fourth-dynasty kings simply did not inscribe their chambers. That habit began 200 years later.</p>`}
+];
+$('#sc-in').innerHTML=`<svg viewBox="22 14 476 392" role="img" aria-label="Cross-section of the Great Pyramid">
+ <rect width="520" height="410" fill="#f1e0b4"/><rect y="330" width="520" height="80" fill="#c9a660"/>
+ <g stroke="#b08d4c" stroke-width=".6" opacity=".7">${[...Array(7)].map((_,i)=>`<path d="M0 ${342+i*10}H520"/>`).join('')}</g>
+ <path d="M30 330L260 37L490 330z" fill="#e3c178" stroke="#8a6426" stroke-width="1.5"/>
+ <g stroke="#b8924a" stroke-width=".5" opacity=".7">${[...Array(28)].map((_,i)=>{const y=320-i*10,w=(330-y)*.785;return `<path d="M${30+w} ${y}H${490-w}"/>`}).join('')}</g>
+ <g fill="none" stroke="#3a2410" stroke-linecap="round">
+  <path d="M56.7 296L125 330L245 390" stroke-width="5"/><path d="M56.7 296L125 330L245 390" stroke="#fff6da" stroke-width="2.5"/>
+  <path d="M110 322.6L190 283L268 244" stroke-width="5"/><path d="M110 322.6L190 283" stroke="#fff6da" stroke-width="2.5"/>
+  <path d="M190 283L268 244L268 232L196 268z" fill="#fff6da" stroke-width="1.5"/>
+  <path d="M190 283H252" stroke-width="5"/><path d="M190 283H252" stroke="#fff6da" stroke-width="2.5"/>
+  <path d="M272 238L158.8 165.9M293 238L363 168" stroke-width="1.3" stroke-dasharray="1 0"/>
+  <path d="M252 276L178 216M268 276L342 216" stroke-width="1.1" stroke-dasharray="3 3"/>
+ </g>
+ <path d="M178 216l-5 4M342 216l5 4" stroke="#a5432c" stroke-width="3"/>
+ <rect x="245" y="380" width="34" height="14" fill="#fff6da" stroke="#3a2410" stroke-width="1.5"/>
+ <path d="M252 286V274L260 267L268 274V286z" fill="#fff6da" stroke="#3a2410" stroke-width="1.5"/>
+ <rect x="272" y="232" width="21" height="12" fill="#e9b3a0" stroke="#3a2410" stroke-width="1.5"/><rect x="284" y="239" width="7" height="4" fill="#8a3a28"/>
+ <g fill="#fff6da" stroke="#3a2410" stroke-width="1">${[0,1,2,3,4].map(i=>`<rect x="272" y="${225-i*6}" width="21" height="4"/>`).join('')}<path d="M270 199L282.5 189L295 199z"/></g>
+ <path d="M206 247L262 219L266 227L210 255z" fill="#23507c" opacity=".28" stroke="#23507c" stroke-width="1.5" stroke-dasharray="4 3"/>
+ <path d="M68 284H88" stroke="#23507c" stroke-width="5"/><path d="M60 291l8-9l8 9" fill="none" stroke="#3a2410" stroke-width="1.5"/>
+ <g font-family="Georgia,serif" font-size="11" fill="#5a3d16" font-style="italic"><text x="20" y="356">north</text><text x="462" y="356">south</text><text x="300" y="398">bedrock</text><text x="236" y="26">146.6 m when built</text></g>
+ ${hot(IN,'in',12.5)}</svg>`;
+wire('in',IN);hint();
+$$('#giza .tabs button').forEach(b=>b.onclick=()=>{$$('#giza .tabs button').forEach(x=>x.classList.toggle('on',x==b));$('#sc-plat').hidden=b.dataset.v!='plat';$('#sc-in').hidden=b.dataset.v!='in'});
+
+/* ---------- sphinx ---------- */
+const SP=[
+{x:278,y:44,s:'L',t:'Whose face?',h:`<p><b>Khafre's</b>, on the balance of evidence. The Sphinx lies beside his causeway, his valley temple is built of blocks cut from around it, and the layout treats statue, temples and pyramid as one design. The style of the headcloth fits his dynasty.</p><p>It is not confirmed. There is no inscription from the time. A minority of Egyptologists argue for Khufu on stylistic grounds. Attempts to match the face to Khafre's statues have gone both ways.</p>`},
+{x:150,y:118,s:'L',t:'Why a lion\'s body?',h:`<p>In Egyptian art the lion is the animal of kingship and the guardian of thresholds. Paired lions were shown holding up the horizon where the sun rises and sets. Joining a king's head to a lion's body says: human mind, a predator's strength.</p><p>The Sphinx faces due east, straight at the sunrise on the equinoxes. A thousand years after it was carved, Egyptians were worshipping it as <b>Horemakhet</b>, "Horus in the Horizon", a form of the sun god.</p><p><span class="b H">Hypothesis</span> Whether its makers already meant it as a sun god, or simply as the king guarding his own tomb, cannot be read from the stone. "Sphinx" is a Greek word; we do not know what the fourth dynasty called it.</p>`},
+{x:226,y:150,s:'C',t:'How it was made',h:`<p>The builders did not bring stone here; they took it away. Quarrymen cut a U-shaped trench around a hump of rock and shaped what was left. The removed blocks, some weighing over 100 tons, went straight into the temple walls in front.</p><p>The body runs through soft and hard layers of limestone, which is why it has weathered in ridges. The head is a harder layer, and has survived far better.</p>`},
+{x:334,y:52,s:'L',t:'The missing nose',h:`<p>Napoleon's gunners did not shoot it off. A Danish traveller drew the Sphinx without its nose in 1737, sixty years before the French arrived.</p><p>The Cairo historian al-Maqrizi, writing in the 1400s, says a devout man named Sa'im al-Dahr broke it in 1378 because farmers were making offerings to the statue. Chisel marks at the bridge and nostril show it was levered off deliberately. Who did it rests on that one written account.</p>`},
+{x:326,y:90,s:'C',t:'The beard',h:`<p>The Sphinx once had a long plaited beard. Pieces were found in the sand between the paws in 1817, and one is in the British Museum.</p><p><span class="b H">Hypothesis</span> The beard is the curled divine type, not the straight royal one, and many think it was added in the New Kingdom when the statue was restored and worshipped as a god.</p>`},
+{x:325,y:128,s:'C',t:'The Dream Stela',h:`<p>A granite slab between the paws, set up by Thutmose IV about 1400 BC. It tells how, as a young prince, he fell asleep in the statue's shadow. The Sphinx spoke to him in a dream and promised him the crown if he cleared away the sand that buried it.</p><p>He did, and he became king. It is the earliest record of a restoration, and proof that by then the Sphinx was already an antiquity more than a thousand years old. For most of its history only the head has shown above the sand.</p>`},
+{x:80,y:150,s:'F',t:'Older than Egypt?',h:`<p><b>The claim.</b> In the 1990s geologist Robert Schoch argued that the deep vertical fissures in the enclosure walls were cut by centuries of heavy rain, which would push the carving back to 7000 BC or earlier, before any known Egyptian state.</p><p><b>The response.</b> Other geologists explain the same pattern by salt crystallising in poor-quality limestone, morning dew, and occasional flash floods, all of which act quickly. Tombs of known date nearby show similar wear. And there is the missing culture: no tools, pottery, houses or graves of any people at Giza capable of such work before the dynasties.</p>`},
+{x:366,y:166,s:'F',t:'A Hall of Records?',h:`<p><b>The claim.</b> The American psychic Edgar Cayce said in the 1930s that a library from Atlantis lies under the paws.</p><p><b>The record.</b> Seismic and radar surveys have found some natural cavities and a few dead-end shafts cut by later explorers. Drilling has found bedrock. Nothing resembling a chamber of documents has turned up.</p>`}
+];
+$('#sc-sph').innerHTML=`<svg viewBox="0 0 400 210" role="img" aria-label="The Great Sphinx in profile">
+ <defs><linearGradient id="s3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3c66c"/><stop offset="1" stop-color="#f6e3b0"/></linearGradient>
+ <linearGradient id="st3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcb268"/><stop offset="1" stop-color="#b98a42"/></linearGradient></defs>
+ <rect width="400" height="210" fill="url(#s3)"/><circle cx="352" cy="46" r="20" fill="#fff3c0" opacity=".9"/>
+ <path d="M0 150L70 60L120 150z" fill="#e2bd72" opacity=".7"/><path d="M70 60L120 150L150 146z" fill="#c59a4e" opacity=".7"/>
+ <path d="M0 96H60V176H0zM0 176H400V210H0z" fill="#c9a258"/><g stroke="#a07a38" stroke-width="1.5">${[10,22,36,48].map(x=>`<path d="M${x} 98q3 40-1 76"/>`).join('')}</g>
+ <path d="M26 176C12 150 22 112 60 104C110 96 190 98 250 96L262 100L308 104C313 120 310 140 312 154H372C382 154 386 164 384 176z" fill="url(#st3)" stroke="#6e4a1c" stroke-width="2"/>
+ <path d="M30 172C24 150 34 128 62 122C80 120 92 132 92 150L94 176" fill="none" stroke="#6e4a1c" stroke-width="1.6"/>
+ <path d="M26 170C6 168 6 140 22 138" fill="none" stroke="#6e4a1c" stroke-width="4" stroke-linecap="round"/>
+ <g stroke="#8a6426" stroke-width="1" opacity=".65" fill="none">${[112,122,132,143,154,164].map(y=>`<path d="M${40+(y-112)*.2} ${y}Q170 ${y-5} 308 ${y}"/>`).join('')}</g>
+ <path d="M316 162H378M316 169H380" stroke="#6e4a1c" stroke-width="1"/>
+ <path d="M258 104L255 62Q255 24 290 20Q310 18 319 32L300 40L298 84L308 104z" fill="#d9a93a" stroke="#6e4a1c" stroke-width="2" stroke-linejoin="round"/>
+ <clipPath id="nm"><path d="M258 104L255 62Q255 24 290 20Q310 18 319 32L300 40L298 84L308 104z"/></clipPath>
+ <g clip-path="url(#nm)" stroke="#23507c" stroke-width="3" opacity=".7">${[30,41,52,63,74,85,96].map(y=>`<path d="M250 ${y+6}L300 ${y-4}"/>`).join('')}</g>
+ <path d="M300 40L319 32L322 46L320 50L321 58L324 63L322 70L319 80L305 87L298 84z" fill="#d3a55a" stroke="#6e4a1c" stroke-width="2" stroke-linejoin="round"/>
+ <path d="M308 45q4-2 8 0" stroke="#3a2410" stroke-width="1.8" fill="none"/><path d="M315 68h7" stroke="#3a2410" stroke-width="1.5"/><path d="M301 52q-4 5 0 11" stroke="#6e4a1c" fill="none" stroke-width="1.2"/>
+ <path d="M312 84L314 102L322 98L320 80" fill="none" stroke="#6e4a1c" stroke-width="1.2" stroke-dasharray="3 2"/>
+ <rect x="318" y="118" width="13" height="36" rx="2" fill="#b0603f" stroke="#6e4a1c" stroke-width="1.5"/><path d="M321 127h7M321 134h7M321 141h7" stroke="#6e4a1c" stroke-width=".8"/>
+ <path d="M0 184Q200 172 400 186V210H0z" fill="#e6c98a"/>
+ ${hot(SP,'sp')}</svg>`;
+wire('sp',SP);
+
+/* ---------- building theories ---------- */
+const pyr=`<path d="M8 48L37 8L66 48z" fill="#e3c178" stroke="#8a6426"/>`;
+const TH=[
+['Wet sand and sledges','C',`${pyr}<rect x="20" y="40" width="12" height="7" fill="#b98a42" stroke="#6e4a1c"/><path d="M16 48h22" stroke="#6e4a1c" stroke-width="2"/><path d="M40 44q4-6 8 0" stroke="#23507c" fill="none"/><circle cx="44" cy="47" r="1.5" fill="#23507c"/>`,
+ `Blocks were dragged on wooden sledges over tracks of wetted sand or Nile mud.`,
+ [`A Middle Kingdom tomb painting shows a man pouring water in front of a sledge carrying a 58 ton statue.`,`Laboratory tests in 2014 found damp sand cuts the pulling force roughly in half.`,`Sledges and hauling tracks of timber and mud have been excavated.`],[`None of substance. This is how stone moved on the flat.`]],
+['Boats on the Nile','C',`<path d="M0 44h74v10H0z" fill="#6fa3b5"/><path d="M14 42q22 12 46 0l-5 7H20z" fill="#6e4a1c"/><rect x="28" y="33" width="16" height="9" fill="#f6ecd0" stroke="#6e4a1c"/><path d="M52 42V20l14 16z" fill="#f6ecd0" stroke="#6e4a1c"/>`,
+ `Fine limestone and granite arrived by water, right to the foot of the plateau.`,
+ [`Merer's logbook describes the trips, the cargo and the harbour.`,`Sediment cores show a Nile branch and dredged basins beside the pyramid sites.`,`A 2024 study traced a dried-up branch running past 31 pyramids.`],[`Only the last few hundred metres uphill remain to be explained.`]],
+['A long straight ramp','H',`${pyr}<path d="M0 48L37 26V48z" fill="#b98a42" opacity=".8" stroke="#6e4a1c"/>`,
+ `One broad ramp against a single face, lengthened as the pyramid rose.`,
+ [`Ramp remains of rubble and mud survive at several pyramids, including Giza.`,`Simple, and ideal for the lower third where most of the stone is.`],[`To reach the top at a slope men can haul on, it would be over a kilometre long and contain more material than the pyramid.`,`There is no room for it at Giza and no sign of its debris.`]],
+['A ramp spiralling round the outside','H',`${pyr}<path d="M10 46L60 40L22 30L50 24L30 16" fill="none" stroke="#6e4a1c" stroke-width="2.5"/>`,
+ `A ramp wrapping the four faces like a mountain road.`,
+ [`Needs far less material than a straight ramp.`,`Zigzag ramps on a single face would also work and leave three corners visible.`],[`Covers the corners and edges, which surveyors needed to see to keep the shape true.`,`Turning multi-ton blocks at each corner is awkward.`]],
+['A ramp inside the pyramid','H',`${pyr}<path d="M14 44L56 40L24 32L48 26L32 18" fill="none" stroke="#23507c" stroke-width="2" stroke-dasharray="3 2"/>`,
+ `Jean-Pierre Houdin's proposal of 2007: an external ramp for the bottom third, then a corridor spiralling up just inside the faces.`,
+ [`A 1986 gravity survey showed a spiral-shaped low-density band.`,`A notch high on one corner looks like a turning platform.`,`Explains why no external ramp debris is found.`],[`The muon scans, which found other voids, have not shown a spiral corridor so far.`,`Not confirmed by any direct observation.`]],
+['Steep ramps with posts and ropes','L',`<path d="M4 50L64 14" stroke="#b98a42" stroke-width="8"/><path d="M4 50L64 14" stroke="#6e4a1c" stroke-width="1" stroke-dasharray="2 4"/><g stroke="#3a2410" stroke-width="2"><path d="M20 34v-8M34 26v-8M48 18v-8"/></g><rect x="26" y="30" width="9" height="6" fill="#f6ecd0" stroke="#6e4a1c" transform="rotate(-31 30 33)"/>`,
+ `Short, steep ramps where sledges were hauled using ropes run around fixed wooden posts for extra purchase.`,
+ [`Exactly such a ramp was found in 2018 at the Hatnub alabaster quarry: a 20° slope flanked by staircases and rows of post holes.`,`Inscriptions there date it to Khufu's time or before.`],[`It proves the technique existed. That it was used on the pyramid itself is an inference.`]],
+['Levering, course by course','H',`${pyr}<rect x="40" y="28" width="9" height="6" fill="#f6ecd0" stroke="#6e4a1c"/><path d="M30 40L52 30" stroke="#3a2410" stroke-width="2.5"/><path d="M36 42l4-6 4 6z" fill="#6e4a1c"/>`,
+ `Blocks rocked upward on timber packing, one step of the pyramid at a time. Herodotus describes "machines of short timbers".`,
+ [`Levers were certainly used for final positioning; sockets for them survive.`,`Plausible for the small number of blocks near the very top.`],[`Far too slow for millions of blocks.`,`Dangerous on narrow steps with heavy stones.`]],
+['A water-powered lift','H',`${pyr}<rect x="33" y="14" width="8" height="34" fill="#6fa3b5" stroke="#23507c"/><rect x="34" y="20" width="6" height="5" fill="#f6ecd0" stroke="#6e4a1c"/>`,
+ `A 2024 paper proposed that at Djoser's Step Pyramid, a nearby dam and the central shaft formed a hydraulic lift that floated stones upward.`,
+ [`The enclosure west of Saqqara could have held water.`,`The shaft and its granite plug are oddly engineered for a simple tomb.`],[`Many Egyptologists doubt there was enough reliable water.`,`No float, seal or wear marks have been found. Treated as speculative.`]]
+];
+TH.forEach(t=>{const d=el('div','th');d.innerHTML=`<button><svg class="mini" viewBox="0 0 74 54">${t[2]}</svg><span><h3>${t[0]}</h3> ${badge(t[1])}</span></button><div class="body"><p>${t[3]}</p><div class="pc">${t[4].map(x=>`<div class="pro"><b>For.</b> ${x}</div>`).join('')}${t[5].map(x=>`<div class="con"><b>Against.</b> ${x}</div>`).join('')}</div></div>`;d.querySelector('button').onclick=()=>d.classList.toggle('open');$('#theories').appendChild(d)});
+function calc(){const y=+$('#sy').value,d=+$('#sd').value,h=+$('#sh').value;$('#vy').textContent=y;$('#vd').textContent=d;$('#vh').textContent=h;
+ const perDay=2300000/(y*d),mins=h*60/perDay;$('#rate').textContent=mins<1?Math.round(mins*60)+' seconds':mins.toFixed(1)+' minutes';$('#perday').textContent='about '+Math.round(perDay)+' blocks a day'}
+['sy','sd','sh'].forEach(i=>$('#'+i).oninput=calc);calc();
+
+/* ---------- technology ---------- */
+const TI={
+ write:'<path d="M8 30l4-10L26 6l6 6-14 14z"/><path d="M22 10l6 6M8 30l6-2"/>',
+ time:'<circle cx="19" cy="19" r="13"/><path d="M19 10v9l6 4"/>',
+ build:'<path d="M4 32L19 6l15 26z"/><path d="M10 22h18M14 15h10"/>',
+ math:'<path d="M6 30L30 30L30 8z"/><path d="M24 30v-6h6"/>',
+ med:'<path d="M19 6v26M6 19h26"/><circle cx="19" cy="19" r="13"/>',
+ mat:'<path d="M12 6h14l-3 10a8 8 0 11-8 0z"/><path d="M12 22h14"/>',
+ water:'<path d="M4 14q5-5 10 0t10 0t10 0M4 22q5-5 10 0t10 0t10 0M4 30q5-5 10 0t10 0t10 0"/>',
+ soc:'<circle cx="13" cy="12" r="5"/><circle cx="26" cy="14" r="4"/><path d="M4 32a9 9 0 0118 0M20 32a7 7 0 0114-1"/>'
+};
+const TG={write:'Writing',time:'Time & sky',build:'Building',math:'Mathematics',med:'Medicine',mat:'Materials',water:'Water & ships',soc:'Society'};
+const T=[
+['write','Hieroglyphs','C','from c. 3250 BC',`A full writing system of about 700 signs that could record any sentence in the language, mixing sound signs with picture signs. Beside it ran a fast cursive script for everyday use.`],
+['write','Papyrus and ink','C','by c. 2900 BC',`Sheets made from split reed stems pressed crosswise, joined into rolls up to 40 metres long. Black ink from soot, red from ochre. Light, portable records made a large state governable.`],
+['write','An alphabet\'s ancestor','L','c. 1900–1800 BC',`Workers from the Levant at Egyptian turquoise mines in Sinai adapted a handful of hieroglyphs to write the sounds of their own language. That short sign list is the ancestor of the Phoenician, Greek and Latin alphabets.`],
+['time','The 365 day calendar','L','by c. 2800 BC',`Three seasons of four months. Simple enough that Greek astronomers preferred it for calculations, and the basis of the calendar in use today.`],
+['time','Twenty-four hours','C','by c. 2100 BC',`Night was divided by the rising of 36 star groups, giving twelve night hours; day was given twelve to match. Star tables are painted inside coffin lids. The hours stretched and shrank with the season.`],
+['time','Water clocks and shadow clocks','C','c. 1500–1400 BC',`A court official named Amenemhet claims in his tomb to have invented a water clock that corrected for the changing length of night. A real example from Karnak survives.`],
+['time','Finding true north','C','by c. 2600 BC',`Pyramid sides aligned to within a fraction of a degree using only the sky. The accuracy is measured; the method is inferred.`],
+['build','Building in cut stone','C','c. 2670 BC',`Djoser's complex is the first large structure of dressed stone anywhere. Its columns imitate bundled reeds because nobody had yet worked out what a stone column should look like.`],
+['build','Moving colossal weights','C','throughout',`Obelisks of 300 tons or more were floated on barges; one picture shows a barge carrying two. The unfinished obelisk still lying in the Aswan quarry would have weighed over 1,000 tons. It cracked and was abandoned, which is why we can see how it was cut.`],
+['build','Copper, sand and stone','C','throughout',`Copper saws and tube drills fed with wet quartz sand cut granite. The copper does not do the cutting; the sand does. Half-sawn blocks, drill cores and worn tools survive. Balls of dolerite, a rock harder than granite, were used to pound out obelisks.`],
+['build','The corbelled vault','C','c. 2600 BC',`Each course steps slightly inward until the gap closes. The Grand Gallery and the chambers of Sneferu's pyramids are roofed this way and have stood for 4,500 years.`],
+['math','Fractions and a value for pi','C','text c. 1550 BC',`The area of a circle was found by squaring eight ninths of its diameter. That implies pi of about 3.16, within one percent of the true value. All fractions were written as sums of unit fractions.`],
+['math','The slope of a pyramid','C','text c. 1550 BC',`Slope was measured by the <i>seked</i>: how many palms you move sideways for each cubit of height. Several problems in the Rhind Papyrus work one out. The Great Pyramid's seked is 5½ palms.`],
+['math','Volume of a cut-off pyramid','C','text c. 1850 BC',`The Moscow Papyrus gives the correct formula for the volume of a pyramid with its top sliced off. Nobody knows how they derived it without algebra.`],
+['math','Standard measures','C','by c. 2700 BC',`The royal cubit of about 52.4 cm, divided into 7 palms and 28 fingers. Stone and wooden cubit rods survive. Across the Great Pyramid's base the unit stays consistent to a fraction of a millimetre per cubit.`],
+['med','Surgery by observation','C','text c. 1600 BC',`The Edwin Smith Papyrus lists 48 injuries from the head down. Each has an examination, a diagnosis and a verdict: treatable, uncertain, or "an ailment not to be treated". It contains the first written word for the brain and notes that head injuries can paralyse limbs.`],
+['med','Remedies, good and bad','C','text c. 1550 BC',`The Ebers Papyrus has about 700 prescriptions. Honey on wounds works. Willow for pain works. Crocodile dung does not. Medicine and spells sat side by side.`],
+['med','Mummification','C','c. 3500 BC onward',`Remove the organs, dry the body in natron salt for about forty days, then seal with resins. A workshop excavated at Saqqara still had labelled jars. Analysis in 2023 found resins imported from as far as south-east Asia.`],
+['mat','Faience and glass','C','faience before 3000 BC',`A glazed ceramic of crushed quartz that fires to a bright turquoise, made in huge quantities. True glass vessels follow around 1500 BC.`],
+['mat','Iron from the sky','C','c. 1323 BC',`Tutankhamun's dagger blade is rich in nickel and cobalt in the ratio found in meteorites. Egyptians had a phrase for it that translates as "iron of the sky".`],
+['water','Sewn ships','C','c. 2560 BC',`Khufu's ship has no nails. Its cedar planks are stitched with rope through angled holes, so it could be taken apart and carried. Seagoing versions sailed to Lebanon for timber and down the Red Sea to Punt.`],
+['water','Measuring the flood','C','by c. 3000 BC',`Stairs and wells marked in cubits recorded each year's flood height. Early annals list a figure for every year. The level set the tax for the season ahead: an early case of data-driven government.`],
+['water','A man-made harbour','C','c. 2600 BC',`Wadi al-Jarf on the Red Sea has a stone jetty, storage galleries and anchors. It is the oldest known artificial seaport.`],
+['soc','A state that counted','C','by c. 2900 BC',`A census of cattle every two years, land registers, ration lists, and scribes trained in schools. This is the real technology behind the pyramids.`],
+['soc','Workers who could read','C','c. 1500–1100 BC',`At Deir el-Medina, the village of the royal tomb builders, thousands of scribbled flakes of stone survive: laundry lists, love poems, excuses for missing work, lawsuits.`],
+['soc','A treaty between equals','C','c. 1259 BC',`Mutual defence, return of fugitives, and a promise not to punish them. A copy hangs at the United Nations headquarters.`]
+];
+let tf='all';
+function drawTech(){const c=$('#tchips');c.innerHTML='';[['all','All'],...Object.entries(TG)].forEach(([k,l])=>{const b=el('button','chip'+(tf==k?' on':''));b.textContent=l;b.onclick=()=>{tf=k;drawTech()};c.appendChild(b)});
+ const box=$('#techlist');box.innerHTML='';T.filter(t=>tf=='all'||t[0]==tf).forEach(t=>{const b=el('button','tk',`<svg viewBox="0 0 38 38">${TI[t[0]]}</svg><span><h3>${t[1]}</h3> ${badge(t[2])}<br><small>${t[3]}</small><p>${t[4]}</p></span>`);b.onclick=()=>b.classList.toggle('open');box.appendChild(b)})}
+drawTech();
+
+/* ---------- museum ---------- */
+const PHC={};let okPhotos=0,badPhotos=0;
+const glyph=`<svg viewBox="0 0 40 40" fill="none" stroke="#8a6426" stroke-width="1.6"><path d="M4 20q16-16 32 0q-16 16-32 0z"/><circle cx="20" cy="20" r="5" fill="#8a6426"/><path d="M20 26v8q-4 2-8 0M30 23q4 6 0 10"/></svg>`;
+async function getPhoto(w){if(PHC[w]!==undefined)return PHC[w];
+ try{const r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(w));const j=await r.json();PHC[w]=(j.thumbnail&&j.thumbnail.source)||null}catch(e){PHC[w]=null}
+ return PHC[w]}
+async function loadPhoto(w,box,cred){if(!box)return;box.innerHTML=glyph;const src=await getPhoto(w);
+ if(!src){badPhotos++;note();if(cred)cred.innerHTML=`Photo could not load here. <a href="https://en.wikipedia.org/wiki/${w}" target="_blank" rel="noopener">See it on Wikipedia</a>`;return}
+ const im=new Image();im.alt=w.replace(/_/g,' ');im.loading='lazy';
+ const big=src.replace(/\/(\d+)px-/,'/500px-');let tried=false;
+ im.onload=()=>{box.innerHTML='';box.appendChild(im);okPhotos++;note();if(cred)cred.innerHTML=`Photo: Wikimedia Commons, via <a href="https://en.wikipedia.org/wiki/${w}" target="_blank" rel="noopener">Wikipedia</a>`};
+ im.onerror=()=>{if(!tried){tried=true;im.src=src}else{badPhotos++;note()}};im.src=big}
+function note(){$('#phnote').textContent=okPhotos?'':(badPhotos?'Photographs are blocked in this viewer. Open the HTML file in Safari or Chrome to see them; every card still links to its photo.':'')}
+const M=[
+['Narmer_Palette','Narmer Palette','c. 3100 BC','Egyptian Museum, Cairo','C',`A ceremonial slate for grinding eye paint, 64 cm tall, carved on both faces. One king, two crowns. The oldest historical document from Egypt and already drawn in the style that lasted three thousand years.`],
+['Khufu_Statuette','The only face of Khufu','c. 2570 BC','Cairo','C',`An ivory figure 7.5 cm high, found at Abydos in 1903. The builder of the largest pyramid is known from the smallest royal statue. The head had broken off and took three weeks of sieving to find.`],
+['Khufu_ship','Khufu\'s ship','c. 2560 BC','Grand Egyptian Museum, Giza','C',`43 metres of Lebanese cedar, found in 1,224 pieces in a sealed pit and reassembled over fourteen years. It moved to the new museum in 2021 inside a custom steel cage.`],
+['Diary_of_Merer','The Diary of Merer','c. 2560 BC','Egyptian Museum, Cairo','C',`A boat captain's timesheet and the only eyewitness document of the Great Pyramid under construction. The oldest inscribed papyrus known.`],
+['Khafre_Enthroned','Khafre Enthroned','c. 2540 BC','Cairo','C',`Carved from a very hard dark stone quarried deep in the Nubian desert. The falcon god Horus wraps his wings around the king's head. This is the face usually compared with the Sphinx.`],
+['The_Seated_Scribe','The Seated Scribe','c. 2500 BC','Louvre, Paris','C',`Painted limestone with eyes of rock crystal set in copper. Not a king: a middle-aged official with a soft belly, pen hand ready. The class of people who made the state work.`],
+['Palermo_Stone','The Palermo Stone','c. 2400 BC','Palermo, Sicily','C',`A fragment of royal annals listing kings year by year back to the first dynasty, with the Nile flood height for each. One of the main supports of early chronology.`],
+['Rhind_Mathematical_Papyrus','Rhind Mathematical Papyrus','c. 1550 BC','British Museum, London','C',`Five metres of worked problems. Its opening line promises "the correct method of reckoning, for grasping the meaning of things".`],
+['Edwin_Smith_Papyrus','Edwin Smith Papyrus','c. 1600 BC','New York Academy of Medicine','C',`The oldest known surgical text, striking for how little magic it contains.`],
+['Nefertiti_Bust','Bust of Nefertiti','c. 1345 BC','Neues Museum, Berlin','C',`Found in 1912 in the workshop of the sculptor Thutmose at Amarna. Painted limestone over a plaster skin; one eye was never inlaid. Egypt has asked for its return for a century.`],
+['Amarna_letters','The Amarna letters','c. 1350 BC','Berlin, London, Cairo','C',`About 380 clay tablets in Babylonian cuneiform: the foreign office files of Akhenaten's court. Kings of Babylon and Mitanni haggle over gold and marriages; governors in Canaan beg for troops.`],
+['Mask_of_Tutankhamun','Mask of Tutankhamun','c. 1323 BC','Grand Egyptian Museum, Giza','C',`Just over ten kilograms of gold inlaid with lapis lazuli, quartz and coloured glass. It lay directly on the wrapped head of the king. Some specialists think it was first made for someone else and re-inscribed.`],
+['Younger_Memnon','The Younger Memnon','c. 1270 BC','British Museum, London','C',`The upper part of a colossal Ramesses II, over seven tons, hauled from Thebes in 1816. Its arrival in London prompted Shelley to write "Ozymandias".`],
+['Merneptah_Stele','Merneptah Stela','c. 1208 BC','Egyptian Museum, Cairo','C',`A three metre slab of granite. Near the bottom, in a list of defeated peoples, is the earliest known mention of Israel.`],
+['Turin_King_List','The Turin King List','c. 1250 BC','Museo Egizio, Turin','C',`A papyrus naming kings with their reign lengths, including minor ones other lists leave out. It arrived in Italy in pieces and is now over 160 fragments. Much of our dynasty order depends on it.`],
+['Great_Sphinx_of_Tanis','Great Sphinx of Tanis','c. 2600 BC or later','Louvre, Paris','L',`A granite sphinx so admired that at least four later kings carved their names on it. Its true date is debated: it may be as old as the Giza Sphinx.`],
+['Rosetta_Stone','The Rosetta Stone','196 BC','British Museum, London','C',`A tax decree, dull in content, written in three scripts. Because scholars could read the Greek, it gave them the key to the other two. Without it, almost nothing on this page would be known.`],
+['Dendera_zodiac','The Dendera Zodiac','c. 50 BC','Louvre, Paris','C',`A ceiling relief mapping the sky, with the Babylonian zodiac signs alongside Egyptian constellations. It was sawn out of the temple roof in 1821. It dates from Cleopatra's lifetime, not from the deep past as early visitors believed.`]
+].map(m=>({t:m[1],s:m[4],sub:m[2],wiki:m[0],h:`<div class="ph"></div><p class="cred"></p><div class="kv">Where</div><p>${m[3]}</p><div class="kv">Why it matters</div><p>${m[5]}</p>`,m}));
+M.forEach((d,i)=>{const b=el('button','card',`<span class="ph">${glyph}</span><h3>${d.t}</h3><small>${d.m[2]}<br>${d.m[3]}</small>`);b.onclick=()=>sheet(M,i);$('#mgrid').appendChild(b)});
+const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);loadPhoto(M[+e.target.dataset.i].wiki,e.target.querySelector('.ph'))}})},{rootMargin:'300px'}):null;
+$$('#mgrid .card').forEach((c,i)=>{c.dataset.i=i;io?io.observe(c):loadPhoto(M[i].wiki,c.querySelector('.ph'))});
+
+/* ---------- alternative theories ---------- */
+const A=[
+['Ancient astronauts built them','F',`Popularised by Erich von Däniken's 1968 bestseller: the work was beyond Bronze Age people, so someone else did it or taught them.`,
+ `The scale is staggering, the precision is real, and school history rarely explains how it was done.`,
+ `We have the quarries, the tools, the ramps, the unfinished and failed attempts, the workers' town, their bakeries, their graves and their payroll. Not one object of unexplained material or manufacture has been found. The argument also assumes Africans of 2500 BC could not organise a great project, which the evidence flatly contradicts.`],
+['A lost civilisation, 12,000 years ago','F',`Graham Hancock and others propose that Giza preserves the plan or knowledge of an advanced Ice Age culture, wiped out around 10,500 BC.`,
+ `It offers a single grand story, and sites like Göbekli Tepe show that people built in stone earlier than once thought.`,
+ `Göbekli Tepe left plenty of evidence of its builders. At Giza there is nothing before the dynasties: no settlement, tools, rubbish or burials from such a people. Mortar from the pyramids dates to about 2600–2500 BC.`],
+['The pyramids copy Orion\'s Belt','H',`Robert Bauval noted in the 1990s that the three Giza pyramids, with the third smaller and offset, resemble the three belt stars.`,
+ `There is a real basis: the Pyramid Texts link the dead king with Orion, and one shaft of the Great Pyramid points to where Orion's belt crossed the sky.`,
+ `The match requires turning the map upside down relative to the sky, and other pyramids do not fit the rest of the constellation. Most Egyptologists accept that stars mattered to the design but doubt a planned map. The added claim that the layout records 10,500 BC has no support.`],
+['The Great Pyramid was a power plant','F',`Christopher Dunn argued in 1998 that the chambers and shafts formed a machine producing energy from vibration and hydrogen.`,
+ `The interior is strange. There are no decorations, the passages look engineered, and the granite chamber resonates.`,
+ `No wiring, conductors, residues, fuel or products have been found, and no text or image from Egypt shows electrical devices. The same features fit a sealed tomb: plugs, portcullis slabs and weight-relieving spaces.`],
+['The Dendera "light bulb"','F',`A relief in a crypt of the Hathor temple shows a bulb-shaped outline with a wavy line inside, held up by a pillar.`,
+ `Side by side with a drawing of a nineteenth-century discharge tube, it does look similar.`,
+ `The hieroglyphs beside it describe the scene: a lotus flower giving birth to a snake, a standard image of the sun rising at creation. The "socket" is the lotus stem and the "insulator" is the <i>djed</i> pillar, a common symbol. The temple is Ptolemaic, long after the pyramids.`],
+['The Abydos "helicopter"','F',`A ceiling beam in the temple of Seti I seems to show a helicopter, a submarine and a jet.`,
+ `The photograph is genuine and unretouched versions exist.`,
+ `It is two inscriptions on top of each other. Seti I's titles were carved, then filled with plaster and recut with those of his son Ramesses II. The plaster fell out, leaving both sets of signs merged. Each can be read separately.`],
+['The Saqqara "glider"','F',`A small wooden bird from a tomb of about 200 BC, with straight wings and an upright tail, is said to be a model aircraft.`,
+ `Its tail is vertical, unlike a real bird's.`,
+ `It has no tailplane and tests of accurate replicas show it does not glide stably. It has legs' sockets and painted eyes. It is most likely a toy or a falcon figure for a ceremonial mast.`],
+['A hidden city under Khafre\'s pyramid','F',`In 2025 an Italian group announced that satellite radar showed huge columns and chambers hundreds of metres below the pyramid.`,
+ `New scanning has found real voids at Giza, so more seemed plausible.`,
+ `Radar of that kind penetrates rock by centimetres to a few metres, not hundreds. Radar specialists and Egyptian authorities rejected the claim, and the result has not been reproduced. The muon discoveries are different: they were replicated by independent teams and then seen by camera.`]
+];
+A.forEach(a=>{const d=el('div','th');d.innerHTML=`<button style="grid-template-columns:1fr"><span><h3>${a[0]}</h3> ${badge(a[1])}</span></button><div class="body"><p><b>The claim.</b> ${a[2]}</p><div class="pc"><div class="pro"><b>Why it appeals.</b> ${a[3]}</div><div class="con"><b>What the evidence shows.</b> ${a[4]}</div></div></div>`;d.querySelector('button').onclick=()=>d.classList.toggle('open');$('#altlist').appendChild(d)});
+
+/* ---------- questions ---------- */
+[
+['Why were the pyramids built?',`Mostly answered: as royal tombs and as engines of the king's rebirth, set inside temple complexes that served his cult. What stays open is how much weight to give each purpose, and why the form was chosen. The Egyptians of the fourth dynasty left no explanation in their own words. The first texts come two centuries later.`],
+['Where is Khufu?',`His granite coffin is empty and no trace of his burial has ever been identified. Robbery is the simple answer. A minority suspect the real burial is somewhere undiscovered, perhaps connected to the unexplored voids.`],
+['Has any king been found inside his pyramid?',`Not securely. Fragments of mummies have come from a few pyramids, but dating has shown some to be later intrusions. Every large pyramid had been entered long before archaeologists arrived.`],
+['How did the blocks reach the top?',`The lower third is explained. For the upper levels, where the working area shrinks and ramps become impractical, there are several workable proposals and no direct evidence to choose between them.`],
+['What is the Big Void?',`A space the size of a passenger aircraft cabin, confirmed by physics and seen by no one. A less invasive way in is being studied.`],
+['What lies behind the small doors in the shafts?',`Two stone slabs with copper fittings, 60 metres up shafts only 20 cm wide. Purpose unknown. The last robot visit was in 2011.`],
+['How exactly did they find true north?',`Several star and sun methods reach the measured accuracy. A slight shared twist in the alignment of successive pyramids may hold the answer, since it hints at a method that drifted with the slow wobble of the sky.`],
+['Who carved the Sphinx, and what did they call it?',`Probably Khafre. No name for the statue survives from its own age, and no builder signed it.`],
+['Why did Sneferu need three pyramids?',`He moved more stone than his son did at Giza. Engineering failure explains some of it, but he seems to have completed and used more than one.`],
+['How did Tutankhamun die?',`Illness, an infected fracture, an accident and inherited disorders have all been argued from the same remains. The body was badly damaged when it was unwrapped in 1925.`],
+['Where are Nefertiti, Alexander and Cleopatra?',`Three of the most famous burials in history are missing. Radar claims of hidden rooms behind Tutankhamun's tomb were tested and not confirmed. Alexander's tomb was a tourist site in Roman Alexandria and then vanishes from the record.`],
+['Where was the land of Punt?',`Egyptians sailed there for incense, gold and baboons for a thousand years and never wrote down where it was. Chemical tests on mummified baboons point to the Horn of Africa, around Eritrea and Somalia.`],
+['Who were the Sea Peoples?',`Raiders and migrants who brought down several Bronze Age kingdoms around 1200 BC and were stopped at Egypt's border. Their origins, somewhere around the Aegean and Anatolia, are still pieced together from a few names and ship drawings.`],
+['Where is Imhotep?',`The architect of the first pyramid was later worshipped as a god of healing. His tomb, almost certainly at Saqqara, has been sought for a century.`],
+['What ended the Old Kingdom?',`Drought, an over-long reign, the cost of maintaining dead kings' cults, and ambitious governors all appear in the evidence. Which mattered most is unsettled.`],
+['What have we still not dug up?',`A great deal. Archaeologists commonly estimate that well under half of Egypt's ancient sites have been excavated, and much lies under modern towns and fields. The logbook that names Khufu's pyramid was found in 2013.`]
+].forEach(q=>{const b=el('button','q',`<h3>${q[0]}</h3><p>${q[1]}</p>`);b.onclick=()=>b.classList.toggle('open');$('#qlist').appendChild(b)});
+</script>
+</body>
+</html>

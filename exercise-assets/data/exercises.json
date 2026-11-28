@@ -1,0 +1,2720 @@
+[
+ {
+  "id": "bench-press",
+  "name": "Bench Press",
+  "muscle": "chest",
+  "equipment": "barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "incline-bench-press",
+  "name": "Incline Bench Press",
+  "muscle": "chest",
+  "equipment": "barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "incline-dumbbell-press",
+  "name": "Incline Dumbbell Press",
+  "muscle": "chest",
+  "equipment": "dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "dumbbell-bench-press",
+  "name": "Dumbbell Bench Press",
+  "muscle": "chest",
+  "equipment": "dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "decline-bench-press",
+  "name": "Decline Bench Press",
+  "muscle": "chest",
+  "equipment": "barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "machine-chest-press",
+  "name": "Machine Chest Press",
+  "muscle": "chest",
+  "equipment": "machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "pec-deck",
+  "name": "Pec Deck",
+  "muscle": "chest",
+  "equipment": "machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "cable-fly",
+  "name": "Cable Fly",
+  "muscle": "chest",
+  "equipment": "cable",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "push-up",
+  "name": "Push-up",
+  "muscle": "chest",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "weighted-push-up",
+  "name": "Weighted Push-up",
+  "muscle": "chest",
+  "equipment": "bodyweight",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "overhead-press",
+  "name": "Overhead Press",
+  "muscle": "shoulders",
+  "equipment": "barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "seated-dumbbell-press",
+  "name": "Dumbbell Seated Shoulder Press",
+  "muscle": "shoulders",
+  "equipment": "dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "arnold-press",
+  "name": "Arnold Press",
+  "muscle": "shoulders",
+  "equipment": "dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "lateral-raise",
+  "name": "Lateral Raise",
+  "muscle": "shoulders",
+  "equipment": "dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "cable-lateral-raise",
+  "name": "Cable Lateral Raise",
+  "muscle": "shoulders",
+  "equipment": "cable",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "front-raise",
+  "name": "Front Raise",
+  "muscle": "shoulders",
+  "equipment": "dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "rear-delt-fly",
+  "name": "Rear Delt Fly",
+  "muscle": "shoulders",
+  "equipment": "dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "reverse-pec-deck",
+  "name": "Reverse Pec Deck",
+  "muscle": "shoulders",
+  "equipment": "machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "face-pull",
+  "name": "Face Pull",
+  "muscle": "upper",
+  "equipment": "cable",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "upright-row",
+  "name": "Upright Row",
+  "muscle": "shoulders",
+  "equipment": "barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "deadlift",
+  "name": "Deadlift",
+  "muscle": "hamstrings",
+  "equipment": "barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "romanian-deadlift",
+  "name": "Romanian Deadlift",
+  "muscle": "hamstrings",
+  "equipment": "barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "barbell-row",
+  "name": "Barbell Row",
+  "muscle": "back",
+  "equipment": "barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "t-bar-row",
+  "name": "T-Bar Row",
+  "muscle": "back",
+  "equipment": "machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "dumbbell-bent-over-row",
+  "name": "Dumbbell Bent Over Row",
+  "muscle": "back",
+  "equipment": "dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "one-arm-dumbbell-row",
+  "name": "One-Arm Dumbbell Row",
+  "muscle": "back",
+  "equipment": "dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "chest-supported-row",
+  "name": "Chest Supported Row",
+  "muscle": "back",
+  "equipment": "machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "seated-row",
+  "name": "Seated Cable Row",
+  "muscle": "back",
+  "equipment": "cable",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "machine-row",
+  "name": "Machine Row",
+  "muscle": "back",
+  "equipment": "machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "lat-pulldown",
+  "name": "Lat Pulldown",
+  "muscle": "lats",
+  "equipment": "cable",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "close-grip-lat-pulldown",
+  "name": "Close-Grip Lat Pulldown",
+  "muscle": "lats",
+  "equipment": "cable",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "straight-arm-pulldown",
+  "name": "Straight-Arm Pulldown",
+  "muscle": "lats",
+  "equipment": "cable",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "pull-up",
+  "name": "Pull-up",
+  "muscle": "lats",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "assisted-pull-up",
+  "name": "Assisted Pull-up",
+  "muscle": "lats",
+  "equipment": "machine",
+  "type": "assisted_bodyweight",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "weighted-pull-up",
+  "name": "Weighted Pull-up",
+  "muscle": "lats",
+  "equipment": "bodyweight",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "chin-up",
+  "name": "Chin-up",
+  "muscle": "biceps",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "shrug",
+  "name": "Barbell Shrug",
+  "muscle": "upper",
+  "equipment": "barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "squat",
+  "name": "Squat",
+  "muscle": "quads",
+  "equipment": "barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "front-squat",
+  "name": "Front Squat",
+  "muscle": "quads",
+  "equipment": "barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "hack-squat",
+  "name": "Hack Squat",
+  "muscle": "quads",
+  "equipment": "machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "leg-press",
+  "name": "Leg Press",
+  "muscle": "quads",
+  "equipment": "machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "bulgarian-split-squat",
+  "name": "Bulgarian Split Squat",
+  "muscle": "quads",
+  "equipment": "dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "walking-lunge",
+  "name": "Walking Lunge",
+  "muscle": "quads",
+  "equipment": "dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "step-up",
+  "name": "Step-Up",
+  "muscle": "quads",
+  "equipment": "dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "leg-extension",
+  "name": "Leg Extension",
+  "muscle": "quads",
+  "equipment": "machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "leg-curl",
+  "name": "Leg Curl",
+  "muscle": "hamstrings",
+  "equipment": "machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "seated-leg-curl",
+  "name": "Seated Leg Curl",
+  "muscle": "hamstrings",
+  "equipment": "machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "hip-thrust",
+  "name": "Hip Thrust",
+  "muscle": "glutes",
+  "equipment": "barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "glute-bridge",
+  "name": "Glute Bridge",
+  "muscle": "glutes",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "good-morning",
+  "name": "Good Morning",
+  "muscle": "hamstrings",
+  "equipment": "barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "standing-calf-raise",
+  "name": "Standing Calf Raise",
+  "muscle": "calves",
+  "equipment": "machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "seated-calf-raise",
+  "name": "Seated Calf Raise",
+  "muscle": "calves",
+  "equipment": "machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "bicep-curl",
+  "name": "Bicep Curl",
+  "muscle": "biceps",
+  "equipment": "dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "hammer-curl",
+  "name": "Hammer Curl",
+  "muscle": "biceps",
+  "equipment": "dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "preacher-curl",
+  "name": "Preacher Curl",
+  "muscle": "biceps",
+  "equipment": "machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "cable-curl",
+  "name": "Cable Curl",
+  "muscle": "biceps",
+  "equipment": "cable",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "reverse-curl",
+  "name": "Reverse Curl",
+  "muscle": "forearms",
+  "equipment": "barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "wrist-curl",
+  "name": "Wrist Curl",
+  "muscle": "forearms",
+  "equipment": "barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "tricep-pushdown",
+  "name": "Tricep Pushdown",
+  "muscle": "triceps",
+  "equipment": "cable",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "overhead-tricep-extension",
+  "name": "Overhead Tricep Extension",
+  "muscle": "triceps",
+  "equipment": "cable",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "skull-crusher",
+  "name": "Skull Crusher",
+  "muscle": "triceps",
+  "equipment": "barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "close-grip-bench-press",
+  "name": "Close-Grip Bench Press",
+  "muscle": "triceps",
+  "equipment": "barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "dip",
+  "name": "Dip",
+  "muscle": "triceps",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "assisted-dip",
+  "name": "Assisted Dip",
+  "muscle": "triceps",
+  "equipment": "machine",
+  "type": "assisted_bodyweight",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "plank",
+  "name": "Plank",
+  "muscle": "abs",
+  "equipment": "bodyweight",
+  "type": "duration",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "side-plank",
+  "name": "Side Plank",
+  "muscle": "abs",
+  "equipment": "bodyweight",
+  "type": "duration",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "hanging-leg-raise",
+  "name": "Hanging Leg Raise",
+  "muscle": "abs",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "cable-crunch",
+  "name": "Cable Crunch",
+  "muscle": "abs",
+  "equipment": "cable",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "ab-wheel",
+  "name": "Ab Wheel Rollout",
+  "muscle": "abs",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "running",
+  "name": "Running",
+  "muscle": "quads",
+  "equipment": "cardio",
+  "type": "distance_duration",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "walking",
+  "name": "Walking",
+  "muscle": "quads",
+  "equipment": "cardio",
+  "type": "distance_duration",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "cycling",
+  "name": "Cycling",
+  "muscle": "quads",
+  "equipment": "cardio",
+  "type": "distance_duration",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "rowing",
+  "name": "Rowing",
+  "muscle": "back",
+  "equipment": "cardio",
+  "type": "distance_duration",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "stair-climber",
+  "name": "Stair Climber",
+  "muscle": "quads",
+  "equipment": "cardio",
+  "type": "duration",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "dumbbell-fly",
+  "name": "Dumbbell Fly",
+  "muscle": "chest",
+  "equipment": "dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "incline-cable-fly",
+  "name": "Incline Cable Fly",
+  "muscle": "chest",
+  "equipment": "cable",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "decline-dumbbell-press",
+  "name": "Decline Dumbbell Press",
+  "muscle": "chest",
+  "equipment": "dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "smith-machine-bench-press",
+  "name": "Smith Machine Bench Press",
+  "muscle": "chest",
+  "equipment": "machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "landmine-press",
+  "name": "Landmine Press",
+  "muscle": "shoulders",
+  "equipment": "barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "chest-dip",
+  "name": "Chest Dip",
+  "muscle": "chest",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "weighted-dip",
+  "name": "Weighted Dip",
+  "muscle": "triceps",
+  "equipment": "bodyweight",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "machine-shoulder-press",
+  "name": "Machine Shoulder Press",
+  "muscle": "shoulders",
+  "equipment": "machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "standing-dumbbell-press",
+  "name": "Standing Dumbbell Press",
+  "muscle": "shoulders",
+  "equipment": "dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "push-press",
+  "name": "Push Press",
+  "muscle": "shoulders",
+  "equipment": "barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "machine-lateral-raise",
+  "name": "Machine Lateral Raise",
+  "muscle": "shoulders",
+  "equipment": "machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "cable-front-raise",
+  "name": "Cable Front Raise",
+  "muscle": "shoulders",
+  "equipment": "cable",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "plate-front-raise",
+  "name": "Plate Front Raise",
+  "muscle": "shoulders",
+  "equipment": "dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "bent-over-rear-delt-raise",
+  "name": "Bent-Over Rear Delt Raise",
+  "muscle": "shoulders",
+  "equipment": "dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "cable-rear-delt-fly",
+  "name": "Cable Rear Delt Fly",
+  "muscle": "shoulders",
+  "equipment": "cable",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "pendlay-row",
+  "name": "Pendlay Row",
+  "muscle": "back",
+  "equipment": "barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "inverted-row",
+  "name": "Inverted Row",
+  "muscle": "back",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "meadows-row",
+  "name": "Meadows Row",
+  "muscle": "back",
+  "equipment": "barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "single-arm-cable-row",
+  "name": "Single-Arm Cable Row",
+  "muscle": "back",
+  "equipment": "cable",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "wide-grip-lat-pulldown",
+  "name": "Wide-Grip Lat Pulldown",
+  "muscle": "lats",
+  "equipment": "cable",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "neutral-grip-pull-up",
+  "name": "Neutral-Grip Pull-up",
+  "muscle": "lats",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "assisted-chin-up",
+  "name": "Assisted Chin-up",
+  "muscle": "biceps",
+  "equipment": "machine",
+  "type": "assisted_bodyweight",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "weighted-chin-up",
+  "name": "Weighted Chin-up",
+  "muscle": "biceps",
+  "equipment": "bodyweight",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "rack-pull",
+  "name": "Rack Pull",
+  "muscle": "back",
+  "equipment": "barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "back-extension",
+  "name": "Back Extension",
+  "muscle": "lower",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "dumbbell-shrug",
+  "name": "Dumbbell Shrug",
+  "muscle": "upper",
+  "equipment": "dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "goblet-squat",
+  "name": "Goblet Squat",
+  "muscle": "quads",
+  "equipment": "dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "smith-machine-squat",
+  "name": "Smith Machine Squat",
+  "muscle": "quads",
+  "equipment": "machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "belt-squat",
+  "name": "Belt Squat",
+  "muscle": "quads",
+  "equipment": "machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "sumo-deadlift",
+  "name": "Sumo Deadlift",
+  "muscle": "hamstrings",
+  "equipment": "barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "trap-bar-deadlift",
+  "name": "Trap Bar Deadlift",
+  "muscle": "hamstrings",
+  "equipment": "barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "lying-leg-curl",
+  "name": "Lying Leg Curl",
+  "muscle": "hamstrings",
+  "equipment": "machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "nordic-hamstring-curl",
+  "name": "Nordic Hamstring Curl",
+  "muscle": "hamstrings",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "single-leg-romanian-deadlift",
+  "name": "Single-Leg Romanian Deadlift",
+  "muscle": "hamstrings",
+  "equipment": "dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "reverse-lunge",
+  "name": "Reverse Lunge",
+  "muscle": "quads",
+  "equipment": "dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "split-squat",
+  "name": "Split Squat",
+  "muscle": "quads",
+  "equipment": "dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "cable-kickback",
+  "name": "Cable Kickback",
+  "muscle": "glutes",
+  "equipment": "cable",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "hip-abduction-machine",
+  "name": "Hip Abduction Machine",
+  "muscle": "glutes",
+  "equipment": "machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "single-leg-glute-bridge",
+  "name": "Single-Leg Glute Bridge",
+  "muscle": "glutes",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "barbell-glute-bridge",
+  "name": "Barbell Glute Bridge",
+  "muscle": "glutes",
+  "equipment": "barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "dumbbell-glute-bridge",
+  "name": "Dumbbell Glute Bridge",
+  "muscle": "glutes",
+  "equipment": "dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "dumbbell-hip-thrust",
+  "name": "Dumbbell Hip Thrust",
+  "muscle": "glutes",
+  "equipment": "dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "smith-machine-hip-thrust",
+  "name": "Smith Machine Hip Thrust",
+  "muscle": "glutes",
+  "equipment": "machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "smith-machine-romanian-deadlift",
+  "name": "Smith Machine Romanian Deadlift",
+  "muscle": "hamstrings",
+  "equipment": "machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "dumbbell-romanian-deadlift",
+  "name": "Dumbbell Romanian Deadlift",
+  "muscle": "hamstrings",
+  "equipment": "dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "kettlebell-romanian-deadlift",
+  "name": "Kettlebell Romanian Deadlift",
+  "muscle": "hamstrings",
+  "equipment": "kettlebell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "cable-pull-through",
+  "name": "Cable Pull-Through",
+  "muscle": "glutes",
+  "equipment": "cable",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "machine-glute-kickback",
+  "name": "Machine Glute Kickback",
+  "muscle": "glutes",
+  "equipment": "machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "cable-standing-hip-abduction",
+  "name": "Cable Standing Hip Abduction",
+  "muscle": "glutes",
+  "equipment": "cable",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "cable-standing-hip-adduction",
+  "name": "Cable Standing Hip Adduction",
+  "muscle": "glutes",
+  "equipment": "cable",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "hip-adduction-machine",
+  "name": "Hip Adduction Machine",
+  "muscle": "glutes",
+  "equipment": "machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "smith-machine-bulgarian-split-squat",
+  "name": "Smith Machine Bulgarian Split Squat",
+  "muscle": "quads",
+  "equipment": "machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "smith-machine-reverse-lunge",
+  "name": "Smith Machine Reverse Lunge",
+  "muscle": "quads",
+  "equipment": "machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "smith-machine-split-squat",
+  "name": "Smith Machine Split Squat",
+  "muscle": "quads",
+  "equipment": "machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "heel-elevated-goblet-squat",
+  "name": "Heel-Elevated Goblet Squat",
+  "muscle": "quads",
+  "equipment": "dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "dumbbell-sumo-squat",
+  "name": "Dumbbell Sumo Squat",
+  "muscle": "glutes",
+  "equipment": "dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "dumbbell-sumo-deadlift",
+  "name": "Dumbbell Sumo Deadlift",
+  "muscle": "hamstrings",
+  "equipment": "dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "front-foot-elevated-split-squat",
+  "name": "Front-Foot Elevated Split Squat",
+  "muscle": "quads",
+  "equipment": "dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "deficit-reverse-lunge",
+  "name": "Deficit Reverse Lunge",
+  "muscle": "glutes",
+  "equipment": "dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "dumbbell-lateral-lunge",
+  "name": "Dumbbell Lateral Lunge",
+  "muscle": "quads",
+  "equipment": "dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "dumbbell-curtsy-lunge",
+  "name": "Dumbbell Curtsy Lunge",
+  "muscle": "glutes",
+  "equipment": "dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "landmine-squat",
+  "name": "Landmine Squat",
+  "muscle": "quads",
+  "equipment": "barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "landmine-romanian-deadlift",
+  "name": "Landmine Romanian Deadlift",
+  "muscle": "hamstrings",
+  "equipment": "barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "kettlebell-swing",
+  "name": "Kettlebell Swing",
+  "muscle": "glutes",
+  "equipment": "kettlebell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "glute-focused-back-extension",
+  "name": "Glute-Focused Back Extension",
+  "muscle": "glutes",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "reverse-hyperextension",
+  "name": "Reverse Hyperextension",
+  "muscle": "glutes",
+  "equipment": "machine",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "donkey-calf-raise",
+  "name": "Donkey Calf Raise",
+  "muscle": "calves",
+  "equipment": "machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "leg-press-calf-raise",
+  "name": "Leg Press Calf Raise",
+  "muscle": "calves",
+  "equipment": "machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "wall-sit",
+  "name": "Wall Sit",
+  "muscle": "quads",
+  "equipment": "bodyweight",
+  "type": "duration",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "jump-squat",
+  "name": "Jump Squat",
+  "muscle": "quads",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "incline-dumbbell-curl",
+  "name": "Incline Dumbbell Curl",
+  "muscle": "biceps",
+  "equipment": "dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "concentration-curl",
+  "name": "Concentration Curl",
+  "muscle": "biceps",
+  "equipment": "dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "ez-bar-curl",
+  "name": "EZ-Bar Curl",
+  "muscle": "biceps",
+  "equipment": "barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "spider-curl",
+  "name": "Spider Curl",
+  "muscle": "biceps",
+  "equipment": "dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "rope-hammer-curl",
+  "name": "Rope Hammer Curl",
+  "muscle": "biceps",
+  "equipment": "cable",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "drag-curl",
+  "name": "Drag Curl",
+  "muscle": "biceps",
+  "equipment": "barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "rope-tricep-pushdown",
+  "name": "Rope Tricep Pushdown",
+  "muscle": "triceps",
+  "equipment": "cable",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "dumbbell-skull-crusher",
+  "name": "Two Dumbbell Skullcrusher",
+  "muscle": "triceps",
+  "equipment": "dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "single-dumbbell-skullcrusher",
+  "name": "Single Dumbbell Skullcrusher",
+  "muscle": "triceps",
+  "equipment": "dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "dumbbell-overhead-tricep-extension",
+  "name": "Dumbbell Overhead Tricep Extension",
+  "muscle": "triceps",
+  "equipment": "dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "single-arm-dumbbell-tricep-extension",
+  "name": "Single Arm Dumbbell Tricep Extension",
+  "muscle": "triceps",
+  "equipment": "dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "bench-dip",
+  "name": "Bench Dip",
+  "muscle": "triceps",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "tricep-kickback",
+  "name": "Tricep Kickback",
+  "muscle": "triceps",
+  "equipment": "dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "wrist-extension",
+  "name": "Wrist Extension",
+  "muscle": "forearms",
+  "equipment": "dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "farmer-carry",
+  "name": "Farmer Carry",
+  "muscle": "forearms",
+  "equipment": "dumbbell",
+  "type": "distance_duration",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "crunch",
+  "name": "Crunch",
+  "muscle": "abs",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "reverse-crunch",
+  "name": "Reverse Crunch",
+  "muscle": "abs",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "russian-twist",
+  "name": "Russian Twist",
+  "muscle": "abs",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "bicycle-crunch",
+  "name": "Bicycle Crunch",
+  "muscle": "abs",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "mountain-climber",
+  "name": "Mountain Climber",
+  "muscle": "abs",
+  "equipment": "bodyweight",
+  "type": "duration",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "dead-bug",
+  "name": "Dead Bug",
+  "muscle": "abs",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "bird-dog",
+  "name": "Bird Dog",
+  "muscle": "abs",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "pallof-press",
+  "name": "Pallof Press",
+  "muscle": "abs",
+  "equipment": "cable",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "cable-woodchop",
+  "name": "Cable Woodchop",
+  "muscle": "abs",
+  "equipment": "cable",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "half-kneeling-pallof-press",
+  "name": "Half-Kneeling Pallof Press",
+  "muscle": "abs",
+  "equipment": "cable",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "cable-pallof-hold",
+  "name": "Cable Pallof Hold",
+  "muscle": "abs",
+  "equipment": "cable",
+  "type": "duration",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "hanging-knee-raise",
+  "name": "Hanging Knee Raise",
+  "muscle": "abs",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "captains-chair-knee-raise",
+  "name": "Captain's Chair Knee Raise",
+  "muscle": "abs",
+  "equipment": "machine",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "decline-sit-up",
+  "name": "Decline Sit-Up",
+  "muscle": "abs",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "weighted-crunch",
+  "name": "Weighted Crunch",
+  "muscle": "abs",
+  "equipment": "dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "weighted-russian-twist",
+  "name": "Weighted Russian Twist",
+  "muscle": "abs",
+  "equipment": "dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "dumbbell-side-bend",
+  "name": "Dumbbell Side Bend",
+  "muscle": "abs",
+  "equipment": "dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "elliptical",
+  "name": "Elliptical",
+  "muscle": "quads",
+  "equipment": "cardio",
+  "type": "duration",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "swimming",
+  "name": "Swimming",
+  "muscle": "back",
+  "equipment": "cardio",
+  "type": "distance_duration",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "jump-rope",
+  "name": "Jump Rope",
+  "muscle": "calves",
+  "equipment": "cardio",
+  "type": "duration",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "assault-bike",
+  "name": "Assault Bike",
+  "muscle": "quads",
+  "equipment": "cardio",
+  "type": "distance_duration",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "skierg",
+  "name": "SkiErg",
+  "muscle": "back",
+  "equipment": "cardio",
+  "type": "distance_duration",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "hiking",
+  "name": "Hiking",
+  "muscle": "quads",
+  "equipment": "cardio",
+  "type": "distance_duration",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "treadmill-incline-walk",
+  "name": "Treadmill Incline Walk",
+  "muscle": "quads",
+  "equipment": "cardio",
+  "type": "distance_duration",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "battle-ropes",
+  "name": "Battle Ropes",
+  "muscle": "shoulders",
+  "equipment": "cardio",
+  "type": "duration",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "incline-push-up",
+  "name": "Incline Push-up",
+  "muscle": "chest",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "knee-push-up",
+  "name": "Knee Push-up",
+  "muscle": "chest",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "wide-push-up",
+  "name": "Wide Push-up",
+  "muscle": "chest",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "diamond-push-up",
+  "name": "Diamond Push-up",
+  "muscle": "triceps",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "decline-push-up",
+  "name": "Decline Push-up",
+  "muscle": "chest",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "pike-push-up",
+  "name": "Pike Push-up",
+  "muscle": "shoulders",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "feet-elevated-pike-push-up",
+  "name": "Feet-Elevated Pike Push-up",
+  "muscle": "shoulders",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "archer-push-up",
+  "name": "Archer Push-up",
+  "muscle": "chest",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "typewriter-push-up",
+  "name": "Typewriter Push-up",
+  "muscle": "chest",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "explosive-push-up",
+  "name": "Explosive Push-up",
+  "muscle": "chest",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "hindu-push-up",
+  "name": "Hindu Push-up",
+  "muscle": "chest",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "scapular-push-up",
+  "name": "Scapular Push-up",
+  "muscle": "upper",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "push-up-shoulder-tap",
+  "name": "Push-up Shoulder Tap",
+  "muscle": "abs",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "wall-push-up",
+  "name": "Wall Push-up",
+  "muscle": "chest",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "wall-walk",
+  "name": "Wall Walk",
+  "muscle": "shoulders",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "wall-handstand-push-up",
+  "name": "Wall Handstand Push-up",
+  "muscle": "shoulders",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "handstand-push-up",
+  "name": "Handstand Push-up",
+  "muscle": "shoulders",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "chair-dip",
+  "name": "Chair Dip",
+  "muscle": "triceps",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "doorway-row",
+  "name": "Doorway Row",
+  "muscle": "back",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "towel-row",
+  "name": "Towel Row",
+  "muscle": "back",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "prone-y-raise",
+  "name": "Prone Y Raise",
+  "muscle": "upper",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "prone-t-raise",
+  "name": "Prone T Raise",
+  "muscle": "upper",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "superman",
+  "name": "Superman",
+  "muscle": "lower",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "superman-hold",
+  "name": "Superman Hold",
+  "muscle": "lower",
+  "equipment": "bodyweight",
+  "type": "duration",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "reverse-snow-angel",
+  "name": "Reverse Snow Angel",
+  "muscle": "upper",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "dead-hang",
+  "name": "Dead Hang",
+  "muscle": "forearms",
+  "equipment": "bodyweight",
+  "type": "duration",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "active-hang",
+  "name": "Active Hang",
+  "muscle": "lats",
+  "equipment": "bodyweight",
+  "type": "duration",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "scapular-pull-up",
+  "name": "Scapular Pull-up",
+  "muscle": "lats",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "negative-pull-up",
+  "name": "Negative Pull-up",
+  "muscle": "lats",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "commando-pull-up",
+  "name": "Commando Pull-up",
+  "muscle": "lats",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "l-sit-pull-up",
+  "name": "L-Sit Pull-up",
+  "muscle": "lats",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "towel-pull-up",
+  "name": "Towel Pull-up",
+  "muscle": "lats",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "bodyweight-squat",
+  "name": "Bodyweight Squat",
+  "muscle": "quads",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "pistol-squat",
+  "name": "Pistol Squat",
+  "muscle": "quads",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "assisted-pistol-squat",
+  "name": "Assisted Pistol Squat",
+  "muscle": "quads",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "shrimp-squat",
+  "name": "Shrimp Squat",
+  "muscle": "quads",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "cossack-squat",
+  "name": "Cossack Squat",
+  "muscle": "quads",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "sissy-squat",
+  "name": "Sissy Squat",
+  "muscle": "quads",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "forward-lunge",
+  "name": "Forward Lunge",
+  "muscle": "quads",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "lateral-lunge",
+  "name": "Lateral Lunge",
+  "muscle": "quads",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "curtsy-lunge",
+  "name": "Curtsy Lunge",
+  "muscle": "glutes",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "skater-squat",
+  "name": "Skater Squat",
+  "muscle": "quads",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "single-leg-box-squat",
+  "name": "Single-Leg Box Squat",
+  "muscle": "quads",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "step-down",
+  "name": "Step-Down",
+  "muscle": "quads",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "calf-raise",
+  "name": "Calf Raise",
+  "muscle": "calves",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "single-leg-calf-raise",
+  "name": "Single-Leg Calf Raise",
+  "muscle": "calves",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "glute-bridge-march",
+  "name": "Glute Bridge March",
+  "muscle": "glutes",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "frog-pump",
+  "name": "Frog Pump",
+  "muscle": "glutes",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "donkey-kick",
+  "name": "Donkey Kick",
+  "muscle": "glutes",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "fire-hydrant",
+  "name": "Fire Hydrant",
+  "muscle": "glutes",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "clamshell",
+  "name": "Clamshell",
+  "muscle": "glutes",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "hip-airplane",
+  "name": "Hip Airplane",
+  "muscle": "glutes",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "side-lying-hip-abduction",
+  "name": "Side-Lying Hip Abduction",
+  "muscle": "glutes",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "side-lying-leg-raise",
+  "name": "Side-Lying Leg Raise",
+  "muscle": "glutes",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "lying-hamstring-walkout",
+  "name": "Lying Hamstring Walkout",
+  "muscle": "hamstrings",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "towel-hamstring-curl",
+  "name": "Towel Hamstring Curl",
+  "muscle": "hamstrings",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "stability-ball-hamstring-curl",
+  "name": "Stability Ball Hamstring Curl",
+  "muscle": "hamstrings",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "banded-glute-bridge",
+  "name": "Banded Glute Bridge",
+  "muscle": "glutes",
+  "equipment": "bands",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "banded-hip-thrust",
+  "name": "Banded Hip Thrust",
+  "muscle": "glutes",
+  "equipment": "bands",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "banded-frog-pump",
+  "name": "Banded Frog Pump",
+  "muscle": "glutes",
+  "equipment": "bands",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "banded-clamshell",
+  "name": "Banded Clamshell",
+  "muscle": "glutes",
+  "equipment": "bands",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "banded-lateral-walk",
+  "name": "Banded Lateral Walk",
+  "muscle": "glutes",
+  "equipment": "bands",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "banded-monster-walk",
+  "name": "Banded Monster Walk",
+  "muscle": "glutes",
+  "equipment": "bands",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "banded-squat",
+  "name": "Banded Squat",
+  "muscle": "quads",
+  "equipment": "bands",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "banded-donkey-kick",
+  "name": "Banded Donkey Kick",
+  "muscle": "glutes",
+  "equipment": "bands",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "banded-fire-hydrant",
+  "name": "Banded Fire Hydrant",
+  "muscle": "glutes",
+  "equipment": "bands",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "banded-kickback",
+  "name": "Banded Kickback",
+  "muscle": "glutes",
+  "equipment": "bands",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "banded-standing-hip-abduction",
+  "name": "Banded Standing Hip Abduction",
+  "muscle": "glutes",
+  "equipment": "bands",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "banded-seated-hip-abduction",
+  "name": "Banded Seated Hip Abduction",
+  "muscle": "glutes",
+  "equipment": "bands",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "band-pull-apart",
+  "name": "Band Pull-Apart",
+  "muscle": "upper",
+  "equipment": "bands",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "banded-face-pull",
+  "name": "Banded Face Pull",
+  "muscle": "upper",
+  "equipment": "bands",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "banded-row",
+  "name": "Banded Row",
+  "muscle": "back",
+  "equipment": "bands",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "banded-lat-pulldown",
+  "name": "Banded Lat Pulldown",
+  "muscle": "lats",
+  "equipment": "bands",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "banded-pallof-press",
+  "name": "Banded Pallof Press",
+  "muscle": "abs",
+  "equipment": "bands",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "banded-woodchop",
+  "name": "Banded Woodchop",
+  "muscle": "abs",
+  "equipment": "bands",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "banded-dead-bug",
+  "name": "Banded Dead Bug",
+  "muscle": "abs",
+  "equipment": "bands",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "hollow-body-hold",
+  "name": "Hollow Body Hold",
+  "muscle": "abs",
+  "equipment": "bodyweight",
+  "type": "duration",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "hollow-rock",
+  "name": "Hollow Rock",
+  "muscle": "abs",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "v-up",
+  "name": "V-Up",
+  "muscle": "abs",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "flutter-kick",
+  "name": "Flutter Kick",
+  "muscle": "abs",
+  "equipment": "bodyweight",
+  "type": "duration",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "lying-leg-raise",
+  "name": "Lying Leg Raise",
+  "muscle": "abs",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "toe-touch",
+  "name": "Toe Touch",
+  "muscle": "abs",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "heel-tap",
+  "name": "Heel Tap",
+  "muscle": "abs",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "plank-shoulder-tap",
+  "name": "Plank Shoulder Tap",
+  "muscle": "abs",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "plank-jack",
+  "name": "Plank Jack",
+  "muscle": "abs",
+  "equipment": "bodyweight",
+  "type": "duration",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "bear-plank",
+  "name": "Bear Plank",
+  "muscle": "abs",
+  "equipment": "bodyweight",
+  "type": "duration",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "bear-crawl",
+  "name": "Bear Crawl",
+  "muscle": "abs",
+  "equipment": "bodyweight",
+  "type": "duration",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "crab-walk",
+  "name": "Crab Walk",
+  "muscle": "triceps",
+  "equipment": "bodyweight",
+  "type": "duration",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "inchworm",
+  "name": "Inchworm",
+  "muscle": "abs",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "l-sit-hold",
+  "name": "L-Sit Hold",
+  "muscle": "abs",
+  "equipment": "bodyweight",
+  "type": "duration",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "seated-knee-tuck",
+  "name": "Seated Knee Tuck",
+  "muscle": "abs",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "side-plank-hip-dip",
+  "name": "Side Plank Hip Dip",
+  "muscle": "abs",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "copenhagen-plank",
+  "name": "Copenhagen Plank",
+  "muscle": "abs",
+  "equipment": "bodyweight",
+  "type": "duration",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "dragon-flag",
+  "name": "Dragon Flag",
+  "muscle": "abs",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "burpee",
+  "name": "Burpee",
+  "muscle": "quads",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "half-burpee",
+  "name": "Half Burpee",
+  "muscle": "abs",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "squat-thrust",
+  "name": "Squat Thrust",
+  "muscle": "abs",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "high-knees",
+  "name": "High Knees",
+  "muscle": "quads",
+  "equipment": "bodyweight",
+  "type": "duration",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "jumping-jack",
+  "name": "Jumping Jack",
+  "muscle": "quads",
+  "equipment": "bodyweight",
+  "type": "duration",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "skater-hop",
+  "name": "Skater Hop",
+  "muscle": "quads",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "lateral-shuffle",
+  "name": "Lateral Shuffle",
+  "muscle": "quads",
+  "equipment": "bodyweight",
+  "type": "duration",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "fast-feet",
+  "name": "Fast Feet",
+  "muscle": "calves",
+  "equipment": "bodyweight",
+  "type": "duration",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "sprawl",
+  "name": "Sprawl",
+  "muscle": "quads",
+  "equipment": "bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "seal-jack",
+  "name": "Seal Jack",
+  "muscle": "chest",
+  "equipment": "bodyweight",
+  "type": "duration",
+  "stretch": false,
+  "frames": 3
+ },
+ {
+  "id": "cat-cow-stretch",
+  "name": "Cat-Cow Stretch",
+  "muscle": "mobility",
+  "equipment": "bodyweight",
+  "type": "duration",
+  "stretch": true,
+  "frames": 3
+ },
+ {
+  "id": "arm-circles",
+  "name": "Arm Circles",
+  "muscle": "shoulders",
+  "equipment": "bodyweight",
+  "type": "duration",
+  "stretch": true,
+  "frames": 3
+ },
+ {
+  "id": "worlds-greatest-stretch",
+  "name": "World's Greatest Stretch",
+  "muscle": "mobility",
+  "equipment": "bodyweight",
+  "type": "duration",
+  "stretch": true,
+  "frames": 3
+ },
+ {
+  "id": "leg-swings-stretch",
+  "name": "Leg Swings",
+  "muscle": "mobility",
+  "equipment": "bodyweight",
+  "type": "duration",
+  "stretch": true,
+  "frames": 3
+ },
+ {
+  "id": "torso-twist-stretch",
+  "name": "Torso Twists",
+  "muscle": "mobility",
+  "equipment": "bodyweight",
+  "type": "duration",
+  "stretch": true,
+  "frames": 3
+ },
+ {
+  "id": "doorway-chest-stretch",
+  "name": "Doorway Chest Stretch",
+  "muscle": "chest",
+  "equipment": "bodyweight",
+  "type": "duration",
+  "stretch": true,
+  "frames": 3
+ },
+ {
+  "id": "childs-pose",
+  "name": "Child's Pose",
+  "muscle": "back",
+  "equipment": "bodyweight",
+  "type": "duration",
+  "stretch": true,
+  "frames": 3
+ },
+ {
+  "id": "kneeling-hip-flexor-stretch",
+  "name": "Kneeling Hip Flexor Stretch",
+  "muscle": "glutes",
+  "equipment": "bodyweight",
+  "type": "duration",
+  "stretch": true,
+  "frames": 3
+ },
+ {
+  "id": "hamstring-stretch",
+  "name": "Hamstring Stretch",
+  "muscle": "hamstrings",
+  "equipment": "bodyweight",
+  "type": "duration",
+  "stretch": true,
+  "frames": 3
+ },
+ {
+  "id": "standing-quad-stretch",
+  "name": "Standing Quad Stretch",
+  "muscle": "quads",
+  "equipment": "bodyweight",
+  "type": "duration",
+  "stretch": true,
+  "frames": 3
+ },
+ {
+  "id": "seated-forward-fold-stretch",
+  "name": "Seated Forward Fold",
+  "muscle": "hamstrings",
+  "equipment": "bodyweight",
+  "type": "duration",
+  "stretch": true,
+  "frames": 3
+ },
+ {
+  "id": "cross-body-shoulder-stretch",
+  "name": "Cross-Body Shoulder Stretch",
+  "muscle": "shoulders",
+  "equipment": "bodyweight",
+  "type": "duration",
+  "stretch": true,
+  "frames": 3
+ },
+ {
+  "id": "wall-calf-stretch",
+  "name": "Wall Calf Stretch",
+  "muscle": "calves",
+  "equipment": "bodyweight",
+  "type": "duration",
+  "stretch": true,
+  "frames": 3
+ },
+ {
+  "id": "butterfly-stretch",
+  "name": "Butterfly Stretch",
+  "muscle": "glutes",
+  "equipment": "bodyweight",
+  "type": "duration",
+  "stretch": true,
+  "frames": 3
+ }
+]

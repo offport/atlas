@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Muscles &amp; Exercises</title>
+<!-- Which exercise trains which muscle, on a 3D body. Ported from MuscleDeck (github.com/offport/MuscleDeck) and
+     dressed in the Human Anatomy page's theme: one dark stage, floating glass panels, the same bone and muscle colours.
+     Code and data live in exercise-assets/; the anatomy meshes and three.js are shared with anatomy.html. -->
+<script type="importmap">
+{ "imports": { "three": "./anatomy-assets/vendor/three/three.module.js", "three/addons/": "./anatomy-assets/vendor/three/addons/" } }
+</script>
+<link rel="stylesheet" href="./exercise-assets/app/style.css">
+</head>
+<body>
+<section class="stage">
+  <div class="viewport" id="viewport">
+    <canvas id="gl"></canvas>
+    <div class="tip" id="tip"></div>
+    <div class="loading" id="loading"><div class="ring"></div><div class="big">Loading</div><div id="loadingText">anatomy&hellip;</div><div class="bar"><i id="loadingBar"></i></div></div>
+  </div>
+</section>
+
+<header class="top glass">
+  <h1><span class="d">✚</span> Muscles <span class="full">&amp;&nbsp;Exercises</span></h1>
+  <div class="topmid" role="toolbar" aria-label="What the body shows">
+    <div class="seg" id="layers">
+      <button class="sbtn on" data-layer="skin" aria-pressed="true" title="Skin (1)">Skin</button>
+      <button class="sbtn on" data-layer="muscles" aria-pressed="true" title="Muscles (2)">Muscles</button>
+      <button class="sbtn on" data-layer="skeleton" aria-pressed="true" title="Skeleton (3)">Skeleton</button>
+    </div>
+    <div class="seg" id="sex">
+      <button class="sbtn on" data-sex="male" aria-pressed="true" title="Male body (M)">Male</button>
+      <button class="sbtn" data-sex="female" aria-pressed="false" title="Female body (F)">Female</button>
+    </div>
+    <button class="sbtn" id="bodyBtn" title="Height, weight, body fat (B)">Body <b id="bodySummary" class="mono"></b></button>
+    <button class="sbtn" id="armsBtn" aria-pressed="false" title="Arms out to the sides or down (U)">Arms down</button>
+  </div>
+  <button class="sbtn" id="aboutBtn" title="What this is, sources and licenses">About</button>
+</header>
+
+<aside class="panel glass colL">
+  <div class="tabs" id="browseTabs">
+    <button class="tab on" data-tab="muscles">Muscles</button>
+    <button class="tab" data-tab="exercises">Exercises</button>
+  </div>
+  <div class="search"><input type="search" id="search" placeholder="Search muscles or exercises…" spellcheck="false" autocomplete="off"></div>
+  <div class="k" id="countsLabel"></div>
+  <div class="list" id="muscleList" data-tab="muscles"></div>
+  <div class="list hidden" id="exerciseList" data-tab="exercises"></div>
+</aside>
+
+<aside class="panel glass colR">
+  <div class="ph"><span class="k" id="detailKind">Details</span><button class="mini" id="detailBack" hidden>&larr; Back</button></div>
+  <div class="detail" id="detail">
+    <div class="empty">
+      <div class="big">Pick a muscle or an exercise</div>
+      <p>Click a muscle on the body to see the exercises that train it, or pick an exercise to see which muscles it works and how much.</p>
+      <p class="dim">Percentages are an estimated share of each exercise's effort, not measurements.</p>
+    </div>
+  </div>
+</aside>
+
+<div class="legend glass" id="legend"><span class="k">Share of the exercise</span><span class="k">low</span><i class="ramp"></i><span class="k">most</span></div>
+
+<div class="vp-ops glass">
+  <div class="seg" id="views">
+    <button class="sbtn" data-view="front">Front</button>
+    <button class="sbtn" data-view="back">Back</button>
+    <button class="sbtn" data-view="left">Left</button>
+    <button class="sbtn" data-view="right">Right</button>
+    <button class="sbtn" data-view="reset" title="Reset view (0)">Reset</button>
+  </div>
+  <label class="k" title="How see-through the skin is">Skin <input type="range" id="skinAlpha" min="0" max="1" step="0.05" value="0.45"></label>
+  <label class="k" title="Treat left and right as one muscle">Pair <input type="checkbox" id="pairSides" checked></label>
+  <label class="k" title="Fasciae, tendons and bursae (they cover the muscles)">Fascia <input type="checkbox" id="fascia"></label>
+  <label class="k" title="Turn the body slowly">Rotate <input type="checkbox" id="spin"></label>
+  <label class="k" title="Turning speed">Speed <input type="range" id="spinSpeed" min="0.25" max="4" step="0.25" value="1.125"></label>
+</div>
+
+<!-- phone dock: one screen at a time, the 3D stays underneath -->
+<nav class="dock glass" id="dock" aria-label="Screens">
+  <button class="dk on" type="button" data-tab="body"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><path d="M8 10h8l-1.5 4.5v7h-5v-7z"/></svg>Body</button>
+  <button class="dk" type="button" data-tab="muscles"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14c1-5 4-8 8-8s7 3 8 8c-2 2-5 3-8 3s-6-1-8-3z"/><path d="M12 6v11"/></svg>Muscles</button>
+  <button class="dk" type="button" data-tab="exercises"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4M21 10v4M6 8v8M18 8v8M6 12h12"/></svg>Exercises</button>
+  <button class="dk" type="button" data-tab="detail"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Details</button>
+</nav>
+
+<!-- body numbers -->
+<div class="scrim" id="bodyScrim">
+  <div class="drawer glass" role="dialog" aria-modal="true" aria-label="Body">
+    <header><span class="dt">Your numbers</span><span class="fc-place mono" id="bodyDerived"></span><button class="mini fc-close" id="bodyClose">Close</button></header>
+    <div class="body">
+      <div class="fields">
+        <div class="field"><label class="k" for="bHeight">Height (cm)</label><input type="number" id="bHeight" min="120" max="230" step="1" value="175"><input type="range" id="bHeightR" min="120" max="230" step="1" value="175"></div>
+        <div class="field"><label class="k" for="bWeight">Weight (kg)</label><input type="number" id="bWeight" min="35" max="200" step="0.5" value="75"><input type="range" id="bWeightR" min="35" max="200" step="0.5" value="75"></div>
+        <div class="field"><label class="k" for="bFat">Body fat (%)</label><input type="number" id="bFat" min="3" max="60" step="0.5" value="18"><input type="range" id="bFatR" min="3" max="60" step="0.5" value="18"></div>
+        <div class="field"><label class="k" for="bAge">Age</label><input type="number" id="bAge" min="15" max="90" step="1" value="30"><input type="range" id="bAgeR" min="15" max="90" step="1" value="30"></div>
+        <div class="field"><label class="k">Sex</label><div class="seg"><button class="sbtn on" data-bsex="male">Male</button><button class="sbtn" data-bsex="female">Female</button></div></div>
+      </div>
+      <div class="derived" id="bodyMetrics"></div>
+      <p class="drawernote">The skin reshapes with these numbers. The muscles and bones underneath are one adult male model, scaled to the body's height and proportions; they do not get thicker or thinner.</p>
+      <div class="drawerbtns"><button class="btn" id="bodyReset">Reset</button><button class="btn primary" id="bodyApply">Apply</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- about / licenses -->
+<div class="scrim" id="aboutScrim">
+  <div class="drawer glass" role="dialog" aria-modal="true" aria-label="About">
+    <header><span class="dt">Muscles &amp; Exercises</span><button class="mini fc-close" id="aboutClose">Close</button></header>
+    <div class="body" id="aboutBody"></div>
+  </div>
+</div>
+
+<script type="module" src="./exercise-assets/app/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,3283 @@
+{
+ "format": "muscledeck.mhbody/1",
+ "generated": "2026-10-04T09:43:04",
+ "generator": "tools/export_mh.py",
+ "source": {
+  "project": "MakeHuman 1.2 (makehumancommunity)",
+  "repo": "https://github.com/makehumancommunity/makehuman",
+  "commit": "a8bc2d54ff0ac92e78ff71431b1023eda42bf482",
+  "files": [
+   "makehuman/data/3dobjs/base.obj",
+   "makehuman/data/targets/macrodetails/**/*.target",
+   "makehuman/data/rigs/default.mhskel",
+   "makehuman/data/rigs/default_weights.mhw",
+   "makehuman/data/modifiers/modeling_modifiers.json"
+  ],
+  "license": "CC0 1.0 Universal (all MakeHuman bundled assets, see LICENSE.ASSETS.md in the repo)",
+  "basemesh": "hm08"
+ },
+ "units": "dm",
+ "unitsNote": "MakeHuman units are decimetres: multiply by 0.1 for metres, 10 for cm. Y up, +Z front, +X = model's left.",
+ "restPose": "A-pose: upper arms ~40 deg from vertical in the frontal plane, forearms bent ~47 deg forward (hands in front of the hips); legs straight, feet flat at y = ymin.",
+ "vertexCount": 14372,
+ "bodyVertexCount": 13380,
+ "vertexGroups": {
+  "body": [
+   0,
+   13380
+  ],
+  "joint-cubes": [
+   13380,
+   14372
+  ]
+ },
+ "vertexGroupsNote": "faces reference only 'body'. 'joint-cubes' are the 124 MakeHuman joint helper cubes (8 verts each) kept so skeleton joint centres can be computed from the morphed mesh; they are not drawn.",
+ "triangleCount": 26756,
+ "quadCount": 13378,
+ "mesh": {
+  "file": "body.bin",
+  "positions": {
+   "byteOffset": 0,
+   "dtype": "float32",
+   "count": 14372,
+   "components": 3
+  },
+  "triangles": {
+   "byteOffset": 172464,
+   "dtype": "uint16",
+   "count": 26756,
+   "components": 3
+  },
+  "quads": {
+   "byteOffset": 333000,
+   "dtype": "uint16",
+   "count": 13378,
+   "components": 4
+  }
+ },
+ "baseHeightCm": 166.59,
+ "defaults": {
+  "gender": 0.5,
+  "age": 0.5,
+  "muscle": 0.5,
+  "weight": 0.5,
+  "height": 0.5,
+  "proportions": 0.5,
+  "african": 0.3333333333333333,
+  "asian": 0.3333333333333333,
+  "caucasian": 0.3333333333333333
+ },
+ "factors": {
+  "categories": {
+   "gender": [
+    "male",
+    "female"
+   ],
+   "age": [
+    "baby",
+    "child",
+    "young",
+    "old"
+   ],
+   "race": [
+    "caucasian",
+    "asian",
+    "african"
+   ],
+   "muscle": [
+    "maxmuscle",
+    "averagemuscle",
+    "minmuscle"
+   ],
+   "weight": [
+    "minweight",
+    "averageweight",
+    "maxweight"
+   ],
+   "height": [
+    "minheight",
+    "averageheight",
+    "maxheight"
+   ],
+   "breastsize": [
+    "mincup",
+    "averagecup",
+    "maxcup"
+   ],
+   "breastfirmness": [
+    "minfirmness",
+    "averagefirmness",
+    "maxfirmness"
+   ],
+   "bodyproportions": [
+    "uncommonproportions",
+    "regularproportions",
+    "idealproportions"
+   ]
+  },
+  "formulas": {
+   "male": "gender",
+   "female": "1 - gender",
+   "baby": "age < 0.5 ? max(0, 1 - age*5.333) : 0",
+   "young": "age < 0.5 ? max(0, (age - 0.1875)*3.2) : 1 - max(0, age*2 - 1)",
+   "child": "age < 0.5 ? max(0, min(1, 5.333*age) - young) : 0",
+   "old": "age < 0.5 ? 0 : max(0, age*2 - 1)",
+   "maxmuscle": "max(0, muscle*2 - 1)",
+   "minmuscle": "max(0, 1 - muscle*2)",
+   "averagemuscle": "1 - maxmuscle - minmuscle",
+   "maxweight": "max(0, weight*2 - 1)",
+   "minweight": "max(0, 1 - weight*2)",
+   "averageweight": "1 - maxweight - minweight",
+   "maxheight": "max(0, height*2 - 1)",
+   "minheight": "max(0, 1 - height*2)",
+   "averageheight": "1 - max(maxheight, minheight)",
+   "idealproportions": "max(0, proportions*2 - 1)",
+   "uncommonproportions": "max(0, 1 - proportions*2)",
+   "regularproportions": "1 - max(idealproportions, uncommonproportions)",
+   "african|asian|caucasian": "the three ethnic sliders normalised to sum 1 (default 1/3 each)"
+  },
+  "targetWeight": "product of f[k] for k in target.factors; vertices = base + sum(w_t * scale_t * delta_t)",
+  "realWorld": {
+   "ageYears": "age < 0.5 ? 1 + 48*age : 25 + 130*(age - 0.5)   (1 y .. 25 y .. 90 y)",
+   "heightCm": "measured: 10 * (max_y - min_y) of body vertices (no closed formula in MakeHuman)",
+   "weightPercent": "50 + 100*weight  (MakeHuman UI label, 50%..150%)",
+   "musclePercent": "100*muscle",
+   "weightKg": "Mosteller inverse: BSA^2 * 3600 / heightCm with BSA = body surface area in m^2"
+  }
+ },
+ "macroGroups": {
+  "macrodetails": [
+   "Gender",
+   "Age",
+   "African",
+   "Asian",
+   "Caucasian"
+  ],
+  "macrodetails-universal": [
+   "Muscle",
+   "Weight"
+  ],
+  "macrodetails-height": [
+   "Height"
+  ],
+  "macrodetails-proportions": [
+   "BodyProportions"
+  ]
+ },
+ "agesIncluded": [
+  "young",
+  "old"
+ ],
+ "targets": {
+  "file": "targets.bin",
+  "count": 188,
+  "layout": "per target at byteOffset: uint16 didx[count] (idx[k] = idx[k-1] + didx[k], idx[-1]=0), then int16 dx[count], dy[count], dz[count] (planar); delta_dm = int16 * scale; little-endian",
+  "quantisationFloorDm": 0.001,
+  "entries": 2090621,
+  "list": [
+   {
+    "name": "macrodetails/african-female-old",
+    "group": "macrodetails",
+    "factors": [
+     "african",
+     "female",
+     "old"
+    ],
+    "count": 14372,
+    "byteOffset": 0,
+    "scale": 0.001,
+    "maxAbsDm": 0.709
+   },
+   {
+    "name": "macrodetails/african-female-young",
+    "group": "macrodetails",
+    "factors": [
+     "african",
+     "female",
+     "young"
+    ],
+    "count": 14372,
+    "byteOffset": 114976,
+    "scale": 0.001,
+    "maxAbsDm": 0.579
+   },
+   {
+    "name": "macrodetails/african-male-old",
+    "group": "macrodetails",
+    "factors": [
+     "african",
+     "male",
+     "old"
+    ],
+    "count": 14372,
+    "byteOffset": 229952,
+    "scale": 0.001,
+    "maxAbsDm": 1.52
+   },
+   {
+    "name": "macrodetails/african-male-young",
+    "group": "macrodetails",
+    "factors": [
+     "african",
+     "male",
+     "young"
+    ],
+    "count": 14372,
+    "byteOffset": 344928,
+    "scale": 0.001,
+    "maxAbsDm": 1.676
+   },
+   {
+    "name": "macrodetails/asian-female-old",
+    "group": "macrodetails",
+    "factors": [
+     "asian",
+     "female",
+     "old"
+    ],
+    "count": 14372,
+    "byteOffset": 459904,
+    "scale": 0.001,
+    "maxAbsDm": 1.841
+   },
+   {
+    "name": "macrodetails/asian-female-young",
+    "group": "macrodetails",
+    "factors": [
+     "asian",
+     "female",
+     "young"
+    ],
+    "count": 14372,
+    "byteOffset": 574880,
+    "scale": 0.001,
+    "maxAbsDm": 1.741
+   },
+   {
+    "name": "macrodetails/asian-male-old",
+    "group": "macrodetails",
+    "factors": [
+     "asian",
+     "male",
+     "old"
+    ],
+    "count": 14372,
+    "byteOffset": 689856,
+    "scale": 0.001,
+    "maxAbsDm": 1.029
+   },
+   {
+    "name": "macrodetails/asian-male-young",
+    "group": "macrodetails",
+    "factors": [
+     "asian",
+     "male",
+     "young"
+    ],
+    "count": 14372,
+    "byteOffset": 804832,
+    "scale": 0.001,
+    "maxAbsDm": 0.832
+   },
+   {
+    "name": "macrodetails/caucasian-female-old",
+    "group": "macrodetails",
+    "factors": [
+     "caucasian",
+     "female",
+     "old"
+    ],
+    "count": 14372,
+    "byteOffset": 919808,
+    "scale": 0.001,
+    "maxAbsDm": 0.998
+   },
+   {
+    "name": "macrodetails/caucasian-female-young",
+    "group": "macrodetails",
+    "factors": [
+     "caucasian",
+     "female",
+     "young"
+    ],
+    "count": 14372,
+    "byteOffset": 1034784,
+    "scale": 0.001,
+    "maxAbsDm": 0.899
+   },
+   {
+    "name": "macrodetails/caucasian-male-old",
+    "group": "macrodetails",
+    "factors": [
+     "caucasian",
+     "male",
+     "old"
+    ],
+    "count": 14372,
+    "byteOffset": 1149760,
+    "scale": 0.001,
+    "maxAbsDm": 1.146
+   },
+   {
+    "name": "macrodetails/caucasian-male-young",
+    "group": "macrodetails",
+    "factors": [
+     "caucasian",
+     "male",
+     "young"
+    ],
+    "count": 14372,
+    "byteOffset": 1264736,
+    "scale": 0.001,
+    "maxAbsDm": 1.162
+   },
+   {
+    "name": "macrodetails/height/female-old-averagemuscle-averageweight-maxheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "female",
+     "old",
+     "averagemuscle",
+     "averageweight",
+     "maxheight"
+    ],
+    "count": 14372,
+    "byteOffset": 1379712,
+    "scale": 0.001,
+    "maxAbsDm": 7.194
+   },
+   {
+    "name": "macrodetails/height/female-old-averagemuscle-averageweight-minheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "female",
+     "old",
+     "averagemuscle",
+     "averageweight",
+     "minheight"
+    ],
+    "count": 14372,
+    "byteOffset": 1494688,
+    "scale": 0.001,
+    "maxAbsDm": 3.669
+   },
+   {
+    "name": "macrodetails/height/female-old-averagemuscle-maxweight-maxheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "female",
+     "old",
+     "averagemuscle",
+     "maxweight",
+     "maxheight"
+    ],
+    "count": 14372,
+    "byteOffset": 1609664,
+    "scale": 0.001,
+    "maxAbsDm": 7.202
+   },
+   {
+    "name": "macrodetails/height/female-old-averagemuscle-maxweight-minheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "female",
+     "old",
+     "averagemuscle",
+     "maxweight",
+     "minheight"
+    ],
+    "count": 14372,
+    "byteOffset": 1724640,
+    "scale": 0.001,
+    "maxAbsDm": 3.669
+   },
+   {
+    "name": "macrodetails/height/female-old-averagemuscle-minweight-maxheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "female",
+     "old",
+     "averagemuscle",
+     "minweight",
+     "maxheight"
+    ],
+    "count": 14372,
+    "byteOffset": 1839616,
+    "scale": 0.001,
+    "maxAbsDm": 7.202
+   },
+   {
+    "name": "macrodetails/height/female-old-averagemuscle-minweight-minheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "female",
+     "old",
+     "averagemuscle",
+     "minweight",
+     "minheight"
+    ],
+    "count": 14372,
+    "byteOffset": 1954592,
+    "scale": 0.001,
+    "maxAbsDm": 3.669
+   },
+   {
+    "name": "macrodetails/height/female-old-maxmuscle-averageweight-maxheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "female",
+     "old",
+     "maxmuscle",
+     "averageweight",
+     "maxheight"
+    ],
+    "count": 14372,
+    "byteOffset": 2069568,
+    "scale": 0.001,
+    "maxAbsDm": 7.202
+   },
+   {
+    "name": "macrodetails/height/female-old-maxmuscle-averageweight-minheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "female",
+     "old",
+     "maxmuscle",
+     "averageweight",
+     "minheight"
+    ],
+    "count": 14372,
+    "byteOffset": 2184544,
+    "scale": 0.001,
+    "maxAbsDm": 3.669
+   },
+   {
+    "name": "macrodetails/height/female-old-maxmuscle-maxweight-maxheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "female",
+     "old",
+     "maxmuscle",
+     "maxweight",
+     "maxheight"
+    ],
+    "count": 14372,
+    "byteOffset": 2299520,
+    "scale": 0.001,
+    "maxAbsDm": 7.202
+   },
+   {
+    "name": "macrodetails/height/female-old-maxmuscle-maxweight-minheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "female",
+     "old",
+     "maxmuscle",
+     "maxweight",
+     "minheight"
+    ],
+    "count": 1717,
+    "byteOffset": 2414496,
+    "scale": 0.001,
+    "maxAbsDm": 0.141
+   },
+   {
+    "name": "macrodetails/height/female-old-maxmuscle-minweight-maxheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "female",
+     "old",
+     "maxmuscle",
+     "minweight",
+     "maxheight"
+    ],
+    "count": 14372,
+    "byteOffset": 2428232,
+    "scale": 0.001,
+    "maxAbsDm": 7.202
+   },
+   {
+    "name": "macrodetails/height/female-old-maxmuscle-minweight-minheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "female",
+     "old",
+     "maxmuscle",
+     "minweight",
+     "minheight"
+    ],
+    "count": 14372,
+    "byteOffset": 2543208,
+    "scale": 0.001,
+    "maxAbsDm": 3.669
+   },
+   {
+    "name": "macrodetails/height/female-old-minmuscle-averageweight-maxheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "female",
+     "old",
+     "minmuscle",
+     "averageweight",
+     "maxheight"
+    ],
+    "count": 14372,
+    "byteOffset": 2658184,
+    "scale": 0.001,
+    "maxAbsDm": 7.202
+   },
+   {
+    "name": "macrodetails/height/female-old-minmuscle-averageweight-minheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "female",
+     "old",
+     "minmuscle",
+     "averageweight",
+     "minheight"
+    ],
+    "count": 14372,
+    "byteOffset": 2773160,
+    "scale": 0.001,
+    "maxAbsDm": 3.669
+   },
+   {
+    "name": "macrodetails/height/female-old-minmuscle-maxweight-maxheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "female",
+     "old",
+     "minmuscle",
+     "maxweight",
+     "maxheight"
+    ],
+    "count": 14372,
+    "byteOffset": 2888136,
+    "scale": 0.001,
+    "maxAbsDm": 7.202
+   },
+   {
+    "name": "macrodetails/height/female-old-minmuscle-maxweight-minheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "female",
+     "old",
+     "minmuscle",
+     "maxweight",
+     "minheight"
+    ],
+    "count": 14372,
+    "byteOffset": 3003112,
+    "scale": 0.001,
+    "maxAbsDm": 3.669
+   },
+   {
+    "name": "macrodetails/height/female-old-minmuscle-minweight-maxheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "female",
+     "old",
+     "minmuscle",
+     "minweight",
+     "maxheight"
+    ],
+    "count": 14372,
+    "byteOffset": 3118088,
+    "scale": 0.001,
+    "maxAbsDm": 7.202
+   },
+   {
+    "name": "macrodetails/height/female-old-minmuscle-minweight-minheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "female",
+     "old",
+     "minmuscle",
+     "minweight",
+     "minheight"
+    ],
+    "count": 14372,
+    "byteOffset": 3233064,
+    "scale": 0.001,
+    "maxAbsDm": 3.669
+   },
+   {
+    "name": "macrodetails/height/female-young-averagemuscle-averageweight-maxheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "female",
+     "young",
+     "averagemuscle",
+     "averageweight",
+     "maxheight"
+    ],
+    "count": 14372,
+    "byteOffset": 3348040,
+    "scale": 0.001,
+    "maxAbsDm": 7.202
+   },
+   {
+    "name": "macrodetails/height/female-young-averagemuscle-averageweight-minheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "female",
+     "young",
+     "averagemuscle",
+     "averageweight",
+     "minheight"
+    ],
+    "count": 14372,
+    "byteOffset": 3463016,
+    "scale": 0.001,
+    "maxAbsDm": 3.669
+   },
+   {
+    "name": "macrodetails/height/female-young-averagemuscle-maxweight-maxheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "female",
+     "young",
+     "averagemuscle",
+     "maxweight",
+     "maxheight"
+    ],
+    "count": 14372,
+    "byteOffset": 3577992,
+    "scale": 0.001,
+    "maxAbsDm": 7.202
+   },
+   {
+    "name": "macrodetails/height/female-young-averagemuscle-maxweight-minheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "female",
+     "young",
+     "averagemuscle",
+     "maxweight",
+     "minheight"
+    ],
+    "count": 14372,
+    "byteOffset": 3692968,
+    "scale": 0.001,
+    "maxAbsDm": 3.669
+   },
+   {
+    "name": "macrodetails/height/female-young-averagemuscle-minweight-maxheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "female",
+     "young",
+     "averagemuscle",
+     "minweight",
+     "maxheight"
+    ],
+    "count": 14372,
+    "byteOffset": 3807944,
+    "scale": 0.001,
+    "maxAbsDm": 7.202
+   },
+   {
+    "name": "macrodetails/height/female-young-averagemuscle-minweight-minheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "female",
+     "young",
+     "averagemuscle",
+     "minweight",
+     "minheight"
+    ],
+    "count": 14372,
+    "byteOffset": 3922920,
+    "scale": 0.001,
+    "maxAbsDm": 3.669
+   },
+   {
+    "name": "macrodetails/height/female-young-maxmuscle-averageweight-maxheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "female",
+     "young",
+     "maxmuscle",
+     "averageweight",
+     "maxheight"
+    ],
+    "count": 14372,
+    "byteOffset": 4037896,
+    "scale": 0.001,
+    "maxAbsDm": 7.202
+   },
+   {
+    "name": "macrodetails/height/female-young-maxmuscle-averageweight-minheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "female",
+     "young",
+     "maxmuscle",
+     "averageweight",
+     "minheight"
+    ],
+    "count": 14372,
+    "byteOffset": 4152872,
+    "scale": 0.001,
+    "maxAbsDm": 3.669
+   },
+   {
+    "name": "macrodetails/height/female-young-maxmuscle-maxweight-maxheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "female",
+     "young",
+     "maxmuscle",
+     "maxweight",
+     "maxheight"
+    ],
+    "count": 14372,
+    "byteOffset": 4267848,
+    "scale": 0.001,
+    "maxAbsDm": 7.202
+   },
+   {
+    "name": "macrodetails/height/female-young-maxmuscle-maxweight-minheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "female",
+     "young",
+     "maxmuscle",
+     "maxweight",
+     "minheight"
+    ],
+    "count": 14372,
+    "byteOffset": 4382824,
+    "scale": 0.001,
+    "maxAbsDm": 3.669
+   },
+   {
+    "name": "macrodetails/height/female-young-maxmuscle-minweight-maxheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "female",
+     "young",
+     "maxmuscle",
+     "minweight",
+     "maxheight"
+    ],
+    "count": 14372,
+    "byteOffset": 4497800,
+    "scale": 0.001,
+    "maxAbsDm": 7.202
+   },
+   {
+    "name": "macrodetails/height/female-young-maxmuscle-minweight-minheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "female",
+     "young",
+     "maxmuscle",
+     "minweight",
+     "minheight"
+    ],
+    "count": 14372,
+    "byteOffset": 4612776,
+    "scale": 0.001,
+    "maxAbsDm": 3.669
+   },
+   {
+    "name": "macrodetails/height/female-young-minmuscle-averageweight-maxheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "female",
+     "young",
+     "minmuscle",
+     "averageweight",
+     "maxheight"
+    ],
+    "count": 14372,
+    "byteOffset": 4727752,
+    "scale": 0.001,
+    "maxAbsDm": 7.202
+   },
+   {
+    "name": "macrodetails/height/female-young-minmuscle-averageweight-minheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "female",
+     "young",
+     "minmuscle",
+     "averageweight",
+     "minheight"
+    ],
+    "count": 14372,
+    "byteOffset": 4842728,
+    "scale": 0.001,
+    "maxAbsDm": 3.669
+   },
+   {
+    "name": "macrodetails/height/female-young-minmuscle-maxweight-maxheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "female",
+     "young",
+     "minmuscle",
+     "maxweight",
+     "maxheight"
+    ],
+    "count": 14372,
+    "byteOffset": 4957704,
+    "scale": 0.001,
+    "maxAbsDm": 7.202
+   },
+   {
+    "name": "macrodetails/height/female-young-minmuscle-maxweight-minheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "female",
+     "young",
+     "minmuscle",
+     "maxweight",
+     "minheight"
+    ],
+    "count": 14372,
+    "byteOffset": 5072680,
+    "scale": 0.001,
+    "maxAbsDm": 3.669
+   },
+   {
+    "name": "macrodetails/height/female-young-minmuscle-minweight-maxheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "female",
+     "young",
+     "minmuscle",
+     "minweight",
+     "maxheight"
+    ],
+    "count": 14372,
+    "byteOffset": 5187656,
+    "scale": 0.001,
+    "maxAbsDm": 7.202
+   },
+   {
+    "name": "macrodetails/height/female-young-minmuscle-minweight-minheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "female",
+     "young",
+     "minmuscle",
+     "minweight",
+     "minheight"
+    ],
+    "count": 14372,
+    "byteOffset": 5302632,
+    "scale": 0.001,
+    "maxAbsDm": 3.669
+   },
+   {
+    "name": "macrodetails/height/male-old-averagemuscle-averageweight-maxheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "male",
+     "old",
+     "averagemuscle",
+     "averageweight",
+     "maxheight"
+    ],
+    "count": 14372,
+    "byteOffset": 5417608,
+    "scale": 0.001,
+    "maxAbsDm": 7.202
+   },
+   {
+    "name": "macrodetails/height/male-old-averagemuscle-averageweight-minheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "male",
+     "old",
+     "averagemuscle",
+     "averageweight",
+     "minheight"
+    ],
+    "count": 14372,
+    "byteOffset": 5532584,
+    "scale": 0.001,
+    "maxAbsDm": 3.669
+   },
+   {
+    "name": "macrodetails/height/male-old-averagemuscle-maxweight-maxheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "male",
+     "old",
+     "averagemuscle",
+     "maxweight",
+     "maxheight"
+    ],
+    "count": 14372,
+    "byteOffset": 5647560,
+    "scale": 0.001,
+    "maxAbsDm": 7.202
+   },
+   {
+    "name": "macrodetails/height/male-old-averagemuscle-maxweight-minheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "male",
+     "old",
+     "averagemuscle",
+     "maxweight",
+     "minheight"
+    ],
+    "count": 14372,
+    "byteOffset": 5762536,
+    "scale": 0.001,
+    "maxAbsDm": 3.669
+   },
+   {
+    "name": "macrodetails/height/male-old-averagemuscle-minweight-maxheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "male",
+     "old",
+     "averagemuscle",
+     "minweight",
+     "maxheight"
+    ],
+    "count": 14372,
+    "byteOffset": 5877512,
+    "scale": 0.001,
+    "maxAbsDm": 7.202
+   },
+   {
+    "name": "macrodetails/height/male-old-averagemuscle-minweight-minheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "male",
+     "old",
+     "averagemuscle",
+     "minweight",
+     "minheight"
+    ],
+    "count": 14372,
+    "byteOffset": 5992488,
+    "scale": 0.001,
+    "maxAbsDm": 3.669
+   },
+   {
+    "name": "macrodetails/height/male-old-maxmuscle-averageweight-maxheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "male",
+     "old",
+     "maxmuscle",
+     "averageweight",
+     "maxheight"
+    ],
+    "count": 14372,
+    "byteOffset": 6107464,
+    "scale": 0.001,
+    "maxAbsDm": 7.202
+   },
+   {
+    "name": "macrodetails/height/male-old-maxmuscle-averageweight-minheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "male",
+     "old",
+     "maxmuscle",
+     "averageweight",
+     "minheight"
+    ],
+    "count": 14372,
+    "byteOffset": 6222440,
+    "scale": 0.001,
+    "maxAbsDm": 3.669
+   },
+   {
+    "name": "macrodetails/height/male-old-maxmuscle-maxweight-maxheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "male",
+     "old",
+     "maxmuscle",
+     "maxweight",
+     "maxheight"
+    ],
+    "count": 14372,
+    "byteOffset": 6337416,
+    "scale": 0.001,
+    "maxAbsDm": 7.202
+   },
+   {
+    "name": "macrodetails/height/male-old-maxmuscle-maxweight-minheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "male",
+     "old",
+     "maxmuscle",
+     "maxweight",
+     "minheight"
+    ],
+    "count": 453,
+    "byteOffset": 6452392,
+    "scale": 0.001,
+    "maxAbsDm": 0.064
+   },
+   {
+    "name": "macrodetails/height/male-old-maxmuscle-minweight-maxheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "male",
+     "old",
+     "maxmuscle",
+     "minweight",
+     "maxheight"
+    ],
+    "count": 14372,
+    "byteOffset": 6456016,
+    "scale": 0.001,
+    "maxAbsDm": 7.202
+   },
+   {
+    "name": "macrodetails/height/male-old-maxmuscle-minweight-minheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "male",
+     "old",
+     "maxmuscle",
+     "minweight",
+     "minheight"
+    ],
+    "count": 14372,
+    "byteOffset": 6570992,
+    "scale": 0.001,
+    "maxAbsDm": 3.669
+   },
+   {
+    "name": "macrodetails/height/male-old-minmuscle-averageweight-maxheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "male",
+     "old",
+     "minmuscle",
+     "averageweight",
+     "maxheight"
+    ],
+    "count": 14372,
+    "byteOffset": 6685968,
+    "scale": 0.001,
+    "maxAbsDm": 7.202
+   },
+   {
+    "name": "macrodetails/height/male-old-minmuscle-averageweight-minheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "male",
+     "old",
+     "minmuscle",
+     "averageweight",
+     "minheight"
+    ],
+    "count": 14372,
+    "byteOffset": 6800944,
+    "scale": 0.001,
+    "maxAbsDm": 3.669
+   },
+   {
+    "name": "macrodetails/height/male-old-minmuscle-maxweight-maxheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "male",
+     "old",
+     "minmuscle",
+     "maxweight",
+     "maxheight"
+    ],
+    "count": 14372,
+    "byteOffset": 6915920,
+    "scale": 0.001,
+    "maxAbsDm": 7.202
+   },
+   {
+    "name": "macrodetails/height/male-old-minmuscle-maxweight-minheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "male",
+     "old",
+     "minmuscle",
+     "maxweight",
+     "minheight"
+    ],
+    "count": 14372,
+    "byteOffset": 7030896,
+    "scale": 0.001,
+    "maxAbsDm": 3.669
+   },
+   {
+    "name": "macrodetails/height/male-old-minmuscle-minweight-maxheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "male",
+     "old",
+     "minmuscle",
+     "minweight",
+     "maxheight"
+    ],
+    "count": 14372,
+    "byteOffset": 7145872,
+    "scale": 0.001,
+    "maxAbsDm": 7.202
+   },
+   {
+    "name": "macrodetails/height/male-old-minmuscle-minweight-minheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "male",
+     "old",
+     "minmuscle",
+     "minweight",
+     "minheight"
+    ],
+    "count": 14372,
+    "byteOffset": 7260848,
+    "scale": 0.001,
+    "maxAbsDm": 3.669
+   },
+   {
+    "name": "macrodetails/height/male-young-averagemuscle-averageweight-maxheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "male",
+     "young",
+     "averagemuscle",
+     "averageweight",
+     "maxheight"
+    ],
+    "count": 14372,
+    "byteOffset": 7375824,
+    "scale": 0.001,
+    "maxAbsDm": 7.202
+   },
+   {
+    "name": "macrodetails/height/male-young-averagemuscle-averageweight-minheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "male",
+     "young",
+     "averagemuscle",
+     "averageweight",
+     "minheight"
+    ],
+    "count": 14372,
+    "byteOffset": 7490800,
+    "scale": 0.001,
+    "maxAbsDm": 3.669
+   },
+   {
+    "name": "macrodetails/height/male-young-averagemuscle-maxweight-maxheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "male",
+     "young",
+     "averagemuscle",
+     "maxweight",
+     "maxheight"
+    ],
+    "count": 14372,
+    "byteOffset": 7605776,
+    "scale": 0.001,
+    "maxAbsDm": 7.202
+   },
+   {
+    "name": "macrodetails/height/male-young-averagemuscle-maxweight-minheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "male",
+     "young",
+     "averagemuscle",
+     "maxweight",
+     "minheight"
+    ],
+    "count": 14372,
+    "byteOffset": 7720752,
+    "scale": 0.001,
+    "maxAbsDm": 3.669
+   },
+   {
+    "name": "macrodetails/height/male-young-averagemuscle-minweight-maxheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "male",
+     "young",
+     "averagemuscle",
+     "minweight",
+     "maxheight"
+    ],
+    "count": 14372,
+    "byteOffset": 7835728,
+    "scale": 0.001,
+    "maxAbsDm": 7.202
+   },
+   {
+    "name": "macrodetails/height/male-young-averagemuscle-minweight-minheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "male",
+     "young",
+     "averagemuscle",
+     "minweight",
+     "minheight"
+    ],
+    "count": 14372,
+    "byteOffset": 7950704,
+    "scale": 0.001,
+    "maxAbsDm": 3.669
+   },
+   {
+    "name": "macrodetails/height/male-young-maxmuscle-averageweight-maxheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "male",
+     "young",
+     "maxmuscle",
+     "averageweight",
+     "maxheight"
+    ],
+    "count": 14372,
+    "byteOffset": 8065680,
+    "scale": 0.001,
+    "maxAbsDm": 7.202
+   },
+   {
+    "name": "macrodetails/height/male-young-maxmuscle-averageweight-minheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "male",
+     "young",
+     "maxmuscle",
+     "averageweight",
+     "minheight"
+    ],
+    "count": 14372,
+    "byteOffset": 8180656,
+    "scale": 0.001,
+    "maxAbsDm": 3.669
+   },
+   {
+    "name": "macrodetails/height/male-young-maxmuscle-maxweight-maxheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "male",
+     "young",
+     "maxmuscle",
+     "maxweight",
+     "maxheight"
+    ],
+    "count": 14372,
+    "byteOffset": 8295632,
+    "scale": 0.001,
+    "maxAbsDm": 7.202
+   },
+   {
+    "name": "macrodetails/height/male-young-maxmuscle-maxweight-minheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "male",
+     "young",
+     "maxmuscle",
+     "maxweight",
+     "minheight"
+    ],
+    "count": 14372,
+    "byteOffset": 8410608,
+    "scale": 0.001,
+    "maxAbsDm": 3.669
+   },
+   {
+    "name": "macrodetails/height/male-young-maxmuscle-minweight-maxheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "male",
+     "young",
+     "maxmuscle",
+     "minweight",
+     "maxheight"
+    ],
+    "count": 14372,
+    "byteOffset": 8525584,
+    "scale": 0.001,
+    "maxAbsDm": 7.202
+   },
+   {
+    "name": "macrodetails/height/male-young-maxmuscle-minweight-minheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "male",
+     "young",
+     "maxmuscle",
+     "minweight",
+     "minheight"
+    ],
+    "count": 14372,
+    "byteOffset": 8640560,
+    "scale": 0.001,
+    "maxAbsDm": 3.669
+   },
+   {
+    "name": "macrodetails/height/male-young-minmuscle-averageweight-maxheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "male",
+     "young",
+     "minmuscle",
+     "averageweight",
+     "maxheight"
+    ],
+    "count": 14372,
+    "byteOffset": 8755536,
+    "scale": 0.001,
+    "maxAbsDm": 7.202
+   },
+   {
+    "name": "macrodetails/height/male-young-minmuscle-averageweight-minheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "male",
+     "young",
+     "minmuscle",
+     "averageweight",
+     "minheight"
+    ],
+    "count": 14372,
+    "byteOffset": 8870512,
+    "scale": 0.001,
+    "maxAbsDm": 3.669
+   },
+   {
+    "name": "macrodetails/height/male-young-minmuscle-maxweight-maxheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "male",
+     "young",
+     "minmuscle",
+     "maxweight",
+     "maxheight"
+    ],
+    "count": 14372,
+    "byteOffset": 8985488,
+    "scale": 0.001,
+    "maxAbsDm": 7.202
+   },
+   {
+    "name": "macrodetails/height/male-young-minmuscle-maxweight-minheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "male",
+     "young",
+     "minmuscle",
+     "maxweight",
+     "minheight"
+    ],
+    "count": 14372,
+    "byteOffset": 9100464,
+    "scale": 0.001,
+    "maxAbsDm": 3.669
+   },
+   {
+    "name": "macrodetails/height/male-young-minmuscle-minweight-maxheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "male",
+     "young",
+     "minmuscle",
+     "minweight",
+     "maxheight"
+    ],
+    "count": 14372,
+    "byteOffset": 9215440,
+    "scale": 0.001,
+    "maxAbsDm": 7.202
+   },
+   {
+    "name": "macrodetails/height/male-young-minmuscle-minweight-minheight",
+    "group": "macrodetails-height",
+    "factors": [
+     "male",
+     "young",
+     "minmuscle",
+     "minweight",
+     "minheight"
+    ],
+    "count": 14372,
+    "byteOffset": 9330416,
+    "scale": 0.001,
+    "maxAbsDm": 3.669
+   },
+   {
+    "name": "macrodetails/proportions/female-old-averagemuscle-averageweight-idealproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "female",
+     "old",
+     "averagemuscle",
+     "averageweight",
+     "idealproportions"
+    ],
+    "count": 14358,
+    "byteOffset": 9445392,
+    "scale": 0.001,
+    "maxAbsDm": 0.497
+   },
+   {
+    "name": "macrodetails/proportions/female-old-averagemuscle-averageweight-uncommonproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "female",
+     "old",
+     "averagemuscle",
+     "averageweight",
+     "uncommonproportions"
+    ],
+    "count": 13662,
+    "byteOffset": 9560256,
+    "scale": 0.001,
+    "maxAbsDm": 0.206
+   },
+   {
+    "name": "macrodetails/proportions/female-old-averagemuscle-maxweight-idealproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "female",
+     "old",
+     "averagemuscle",
+     "maxweight",
+     "idealproportions"
+    ],
+    "count": 14364,
+    "byteOffset": 9669552,
+    "scale": 0.001,
+    "maxAbsDm": 0.497
+   },
+   {
+    "name": "macrodetails/proportions/female-old-averagemuscle-maxweight-uncommonproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "female",
+     "old",
+     "averagemuscle",
+     "maxweight",
+     "uncommonproportions"
+    ],
+    "count": 13662,
+    "byteOffset": 9784464,
+    "scale": 0.001,
+    "maxAbsDm": 0.206
+   },
+   {
+    "name": "macrodetails/proportions/female-old-averagemuscle-minweight-idealproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "female",
+     "old",
+     "averagemuscle",
+     "minweight",
+     "idealproportions"
+    ],
+    "count": 14360,
+    "byteOffset": 9893760,
+    "scale": 0.001,
+    "maxAbsDm": 0.497
+   },
+   {
+    "name": "macrodetails/proportions/female-old-averagemuscle-minweight-uncommonproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "female",
+     "old",
+     "averagemuscle",
+     "minweight",
+     "uncommonproportions"
+    ],
+    "count": 13662,
+    "byteOffset": 10008640,
+    "scale": 0.001,
+    "maxAbsDm": 0.206
+   },
+   {
+    "name": "macrodetails/proportions/female-old-maxmuscle-averageweight-idealproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "female",
+     "old",
+     "maxmuscle",
+     "averageweight",
+     "idealproportions"
+    ],
+    "count": 14358,
+    "byteOffset": 10117936,
+    "scale": 0.001,
+    "maxAbsDm": 0.497
+   },
+   {
+    "name": "macrodetails/proportions/female-old-maxmuscle-averageweight-uncommonproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "female",
+     "old",
+     "maxmuscle",
+     "averageweight",
+     "uncommonproportions"
+    ],
+    "count": 13662,
+    "byteOffset": 10232800,
+    "scale": 0.001,
+    "maxAbsDm": 0.206
+   },
+   {
+    "name": "macrodetails/proportions/female-old-maxmuscle-maxweight-idealproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "female",
+     "old",
+     "maxmuscle",
+     "maxweight",
+     "idealproportions"
+    ],
+    "count": 14358,
+    "byteOffset": 10342096,
+    "scale": 0.001,
+    "maxAbsDm": 0.511
+   },
+   {
+    "name": "macrodetails/proportions/female-old-maxmuscle-maxweight-uncommonproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "female",
+     "old",
+     "maxmuscle",
+     "maxweight",
+     "uncommonproportions"
+    ],
+    "count": 13662,
+    "byteOffset": 10456960,
+    "scale": 0.001,
+    "maxAbsDm": 0.206
+   },
+   {
+    "name": "macrodetails/proportions/female-old-maxmuscle-minweight-idealproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "female",
+     "old",
+     "maxmuscle",
+     "minweight",
+     "idealproportions"
+    ],
+    "count": 14358,
+    "byteOffset": 10566256,
+    "scale": 0.001,
+    "maxAbsDm": 0.497
+   },
+   {
+    "name": "macrodetails/proportions/female-old-maxmuscle-minweight-uncommonproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "female",
+     "old",
+     "maxmuscle",
+     "minweight",
+     "uncommonproportions"
+    ],
+    "count": 13662,
+    "byteOffset": 10681120,
+    "scale": 0.001,
+    "maxAbsDm": 0.206
+   },
+   {
+    "name": "macrodetails/proportions/female-old-minmuscle-averageweight-idealproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "female",
+     "old",
+     "minmuscle",
+     "averageweight",
+     "idealproportions"
+    ],
+    "count": 14358,
+    "byteOffset": 10790416,
+    "scale": 0.001,
+    "maxAbsDm": 0.496
+   },
+   {
+    "name": "macrodetails/proportions/female-old-minmuscle-averageweight-uncommonproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "female",
+     "old",
+     "minmuscle",
+     "averageweight",
+     "uncommonproportions"
+    ],
+    "count": 13662,
+    "byteOffset": 10905280,
+    "scale": 0.001,
+    "maxAbsDm": 0.206
+   },
+   {
+    "name": "macrodetails/proportions/female-old-minmuscle-maxweight-idealproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "female",
+     "old",
+     "minmuscle",
+     "maxweight",
+     "idealproportions"
+    ],
+    "count": 14358,
+    "byteOffset": 11014576,
+    "scale": 0.001,
+    "maxAbsDm": 0.497
+   },
+   {
+    "name": "macrodetails/proportions/female-old-minmuscle-maxweight-uncommonproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "female",
+     "old",
+     "minmuscle",
+     "maxweight",
+     "uncommonproportions"
+    ],
+    "count": 13662,
+    "byteOffset": 11129440,
+    "scale": 0.001,
+    "maxAbsDm": 0.206
+   },
+   {
+    "name": "macrodetails/proportions/female-old-minmuscle-minweight-idealproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "female",
+     "old",
+     "minmuscle",
+     "minweight",
+     "idealproportions"
+    ],
+    "count": 14358,
+    "byteOffset": 11238736,
+    "scale": 0.001,
+    "maxAbsDm": 0.497
+   },
+   {
+    "name": "macrodetails/proportions/female-old-minmuscle-minweight-uncommonproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "female",
+     "old",
+     "minmuscle",
+     "minweight",
+     "uncommonproportions"
+    ],
+    "count": 13662,
+    "byteOffset": 11353600,
+    "scale": 0.001,
+    "maxAbsDm": 0.206
+   },
+   {
+    "name": "macrodetails/proportions/female-young-averagemuscle-averageweight-idealproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "female",
+     "young",
+     "averagemuscle",
+     "averageweight",
+     "idealproportions"
+    ],
+    "count": 14358,
+    "byteOffset": 11462896,
+    "scale": 0.001,
+    "maxAbsDm": 0.497
+   },
+   {
+    "name": "macrodetails/proportions/female-young-averagemuscle-averageweight-uncommonproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "female",
+     "young",
+     "averagemuscle",
+     "averageweight",
+     "uncommonproportions"
+    ],
+    "count": 13662,
+    "byteOffset": 11577760,
+    "scale": 0.001,
+    "maxAbsDm": 0.206
+   },
+   {
+    "name": "macrodetails/proportions/female-young-averagemuscle-maxweight-idealproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "female",
+     "young",
+     "averagemuscle",
+     "maxweight",
+     "idealproportions"
+    ],
+    "count": 14358,
+    "byteOffset": 11687056,
+    "scale": 0.001,
+    "maxAbsDm": 0.497
+   },
+   {
+    "name": "macrodetails/proportions/female-young-averagemuscle-maxweight-uncommonproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "female",
+     "young",
+     "averagemuscle",
+     "maxweight",
+     "uncommonproportions"
+    ],
+    "count": 13662,
+    "byteOffset": 11801920,
+    "scale": 0.001,
+    "maxAbsDm": 0.206
+   },
+   {
+    "name": "macrodetails/proportions/female-young-averagemuscle-minweight-idealproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "female",
+     "young",
+     "averagemuscle",
+     "minweight",
+     "idealproportions"
+    ],
+    "count": 14358,
+    "byteOffset": 11911216,
+    "scale": 0.001,
+    "maxAbsDm": 0.497
+   },
+   {
+    "name": "macrodetails/proportions/female-young-averagemuscle-minweight-uncommonproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "female",
+     "young",
+     "averagemuscle",
+     "minweight",
+     "uncommonproportions"
+    ],
+    "count": 13662,
+    "byteOffset": 12026080,
+    "scale": 0.001,
+    "maxAbsDm": 0.206
+   },
+   {
+    "name": "macrodetails/proportions/female-young-maxmuscle-averageweight-idealproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "female",
+     "young",
+     "maxmuscle",
+     "averageweight",
+     "idealproportions"
+    ],
+    "count": 14358,
+    "byteOffset": 12135376,
+    "scale": 0.001,
+    "maxAbsDm": 0.492
+   },
+   {
+    "name": "macrodetails/proportions/female-young-maxmuscle-averageweight-uncommonproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "female",
+     "young",
+     "maxmuscle",
+     "averageweight",
+     "uncommonproportions"
+    ],
+    "count": 13662,
+    "byteOffset": 12250240,
+    "scale": 0.001,
+    "maxAbsDm": 0.206
+   },
+   {
+    "name": "macrodetails/proportions/female-young-maxmuscle-maxweight-idealproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "female",
+     "young",
+     "maxmuscle",
+     "maxweight",
+     "idealproportions"
+    ],
+    "count": 14358,
+    "byteOffset": 12359536,
+    "scale": 0.001,
+    "maxAbsDm": 0.497
+   },
+   {
+    "name": "macrodetails/proportions/female-young-maxmuscle-maxweight-uncommonproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "female",
+     "young",
+     "maxmuscle",
+     "maxweight",
+     "uncommonproportions"
+    ],
+    "count": 13662,
+    "byteOffset": 12474400,
+    "scale": 0.001,
+    "maxAbsDm": 0.206
+   },
+   {
+    "name": "macrodetails/proportions/female-young-maxmuscle-minweight-idealproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "female",
+     "young",
+     "maxmuscle",
+     "minweight",
+     "idealproportions"
+    ],
+    "count": 14358,
+    "byteOffset": 12583696,
+    "scale": 0.001,
+    "maxAbsDm": 0.501
+   },
+   {
+    "name": "macrodetails/proportions/female-young-maxmuscle-minweight-uncommonproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "female",
+     "young",
+     "maxmuscle",
+     "minweight",
+     "uncommonproportions"
+    ],
+    "count": 13662,
+    "byteOffset": 12698560,
+    "scale": 0.001,
+    "maxAbsDm": 0.206
+   },
+   {
+    "name": "macrodetails/proportions/female-young-minmuscle-averageweight-idealproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "female",
+     "young",
+     "minmuscle",
+     "averageweight",
+     "idealproportions"
+    ],
+    "count": 14358,
+    "byteOffset": 12807856,
+    "scale": 0.001,
+    "maxAbsDm": 0.497
+   },
+   {
+    "name": "macrodetails/proportions/female-young-minmuscle-averageweight-uncommonproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "female",
+     "young",
+     "minmuscle",
+     "averageweight",
+     "uncommonproportions"
+    ],
+    "count": 13662,
+    "byteOffset": 12922720,
+    "scale": 0.001,
+    "maxAbsDm": 0.206
+   },
+   {
+    "name": "macrodetails/proportions/female-young-minmuscle-maxweight-idealproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "female",
+     "young",
+     "minmuscle",
+     "maxweight",
+     "idealproportions"
+    ],
+    "count": 14358,
+    "byteOffset": 13032016,
+    "scale": 0.001,
+    "maxAbsDm": 0.497
+   },
+   {
+    "name": "macrodetails/proportions/female-young-minmuscle-maxweight-uncommonproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "female",
+     "young",
+     "minmuscle",
+     "maxweight",
+     "uncommonproportions"
+    ],
+    "count": 13662,
+    "byteOffset": 13146880,
+    "scale": 0.001,
+    "maxAbsDm": 0.206
+   },
+   {
+    "name": "macrodetails/proportions/female-young-minmuscle-minweight-idealproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "female",
+     "young",
+     "minmuscle",
+     "minweight",
+     "idealproportions"
+    ],
+    "count": 14358,
+    "byteOffset": 13256176,
+    "scale": 0.001,
+    "maxAbsDm": 0.496
+   },
+   {
+    "name": "macrodetails/proportions/female-young-minmuscle-minweight-uncommonproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "female",
+     "young",
+     "minmuscle",
+     "minweight",
+     "uncommonproportions"
+    ],
+    "count": 13662,
+    "byteOffset": 13371040,
+    "scale": 0.001,
+    "maxAbsDm": 0.206
+   },
+   {
+    "name": "macrodetails/proportions/male-old-averagemuscle-averageweight-idealproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "male",
+     "old",
+     "averagemuscle",
+     "averageweight",
+     "idealproportions"
+    ],
+    "count": 6811,
+    "byteOffset": 13480336,
+    "scale": 0.001,
+    "maxAbsDm": 0.345
+   },
+   {
+    "name": "macrodetails/proportions/male-old-averagemuscle-averageweight-uncommonproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "male",
+     "old",
+     "averagemuscle",
+     "averageweight",
+     "uncommonproportions"
+    ],
+    "count": 7307,
+    "byteOffset": 13534824,
+    "scale": 0.001,
+    "maxAbsDm": 0.311
+   },
+   {
+    "name": "macrodetails/proportions/male-old-averagemuscle-maxweight-idealproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "male",
+     "old",
+     "averagemuscle",
+     "maxweight",
+     "idealproportions"
+    ],
+    "count": 6811,
+    "byteOffset": 13593280,
+    "scale": 0.001,
+    "maxAbsDm": 0.345
+   },
+   {
+    "name": "macrodetails/proportions/male-old-averagemuscle-maxweight-uncommonproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "male",
+     "old",
+     "averagemuscle",
+     "maxweight",
+     "uncommonproportions"
+    ],
+    "count": 7307,
+    "byteOffset": 13647768,
+    "scale": 0.001,
+    "maxAbsDm": 0.311
+   },
+   {
+    "name": "macrodetails/proportions/male-old-averagemuscle-minweight-idealproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "male",
+     "old",
+     "averagemuscle",
+     "minweight",
+     "idealproportions"
+    ],
+    "count": 6811,
+    "byteOffset": 13706224,
+    "scale": 0.001,
+    "maxAbsDm": 0.345
+   },
+   {
+    "name": "macrodetails/proportions/male-old-averagemuscle-minweight-uncommonproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "male",
+     "old",
+     "averagemuscle",
+     "minweight",
+     "uncommonproportions"
+    ],
+    "count": 7307,
+    "byteOffset": 13760712,
+    "scale": 0.001,
+    "maxAbsDm": 0.311
+   },
+   {
+    "name": "macrodetails/proportions/male-old-maxmuscle-averageweight-idealproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "male",
+     "old",
+     "maxmuscle",
+     "averageweight",
+     "idealproportions"
+    ],
+    "count": 6811,
+    "byteOffset": 13819168,
+    "scale": 0.001,
+    "maxAbsDm": 0.345
+   },
+   {
+    "name": "macrodetails/proportions/male-old-maxmuscle-averageweight-uncommonproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "male",
+     "old",
+     "maxmuscle",
+     "averageweight",
+     "uncommonproportions"
+    ],
+    "count": 7307,
+    "byteOffset": 13873656,
+    "scale": 0.001,
+    "maxAbsDm": 0.311
+   },
+   {
+    "name": "macrodetails/proportions/male-old-maxmuscle-maxweight-idealproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "male",
+     "old",
+     "maxmuscle",
+     "maxweight",
+     "idealproportions"
+    ],
+    "count": 6811,
+    "byteOffset": 13932112,
+    "scale": 0.001,
+    "maxAbsDm": 0.345
+   },
+   {
+    "name": "macrodetails/proportions/male-old-maxmuscle-maxweight-uncommonproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "male",
+     "old",
+     "maxmuscle",
+     "maxweight",
+     "uncommonproportions"
+    ],
+    "count": 7307,
+    "byteOffset": 13986600,
+    "scale": 0.001,
+    "maxAbsDm": 0.311
+   },
+   {
+    "name": "macrodetails/proportions/male-old-maxmuscle-minweight-idealproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "male",
+     "old",
+     "maxmuscle",
+     "minweight",
+     "idealproportions"
+    ],
+    "count": 6811,
+    "byteOffset": 14045056,
+    "scale": 0.001,
+    "maxAbsDm": 0.345
+   },
+   {
+    "name": "macrodetails/proportions/male-old-maxmuscle-minweight-uncommonproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "male",
+     "old",
+     "maxmuscle",
+     "minweight",
+     "uncommonproportions"
+    ],
+    "count": 7307,
+    "byteOffset": 14099544,
+    "scale": 0.001,
+    "maxAbsDm": 0.311
+   },
+   {
+    "name": "macrodetails/proportions/male-old-minmuscle-averageweight-idealproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "male",
+     "old",
+     "minmuscle",
+     "averageweight",
+     "idealproportions"
+    ],
+    "count": 6811,
+    "byteOffset": 14158000,
+    "scale": 0.001,
+    "maxAbsDm": 0.345
+   },
+   {
+    "name": "macrodetails/proportions/male-old-minmuscle-averageweight-uncommonproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "male",
+     "old",
+     "minmuscle",
+     "averageweight",
+     "uncommonproportions"
+    ],
+    "count": 7307,
+    "byteOffset": 14212488,
+    "scale": 0.001,
+    "maxAbsDm": 0.311
+   },
+   {
+    "name": "macrodetails/proportions/male-old-minmuscle-maxweight-idealproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "male",
+     "old",
+     "minmuscle",
+     "maxweight",
+     "idealproportions"
+    ],
+    "count": 6811,
+    "byteOffset": 14270944,
+    "scale": 0.001,
+    "maxAbsDm": 0.345
+   },
+   {
+    "name": "macrodetails/proportions/male-old-minmuscle-maxweight-uncommonproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "male",
+     "old",
+     "minmuscle",
+     "maxweight",
+     "uncommonproportions"
+    ],
+    "count": 7307,
+    "byteOffset": 14325432,
+    "scale": 0.001,
+    "maxAbsDm": 0.311
+   },
+   {
+    "name": "macrodetails/proportions/male-old-minmuscle-minweight-idealproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "male",
+     "old",
+     "minmuscle",
+     "minweight",
+     "idealproportions"
+    ],
+    "count": 6811,
+    "byteOffset": 14383888,
+    "scale": 0.001,
+    "maxAbsDm": 0.345
+   },
+   {
+    "name": "macrodetails/proportions/male-old-minmuscle-minweight-uncommonproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "male",
+     "old",
+     "minmuscle",
+     "minweight",
+     "uncommonproportions"
+    ],
+    "count": 7307,
+    "byteOffset": 14438376,
+    "scale": 0.001,
+    "maxAbsDm": 0.311
+   },
+   {
+    "name": "macrodetails/proportions/male-young-averagemuscle-averageweight-idealproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "male",
+     "young",
+     "averagemuscle",
+     "averageweight",
+     "idealproportions"
+    ],
+    "count": 6976,
+    "byteOffset": 14496832,
+    "scale": 0.001,
+    "maxAbsDm": 0.38
+   },
+   {
+    "name": "macrodetails/proportions/male-young-averagemuscle-averageweight-uncommonproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "male",
+     "young",
+     "averagemuscle",
+     "averageweight",
+     "uncommonproportions"
+    ],
+    "count": 7152,
+    "byteOffset": 14552640,
+    "scale": 0.001,
+    "maxAbsDm": 0.311
+   },
+   {
+    "name": "macrodetails/proportions/male-young-averagemuscle-maxweight-idealproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "male",
+     "young",
+     "averagemuscle",
+     "maxweight",
+     "idealproportions"
+    ],
+    "count": 6886,
+    "byteOffset": 14609856,
+    "scale": 0.001,
+    "maxAbsDm": 0.38
+   },
+   {
+    "name": "macrodetails/proportions/male-young-averagemuscle-maxweight-uncommonproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "male",
+     "young",
+     "averagemuscle",
+     "maxweight",
+     "uncommonproportions"
+    ],
+    "count": 7132,
+    "byteOffset": 14664944,
+    "scale": 0.001,
+    "maxAbsDm": 0.311
+   },
+   {
+    "name": "macrodetails/proportions/male-young-averagemuscle-minweight-idealproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "male",
+     "young",
+     "averagemuscle",
+     "minweight",
+     "idealproportions"
+    ],
+    "count": 7026,
+    "byteOffset": 14722000,
+    "scale": 0.001,
+    "maxAbsDm": 0.398
+   },
+   {
+    "name": "macrodetails/proportions/male-young-averagemuscle-minweight-uncommonproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "male",
+     "young",
+     "averagemuscle",
+     "minweight",
+     "uncommonproportions"
+    ],
+    "count": 7154,
+    "byteOffset": 14778208,
+    "scale": 0.001,
+    "maxAbsDm": 0.311
+   },
+   {
+    "name": "macrodetails/proportions/male-young-maxmuscle-averageweight-idealproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "male",
+     "young",
+     "maxmuscle",
+     "averageweight",
+     "idealproportions"
+    ],
+    "count": 6811,
+    "byteOffset": 14835440,
+    "scale": 0.001,
+    "maxAbsDm": 0.345
+   },
+   {
+    "name": "macrodetails/proportions/male-young-maxmuscle-averageweight-uncommonproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "male",
+     "young",
+     "maxmuscle",
+     "averageweight",
+     "uncommonproportions"
+    ],
+    "count": 7307,
+    "byteOffset": 14889928,
+    "scale": 0.001,
+    "maxAbsDm": 0.311
+   },
+   {
+    "name": "macrodetails/proportions/male-young-maxmuscle-maxweight-idealproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "male",
+     "young",
+     "maxmuscle",
+     "maxweight",
+     "idealproportions"
+    ],
+    "count": 6811,
+    "byteOffset": 14948384,
+    "scale": 0.001,
+    "maxAbsDm": 0.345
+   },
+   {
+    "name": "macrodetails/proportions/male-young-maxmuscle-maxweight-uncommonproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "male",
+     "young",
+     "maxmuscle",
+     "maxweight",
+     "uncommonproportions"
+    ],
+    "count": 7307,
+    "byteOffset": 15002872,
+    "scale": 0.001,
+    "maxAbsDm": 0.311
+   },
+   {
+    "name": "macrodetails/proportions/male-young-maxmuscle-minweight-idealproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "male",
+     "young",
+     "maxmuscle",
+     "minweight",
+     "idealproportions"
+    ],
+    "count": 6811,
+    "byteOffset": 15061328,
+    "scale": 0.001,
+    "maxAbsDm": 0.345
+   },
+   {
+    "name": "macrodetails/proportions/male-young-maxmuscle-minweight-uncommonproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "male",
+     "young",
+     "maxmuscle",
+     "minweight",
+     "uncommonproportions"
+    ],
+    "count": 7307,
+    "byteOffset": 15115816,
+    "scale": 0.001,
+    "maxAbsDm": 0.311
+   },
+   {
+    "name": "macrodetails/proportions/male-young-minmuscle-averageweight-idealproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "male",
+     "young",
+     "minmuscle",
+     "averageweight",
+     "idealproportions"
+    ],
+    "count": 6811,
+    "byteOffset": 15174272,
+    "scale": 0.001,
+    "maxAbsDm": 0.345
+   },
+   {
+    "name": "macrodetails/proportions/male-young-minmuscle-averageweight-uncommonproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "male",
+     "young",
+     "minmuscle",
+     "averageweight",
+     "uncommonproportions"
+    ],
+    "count": 7307,
+    "byteOffset": 15228760,
+    "scale": 0.001,
+    "maxAbsDm": 0.311
+   },
+   {
+    "name": "macrodetails/proportions/male-young-minmuscle-maxweight-idealproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "male",
+     "young",
+     "minmuscle",
+     "maxweight",
+     "idealproportions"
+    ],
+    "count": 6811,
+    "byteOffset": 15287216,
+    "scale": 0.001,
+    "maxAbsDm": 0.345
+   },
+   {
+    "name": "macrodetails/proportions/male-young-minmuscle-maxweight-uncommonproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "male",
+     "young",
+     "minmuscle",
+     "maxweight",
+     "uncommonproportions"
+    ],
+    "count": 7307,
+    "byteOffset": 15341704,
+    "scale": 0.001,
+    "maxAbsDm": 0.311
+   },
+   {
+    "name": "macrodetails/proportions/male-young-minmuscle-minweight-idealproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "male",
+     "young",
+     "minmuscle",
+     "minweight",
+     "idealproportions"
+    ],
+    "count": 6811,
+    "byteOffset": 15400160,
+    "scale": 0.001,
+    "maxAbsDm": 0.345
+   },
+   {
+    "name": "macrodetails/proportions/male-young-minmuscle-minweight-uncommonproportions",
+    "group": "macrodetails-proportions",
+    "factors": [
+     "male",
+     "young",
+     "minmuscle",
+     "minweight",
+     "uncommonproportions"
+    ],
+    "count": 7307,
+    "byteOffset": 15454648,
+    "scale": 0.001,
+    "maxAbsDm": 0.311
+   },
+   {
+    "name": "macrodetails/universal-female-old-averagemuscle-maxweight",
+    "group": "macrodetails-universal",
+    "factors": [
+     "female",
+     "old",
+     "averagemuscle",
+     "maxweight"
+    ],
+    "count": 3837,
+    "byteOffset": 15513104,
+    "scale": 0.001,
+    "maxAbsDm": 0.165
+   },
+   {
+    "name": "macrodetails/universal-female-old-averagemuscle-minweight",
+    "group": "macrodetails-universal",
+    "factors": [
+     "female",
+     "old",
+     "averagemuscle",
+     "minweight"
+    ],
+    "count": 4039,
+    "byteOffset": 15543800,
+    "scale": 0.001,
+    "maxAbsDm": 0.327
+   },
+   {
+    "name": "macrodetails/universal-female-old-maxmuscle-averageweight",
+    "group": "macrodetails-universal",
+    "factors": [
+     "female",
+     "old",
+     "maxmuscle",
+     "averageweight"
+    ],
+    "count": 3771,
+    "byteOffset": 15576112,
+    "scale": 0.001,
+    "maxAbsDm": 0.274
+   },
+   {
+    "name": "macrodetails/universal-female-old-maxmuscle-maxweight",
+    "group": "macrodetails-universal",
+    "factors": [
+     "female",
+     "old",
+     "maxmuscle",
+     "maxweight"
+    ],
+    "count": 4176,
+    "byteOffset": 15606280,
+    "scale": 0.001,
+    "maxAbsDm": 0.582
+   },
+   {
+    "name": "macrodetails/universal-female-old-maxmuscle-minweight",
+    "group": "macrodetails-universal",
+    "factors": [
+     "female",
+     "old",
+     "maxmuscle",
+     "minweight"
+    ],
+    "count": 4028,
+    "byteOffset": 15639688,
+    "scale": 0.001,
+    "maxAbsDm": 0.382
+   },
+   {
+    "name": "macrodetails/universal-female-old-minmuscle-averageweight",
+    "group": "macrodetails-universal",
+    "factors": [
+     "female",
+     "old",
+     "minmuscle",
+     "averageweight"
+    ],
+    "count": 2887,
+    "byteOffset": 15671912,
+    "scale": 0.001,
+    "maxAbsDm": 0.335
+   },
+   {
+    "name": "macrodetails/universal-female-old-minmuscle-maxweight",
+    "group": "macrodetails-universal",
+    "factors": [
+     "female",
+     "old",
+     "minmuscle",
+     "maxweight"
+    ],
+    "count": 6114,
+    "byteOffset": 15695008,
+    "scale": 0.001,
+    "maxAbsDm": 0.929
+   },
+   {
+    "name": "macrodetails/universal-female-old-minmuscle-minweight",
+    "group": "macrodetails-universal",
+    "factors": [
+     "female",
+     "old",
+     "minmuscle",
+     "minweight"
+    ],
+    "count": 8506,
+    "byteOffset": 15743920,
+    "scale": 0.001,
+    "maxAbsDm": 0.537
+   },
+   {
+    "name": "macrodetails/universal-female-young-averagemuscle-maxweight",
+    "group": "macrodetails-universal",
+    "factors": [
+     "female",
+     "young",
+     "averagemuscle",
+     "maxweight"
+    ],
+    "count": 3357,
+    "byteOffset": 15811968,
+    "scale": 0.001,
+    "maxAbsDm": 0.209
+   },
+   {
+    "name": "macrodetails/universal-female-young-averagemuscle-minweight",
+    "group": "macrodetails-universal",
+    "factors": [
+     "female",
+     "young",
+     "averagemuscle",
+     "minweight"
+    ],
+    "count": 4051,
+    "byteOffset": 15838824,
+    "scale": 0.001,
+    "maxAbsDm": 0.277
+   },
+   {
+    "name": "macrodetails/universal-female-young-maxmuscle-averageweight",
+    "group": "macrodetails-universal",
+    "factors": [
+     "female",
+     "young",
+     "maxmuscle",
+     "averageweight"
+    ],
+    "count": 3781,
+    "byteOffset": 15871232,
+    "scale": 0.001,
+    "maxAbsDm": 0.265
+   },
+   {
+    "name": "macrodetails/universal-female-young-maxmuscle-maxweight",
+    "group": "macrodetails-universal",
+    "factors": [
+     "female",
+     "young",
+     "maxmuscle",
+     "maxweight"
+    ],
+    "count": 4202,
+    "byteOffset": 15901480,
+    "scale": 0.001,
+    "maxAbsDm": 0.576
+   },
+   {
+    "name": "macrodetails/universal-female-young-maxmuscle-minweight",
+    "group": "macrodetails-universal",
+    "factors": [
+     "female",
+     "young",
+     "maxmuscle",
+     "minweight"
+    ],
+    "count": 4057,
+    "byteOffset": 15935096,
+    "scale": 0.001,
+    "maxAbsDm": 0.316
+   },
+   {
+    "name": "macrodetails/universal-female-young-minmuscle-averageweight",
+    "group": "macrodetails-universal",
+    "factors": [
+     "female",
+     "young",
+     "minmuscle",
+     "averageweight"
+    ],
+    "count": 2887,
+    "byteOffset": 15967552,
+    "scale": 0.001,
+    "maxAbsDm": 0.335
+   },
+   {
+    "name": "macrodetails/universal-female-young-minmuscle-maxweight",
+    "group": "macrodetails-universal",
+    "factors": [
+     "female",
+     "young",
+     "minmuscle",
+     "maxweight"
+    ],
+    "count": 6180,
+    "byteOffset": 15990648,
+    "scale": 0.001,
+    "maxAbsDm": 0.936
+   },
+   {
+    "name": "macrodetails/universal-female-young-minmuscle-minweight",
+    "group": "macrodetails-universal",
+    "factors": [
+     "female",
+     "young",
+     "minmuscle",
+     "minweight"
+    ],
+    "count": 14132,
+    "byteOffset": 16040088,
+    "scale": 0.001,
+    "maxAbsDm": 0.648
+   },
+   {
+    "name": "macrodetails/universal-male-old-averagemuscle-maxweight",
+    "group": "macrodetails-universal",
+    "factors": [
+     "male",
+     "old",
+     "averagemuscle",
+     "maxweight"
+    ],
+    "count": 3707,
+    "byteOffset": 16153144,
+    "scale": 0.001,
+    "maxAbsDm": 0.165
+   },
+   {
+    "name": "macrodetails/universal-male-old-averagemuscle-minweight",
+    "group": "macrodetails-universal",
+    "factors": [
+     "male",
+     "old",
+     "averagemuscle",
+     "minweight"
+    ],
+    "count": 3649,
+    "byteOffset": 16182800,
+    "scale": 0.001,
+    "maxAbsDm": 0.242
+   },
+   {
+    "name": "macrodetails/universal-male-old-maxmuscle-averageweight",
+    "group": "macrodetails-universal",
+    "factors": [
+     "male",
+     "old",
+     "maxmuscle",
+     "averageweight"
+    ],
+    "count": 4017,
+    "byteOffset": 16211992,
+    "scale": 0.001,
+    "maxAbsDm": 0.42
+   },
+   {
+    "name": "macrodetails/universal-male-old-maxmuscle-maxweight",
+    "group": "macrodetails-universal",
+    "factors": [
+     "male",
+     "old",
+     "maxmuscle",
+     "maxweight"
+    ],
+    "count": 4671,
+    "byteOffset": 16244128,
+    "scale": 0.001,
+    "maxAbsDm": 0.67
+   },
+   {
+    "name": "macrodetails/universal-male-old-maxmuscle-minweight",
+    "group": "macrodetails-universal",
+    "factors": [
+     "male",
+     "old",
+     "maxmuscle",
+     "minweight"
+    ],
+    "count": 4095,
+    "byteOffset": 16281496,
+    "scale": 0.001,
+    "maxAbsDm": 0.405
+   },
+   {
+    "name": "macrodetails/universal-male-old-minmuscle-averageweight",
+    "group": "macrodetails-universal",
+    "factors": [
+     "male",
+     "old",
+     "minmuscle",
+     "averageweight"
+    ],
+    "count": 3619,
+    "byteOffset": 16314256,
+    "scale": 0.001,
+    "maxAbsDm": 0.194
+   },
+   {
+    "name": "macrodetails/universal-male-old-minmuscle-maxweight",
+    "group": "macrodetails-universal",
+    "factors": [
+     "male",
+     "old",
+     "minmuscle",
+     "maxweight"
+    ],
+    "count": 7323,
+    "byteOffset": 16343208,
+    "scale": 0.001,
+    "maxAbsDm": 1.129
+   },
+   {
+    "name": "macrodetails/universal-male-old-minmuscle-minweight",
+    "group": "macrodetails-universal",
+    "factors": [
+     "male",
+     "old",
+     "minmuscle",
+     "minweight"
+    ],
+    "count": 4727,
+    "byteOffset": 16401792,
+    "scale": 0.001,
+    "maxAbsDm": 0.663
+   },
+   {
+    "name": "macrodetails/universal-male-young-averagemuscle-maxweight",
+    "group": "macrodetails-universal",
+    "factors": [
+     "male",
+     "young",
+     "averagemuscle",
+     "maxweight"
+    ],
+    "count": 3707,
+    "byteOffset": 16439608,
+    "scale": 0.001,
+    "maxAbsDm": 0.235
+   },
+   {
+    "name": "macrodetails/universal-male-young-averagemuscle-minweight",
+    "group": "macrodetails-universal",
+    "factors": [
+     "male",
+     "young",
+     "averagemuscle",
+     "minweight"
+    ],
+    "count": 3629,
+    "byteOffset": 16469264,
+    "scale": 0.001,
+    "maxAbsDm": 0.242
+   },
+   {
+    "name": "macrodetails/universal-male-young-maxmuscle-averageweight",
+    "group": "macrodetails-universal",
+    "factors": [
+     "male",
+     "young",
+     "maxmuscle",
+     "averageweight"
+    ],
+    "count": 3911,
+    "byteOffset": 16498296,
+    "scale": 0.001,
+    "maxAbsDm": 0.4
+   },
+   {
+    "name": "macrodetails/universal-male-young-maxmuscle-maxweight",
+    "group": "macrodetails-universal",
+    "factors": [
+     "male",
+     "young",
+     "maxmuscle",
+     "maxweight"
+    ],
+    "count": 4667,
+    "byteOffset": 16529584,
+    "scale": 0.001,
+    "maxAbsDm": 0.682
+   },
+   {
+    "name": "macrodetails/universal-male-young-maxmuscle-minweight",
+    "group": "macrodetails-universal",
+    "factors": [
+     "male",
+     "young",
+     "maxmuscle",
+     "minweight"
+    ],
+    "count": 4123,
+    "byteOffset": 16566920,
+    "scale": 0.001,
+    "maxAbsDm": 0.405
+   },
+   {
+    "name": "macrodetails/universal-male-young-minmuscle-averageweight",
+    "group": "macrodetails-universal",
+    "factors": [
+     "male",
+     "young",
+     "minmuscle",
+     "averageweight"
+    ],
+    "count": 3585,
+    "byteOffset": 16599904,
+    "scale": 0.001,
+    "maxAbsDm": 0.424
+   },
+   {
+    "name": "macrodetails/universal-male-young-minmuscle-maxweight",
+    "group": "macrodetails-universal",
+    "factors": [
+     "male",
+     "young",
+     "minmuscle",
+     "maxweight"
+    ],
+    "count": 7323,
+    "byteOffset": 16628584,
+    "scale": 0.001,
+    "maxAbsDm": 1.129
+   },
+   {
+    "name": "macrodetails/universal-male-young-minmuscle-minweight",
+    "group": "macrodetails-universal",
+    "factors": [
+     "male",
+     "young",
+     "minmuscle",
+     "minweight"
+    ],
+    "count": 4725,
+    "byteOffset": 16687168,
+    "scale": 0.001,
+    "maxAbsDm": 0.663
+   }
+  ]
+ },
+ "skeleton": {
+  "file": "skeleton.json"
+ },
+ "sizes": {
+  "body.bin": 440024,
+  "body.bin.gz": 323069,
+  "targets.bin": 16724968,
+  "targets.bin.gz": 4706955,
+  "skeleton.json": 610828,
+  "skeleton.json.gz": 177299,
+  "maxQuantisationStepMm": 0.1,
+  "body.json": 65760,
+  "body.json.gz": 5458,
+  "legs.json": 75710,
+  "legs.json.gz": 14686,
+  "hands.json": 36554,
+  "hands.json.gz": 9968
+ },
+ "joints": {
+  "head____tail": [
+   14340,
+   14341,
+   14342,
+   14343,
+   14344,
+   14345,
+   14346,
+   14347
+  ],
+  "head____head": [
+   13844,
+   13845,
+   13846,
+   13847,
+   13848,
+   13849,
+   13850,
+   13851
+  ],
+  "neck01____head": [
+   14308,
+   14309,
+   14310,
+   14311,
+   14312,
+   14313,
+   14314,
+   14315
+  ],
+  "neck01____tail": [
+   754,
+   756,
+   818,
+   819,
+   820,
+   821,
+   824,
+   825,
+   826,
+   827,
+   831,
+   832,
+   7473,
+   7475,
+   7529,
+   7530,
+   7531,
+   7532,
+   7535,
+   7536,
+   7537,
+   7538,
+   7542,
+   7543
+  ],
+  "clavicle.L____tail": [
+   13836,
+   13837,
+   13838,
+   13839,
+   13840,
+   13841,
+   13842,
+   13843
+  ],
+  "clavicle.R____tail": [
+   14276,
+   14277,
+   14278,
+   14279,
+   14280,
+   14281,
+   14282,
+   14283
+  ],
+  "upperarm01.L____head": [
+   13820,
+   13821,
+   13822,
+   13823,
+   13824,
+   13825,
+   13826,
+   13827
+  ],
+  "upperarm01.R____head": [
+   14260,
+   14261,
+   14262,
+   14263,
+   14264,
+   14265,
+   14266,
+   14267
+  ],
+  "lowerarm01.L____head": [
+   13812,
+   13813,
+   13814,
+   13815,
+   13816,
+   13817,
+   13818,
+   13819
+  ],
+  "lowerarm01.R____head": [
+   14252,
+   14253,
+   14254,
+   14255,
+   14256,
+   14257,
+   14258,
+   14259
+  ],
+  "wrist.L____head": [
+   13804,
+   13805,
+   13806,
+   13807,
+   13808,
+   13809,
+   13810,
+   13811
+  ],
+  "wrist.R____head": [
+   14244,
+   14245,
+   14246,
+   14247,
+   14248,
+   14249,
+   14250,
+   14251
+  ],
+  "wrist.L____tail": [
+   13788,
+   13789,
+   13790,
+   13791,
+   13792,
+   13793,
+   13794,
+   13795
+  ],
+  "wrist.R____tail": [
+   14228,
+   14229,
+   14230,
+   14231,
+   14232,
+   14233,
+   14234,
+   14235
+  ],
+  "finger1-3.L____tail": [
+   13756,
+   13757,
+   13758,
+   13759,
+   13760,
+   13761,
+   13762,
+   13763
+  ],
+  "finger1-3.R____tail": [
+   14196,
+   14197,
+   14198,
+   14199,
+   14200,
+   14201,
+   14202,
+   14203
+  ],
+  "finger3-3.L____tail": [
+   13636,
+   13637,
+   13638,
+   13639,
+   13640,
+   13641,
+   13642,
+   13643
+  ],
+  "finger3-3.R____tail": [
+   14076,
+   14077,
+   14078,
+   14079,
+   14080,
+   14081,
+   14082,
+   14083
+  ],
+  "spine01____head": [
+   13428,
+   13429,
+   13430,
+   13431,
+   13432,
+   13433,
+   13434,
+   13435
+  ],
+  "root____tail": [
+   13396,
+   13397,
+   13398,
+   13399,
+   13400,
+   13401,
+   13402,
+   13403
+  ],
+  "upperleg01.L____head": [
+   13620,
+   13621,
+   13622,
+   13623,
+   13624,
+   13625,
+   13626,
+   13627
+  ],
+  "upperleg01.R____head": [
+   14060,
+   14061,
+   14062,
+   14063,
+   14064,
+   14065,
+   14066,
+   14067
+  ],
+  "lowerleg01.L____head": [
+   13612,
+   13613,
+   13614,
+   13615,
+   13616,
+   13617,
+   13618,
+   13619
+  ],
+  "lowerleg01.R____head": [
+   14052,
+   14053,
+   14054,
+   14055,
+   14056,
+   14057,
+   14058,
+   14059
+  ],
+  "foot.L____head": [
+   13604,
+   13605,
+   13606,
+   13607,
+   13608,
+   13609,
+   13610,
+   13611
+  ],
+  "foot.R____head": [
+   14044,
+   14045,
+   14046,
+   14047,
+   14048,
+   14049,
+   14050,
+   14051
+  ],
+  "foot.L____tail": [
+   13444,
+   13445,
+   13446,
+   13447,
+   13448,
+   13449,
+   13450,
+   13451,
+   13604,
+   13605,
+   13606,
+   13607,
+   13608,
+   13609,
+   13610,
+   13611
+  ],
+  "foot.R____tail": [
+   13884,
+   13885,
+   13886,
+   13887,
+   13888,
+   13889,
+   13890,
+   13891,
+   14044,
+   14045,
+   14046,
+   14047,
+   14048,
+   14049,
+   14050,
+   14051
+  ]
+ },
+ "jointsNote": "landmark joint cubes (8 vertex indices each, export indexing): joint position = mean of the listed vertices of the morphed mesh; see tools/legs_from_skeleton.py",
+ "legs": {
+  "file": "legs.json"
+ },
+ "hands": {
+  "file": "hands.json"
+ }
+}

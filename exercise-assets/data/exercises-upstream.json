@@ -1,0 +1,3245 @@
+{
+ "bench-press": {
+  "primary": "Chest",
+  "secondary": [
+   "Triceps",
+   "Shoulders"
+  ],
+  "equipment": "Barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0042-tension.svg"
+ },
+ "incline-bench-press": {
+  "primary": "Chest",
+  "secondary": [
+   "Shoulders",
+   "Triceps"
+  ],
+  "equipment": "Barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0043-tension.svg"
+ },
+ "incline-dumbbell-press": {
+  "primary": "Chest",
+  "secondary": [
+   "Shoulders",
+   "Triceps"
+  ],
+  "equipment": "Dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0061-tension.svg"
+ },
+ "dumbbell-bench-press": {
+  "primary": "Chest",
+  "secondary": [
+   "Triceps",
+   "Shoulders"
+  ],
+  "equipment": "Dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0055-tension.svg"
+ },
+ "decline-bench-press": {
+  "primary": "Chest",
+  "secondary": [
+   "Triceps",
+   "Shoulders"
+  ],
+  "equipment": "Barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0051-tension.svg"
+ },
+ "machine-chest-press": {
+  "primary": "Chest",
+  "secondary": [
+   "Triceps",
+   "Shoulders"
+  ],
+  "equipment": "Machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0066-tension.svg"
+ },
+ "pec-deck": {
+  "primary": "Chest",
+  "secondary": [
+   "Shoulders"
+  ],
+  "equipment": "Machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "cable-fly": {
+  "primary": "Chest",
+  "secondary": [
+   "Shoulders"
+  ],
+  "equipment": "Cable",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0048-tension.svg"
+ },
+ "push-up": {
+  "primary": "Chest",
+  "secondary": [
+   "Triceps",
+   "Core"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0077-tension.svg"
+ },
+ "weighted-push-up": {
+  "primary": "Chest",
+  "secondary": [
+   "Triceps",
+   "Core"
+  ],
+  "equipment": "Bodyweight",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "overhead-press": {
+  "primary": "Shoulders",
+  "secondary": [
+   "Triceps"
+  ],
+  "equipment": "Barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "seated-dumbbell-press": {
+  "primary": "Shoulders",
+  "secondary": [
+   "Triceps"
+  ],
+  "equipment": "Dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "arnold-press": {
+  "primary": "Shoulders",
+  "secondary": [
+   "Triceps"
+  ],
+  "equipment": "Dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "lateral-raise": {
+  "primary": "Shoulders",
+  "secondary": [
+   "Upper Back"
+  ],
+  "equipment": "Dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0018-tension.svg"
+ },
+ "cable-lateral-raise": {
+  "primary": "Shoulders",
+  "secondary": [
+   "Upper Back"
+  ],
+  "equipment": "Cable",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "front-raise": {
+  "primary": "Shoulders",
+  "secondary": [
+   "Chest"
+  ],
+  "equipment": "Dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0033-tension.svg"
+ },
+ "rear-delt-fly": {
+  "primary": "Rear Delts",
+  "secondary": [
+   "Upper Back"
+  ],
+  "equipment": "Dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "reverse-pec-deck": {
+  "primary": "Rear Delts",
+  "secondary": [
+   "Upper Back"
+  ],
+  "equipment": "Machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "face-pull": {
+  "primary": "Upper Back",
+  "secondary": [
+   "Rear Delts",
+   "Shoulders"
+  ],
+  "equipment": "Cable",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "upright-row": {
+  "primary": "Shoulders",
+  "secondary": [
+   "Upper Back",
+   "Biceps"
+  ],
+  "equipment": "Barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0014-tension.svg"
+ },
+ "deadlift": {
+  "primary": "Posterior Chain",
+  "secondary": [
+   "Back",
+   "Grip"
+  ],
+  "equipment": "Barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0099-tension.svg"
+ },
+ "romanian-deadlift": {
+  "primary": "Hamstrings",
+  "secondary": [
+   "Glutes",
+   "Lower Back"
+  ],
+  "equipment": "Barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0118-tension.svg"
+ },
+ "barbell-row": {
+  "primary": "Back",
+  "secondary": [
+   "Biceps",
+   "Rear Delts"
+  ],
+  "equipment": "Barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0026-tension.svg"
+ },
+ "t-bar-row": {
+  "primary": "Back",
+  "secondary": [
+   "Biceps",
+   "Rear Delts"
+  ],
+  "equipment": "Machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0029-tension.svg"
+ },
+ "dumbbell-bent-over-row": {
+  "primary": "Back",
+  "secondary": [
+   "Biceps",
+   "Rear Delts"
+  ],
+  "equipment": "Dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "one-arm-dumbbell-row": {
+  "primary": "Back",
+  "secondary": [
+   "Biceps"
+  ],
+  "equipment": "Dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "chest-supported-row": {
+  "primary": "Back",
+  "secondary": [
+   "Biceps",
+   "Rear Delts"
+  ],
+  "equipment": "Machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "seated-row": {
+  "primary": "Back",
+  "secondary": [
+   "Biceps",
+   "Rear Delts"
+  ],
+  "equipment": "Cable",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0025-tension.svg"
+ },
+ "machine-row": {
+  "primary": "Back",
+  "secondary": [
+   "Biceps"
+  ],
+  "equipment": "Machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "lat-pulldown": {
+  "primary": "Lats",
+  "secondary": [
+   "Biceps"
+  ],
+  "equipment": "Cable",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0093-tension.svg"
+ },
+ "close-grip-lat-pulldown": {
+  "primary": "Lats",
+  "secondary": [
+   "Biceps"
+  ],
+  "equipment": "Cable",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0096-tension.svg"
+ },
+ "straight-arm-pulldown": {
+  "primary": "Lats",
+  "secondary": [
+   "Core"
+  ],
+  "equipment": "Cable",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0092-tension.svg"
+ },
+ "pull-up": {
+  "primary": "Lats",
+  "secondary": [
+   "Biceps",
+   "Core"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0087-tension.svg"
+ },
+ "assisted-pull-up": {
+  "primary": "Lats",
+  "secondary": [
+   "Biceps"
+  ],
+  "equipment": "Machine",
+  "type": "assisted_bodyweight",
+  "stretch": false,
+  "src": ""
+ },
+ "weighted-pull-up": {
+  "primary": "Lats",
+  "secondary": [
+   "Biceps"
+  ],
+  "equipment": "Bodyweight",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "chin-up": {
+  "primary": "Biceps",
+  "secondary": [
+   "Lats"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0090-tension.svg"
+ },
+ "shrug": {
+  "primary": "Upper Back",
+  "secondary": [
+   "Forearms"
+  ],
+  "equipment": "Barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "squat": {
+  "primary": "Quads",
+  "secondary": [
+   "Glutes",
+   "Core"
+  ],
+  "equipment": "Barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0122-tension.svg"
+ },
+ "front-squat": {
+  "primary": "Quads",
+  "secondary": [
+   "Core",
+   "Glutes"
+  ],
+  "equipment": "Barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0138-tension.svg"
+ },
+ "hack-squat": {
+  "primary": "Quads",
+  "secondary": [
+   "Glutes"
+  ],
+  "equipment": "Machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0123-tension.svg"
+ },
+ "leg-press": {
+  "primary": "Quads",
+  "secondary": [
+   "Glutes",
+   "Hamstrings"
+  ],
+  "equipment": "Machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0127-tension.svg"
+ },
+ "bulgarian-split-squat": {
+  "primary": "Quads",
+  "secondary": [
+   "Glutes",
+   "Core"
+  ],
+  "equipment": "Dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "walking-lunge": {
+  "primary": "Quads",
+  "secondary": [
+   "Glutes",
+   "Hamstrings"
+  ],
+  "equipment": "Dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0121-tension.svg"
+ },
+ "step-up": {
+  "primary": "Quads",
+  "secondary": [
+   "Glutes"
+  ],
+  "equipment": "Dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0137-tension.svg"
+ },
+ "leg-extension": {
+  "primary": "Quads",
+  "secondary": [],
+  "equipment": "Machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0142-tension.svg"
+ },
+ "leg-curl": {
+  "primary": "Hamstrings",
+  "secondary": [
+   "Calves"
+  ],
+  "equipment": "Machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0117-tension.svg"
+ },
+ "seated-leg-curl": {
+  "primary": "Hamstrings",
+  "secondary": [
+   "Calves"
+  ],
+  "equipment": "Machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0119-tension.svg"
+ },
+ "hip-thrust": {
+  "primary": "Glutes",
+  "secondary": [
+   "Hamstrings"
+  ],
+  "equipment": "Barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "glute-bridge": {
+  "primary": "Glutes",
+  "secondary": [
+   "Hamstrings"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0109-tension.svg"
+ },
+ "good-morning": {
+  "primary": "Hamstrings",
+  "secondary": [
+   "Glutes",
+   "Lower Back"
+  ],
+  "equipment": "Barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0101-tension.svg"
+ },
+ "standing-calf-raise": {
+  "primary": "Calves",
+  "secondary": [],
+  "equipment": "Machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0282-tension.svg"
+ },
+ "seated-calf-raise": {
+  "primary": "Calves",
+  "secondary": [],
+  "equipment": "Machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0279-tension.svg"
+ },
+ "bicep-curl": {
+  "primary": "Biceps",
+  "secondary": [
+   "Forearms"
+  ],
+  "equipment": "Dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0224-tension.svg"
+ },
+ "hammer-curl": {
+  "primary": "Biceps",
+  "secondary": [
+   "Forearms"
+  ],
+  "equipment": "Dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0227-tension.svg"
+ },
+ "preacher-curl": {
+  "primary": "Biceps",
+  "secondary": [
+   "Forearms"
+  ],
+  "equipment": "Machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0236-tension.svg"
+ },
+ "cable-curl": {
+  "primary": "Biceps",
+  "secondary": [
+   "Forearms"
+  ],
+  "equipment": "Cable",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0212-tension.svg"
+ },
+ "reverse-curl": {
+  "primary": "Forearms",
+  "secondary": [
+   "Biceps"
+  ],
+  "equipment": "Barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "wrist-curl": {
+  "primary": "Forearms",
+  "secondary": [],
+  "equipment": "Barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "tricep-pushdown": {
+  "primary": "Triceps",
+  "secondary": [
+   "Shoulders"
+  ],
+  "equipment": "Cable",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0205-tension.svg"
+ },
+ "overhead-tricep-extension": {
+  "primary": "Triceps",
+  "secondary": [
+   "Shoulders"
+  ],
+  "equipment": "Cable",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "skull-crusher": {
+  "primary": "Triceps",
+  "secondary": [
+   "Shoulders"
+  ],
+  "equipment": "Barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0183-tension.svg"
+ },
+ "close-grip-bench-press": {
+  "primary": "Triceps",
+  "secondary": [
+   "Chest",
+   "Shoulders"
+  ],
+  "equipment": "Barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0049-tension.svg"
+ },
+ "dip": {
+  "primary": "Triceps",
+  "secondary": [
+   "Chest",
+   "Shoulders"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0172-tension.svg"
+ },
+ "assisted-dip": {
+  "primary": "Triceps",
+  "secondary": [
+   "Chest"
+  ],
+  "equipment": "Machine",
+  "type": "assisted_bodyweight",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0171-tension.svg"
+ },
+ "plank": {
+  "primary": "Core",
+  "secondary": [
+   "Shoulders"
+  ],
+  "equipment": "Bodyweight",
+  "type": "duration",
+  "stretch": false,
+  "src": ""
+ },
+ "side-plank": {
+  "primary": "Core",
+  "secondary": [
+   "Shoulders"
+  ],
+  "equipment": "Bodyweight",
+  "type": "duration",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0113-tension.svg"
+ },
+ "hanging-leg-raise": {
+  "primary": "Core",
+  "secondary": [
+   "Grip"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "cable-crunch": {
+  "primary": "Core",
+  "secondary": [],
+  "equipment": "Cable",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0288-tension.svg"
+ },
+ "ab-wheel": {
+  "primary": "Core",
+  "secondary": [
+   "Shoulders"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0285-tension.svg"
+ },
+ "running": {
+  "primary": "Legs",
+  "secondary": [
+   "Cardio"
+  ],
+  "equipment": "Cardio",
+  "type": "distance_duration",
+  "stretch": false,
+  "src": ""
+ },
+ "walking": {
+  "primary": "Legs",
+  "secondary": [
+   "Cardio"
+  ],
+  "equipment": "Cardio",
+  "type": "distance_duration",
+  "stretch": false,
+  "src": ""
+ },
+ "cycling": {
+  "primary": "Legs",
+  "secondary": [
+   "Cardio"
+  ],
+  "equipment": "Cardio",
+  "type": "distance_duration",
+  "stretch": false,
+  "src": ""
+ },
+ "rowing": {
+  "primary": "Back",
+  "secondary": [
+   "Legs",
+   "Cardio"
+  ],
+  "equipment": "Cardio",
+  "type": "distance_duration",
+  "stretch": false,
+  "src": ""
+ },
+ "stair-climber": {
+  "primary": "Legs",
+  "secondary": [
+   "Cardio"
+  ],
+  "equipment": "Cardio",
+  "type": "duration",
+  "stretch": false,
+  "src": ""
+ },
+ "dumbbell-fly": {
+  "primary": "Chest",
+  "secondary": [
+   "Shoulders"
+  ],
+  "equipment": "Dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0056-tension.svg"
+ },
+ "incline-cable-fly": {
+  "primary": "Chest",
+  "secondary": [
+   "Shoulders"
+  ],
+  "equipment": "Cable",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0060-tension.svg"
+ },
+ "decline-dumbbell-press": {
+  "primary": "Chest",
+  "secondary": [
+   "Triceps",
+   "Shoulders"
+  ],
+  "equipment": "Dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0052-tension.svg"
+ },
+ "smith-machine-bench-press": {
+  "primary": "Chest",
+  "secondary": [
+   "Triceps",
+   "Shoulders"
+  ],
+  "equipment": "Machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0078-tension.svg"
+ },
+ "landmine-press": {
+  "primary": "Shoulders",
+  "secondary": [
+   "Chest",
+   "Triceps"
+  ],
+  "equipment": "Barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "chest-dip": {
+  "primary": "Chest",
+  "secondary": [
+   "Triceps",
+   "Shoulders"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0054-tension.svg"
+ },
+ "weighted-dip": {
+  "primary": "Triceps",
+  "secondary": [
+   "Chest",
+   "Shoulders"
+  ],
+  "equipment": "Bodyweight",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "machine-shoulder-press": {
+  "primary": "Shoulders",
+  "secondary": [
+   "Triceps"
+  ],
+  "equipment": "Machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "standing-dumbbell-press": {
+  "primary": "Shoulders",
+  "secondary": [
+   "Triceps",
+   "Core"
+  ],
+  "equipment": "Dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "push-press": {
+  "primary": "Shoulders",
+  "secondary": [
+   "Triceps",
+   "Quads"
+  ],
+  "equipment": "Barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "machine-lateral-raise": {
+  "primary": "Shoulders",
+  "secondary": [
+   "Upper Back"
+  ],
+  "equipment": "Machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "cable-front-raise": {
+  "primary": "Shoulders",
+  "secondary": [
+   "Chest"
+  ],
+  "equipment": "Cable",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0008-tension.svg"
+ },
+ "plate-front-raise": {
+  "primary": "Shoulders",
+  "secondary": [
+   "Chest"
+  ],
+  "equipment": "Plate",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "bent-over-rear-delt-raise": {
+  "primary": "Rear Delts",
+  "secondary": [
+   "Upper Back"
+  ],
+  "equipment": "Dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "cable-rear-delt-fly": {
+  "primary": "Rear Delts",
+  "secondary": [
+   "Upper Back"
+  ],
+  "equipment": "Cable",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "pendlay-row": {
+  "primary": "Back",
+  "secondary": [
+   "Biceps",
+   "Rear Delts"
+  ],
+  "equipment": "Barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "inverted-row": {
+  "primary": "Back",
+  "secondary": [
+   "Biceps",
+   "Core"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0086-tension.svg"
+ },
+ "meadows-row": {
+  "primary": "Back",
+  "secondary": [
+   "Biceps",
+   "Rear Delts"
+  ],
+  "equipment": "Barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "single-arm-cable-row": {
+  "primary": "Back",
+  "secondary": [
+   "Biceps",
+   "Rear Delts"
+  ],
+  "equipment": "Cable",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "wide-grip-lat-pulldown": {
+  "primary": "Lats",
+  "secondary": [
+   "Biceps"
+  ],
+  "equipment": "Cable",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "neutral-grip-pull-up": {
+  "primary": "Lats",
+  "secondary": [
+   "Biceps",
+   "Core"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0090-tension.svg"
+ },
+ "assisted-chin-up": {
+  "primary": "Biceps",
+  "secondary": [
+   "Lats"
+  ],
+  "equipment": "Machine",
+  "type": "assisted_bodyweight",
+  "stretch": false,
+  "src": ""
+ },
+ "weighted-chin-up": {
+  "primary": "Biceps",
+  "secondary": [
+   "Lats"
+  ],
+  "equipment": "Bodyweight",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "rack-pull": {
+  "primary": "Back",
+  "secondary": [
+   "Glutes",
+   "Hamstrings"
+  ],
+  "equipment": "Barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "back-extension": {
+  "primary": "Lower Back",
+  "secondary": [
+   "Glutes",
+   "Hamstrings"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0103-tension.svg"
+ },
+ "dumbbell-shrug": {
+  "primary": "Upper Back",
+  "secondary": [
+   "Forearms"
+  ],
+  "equipment": "Dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0005-tension.svg"
+ },
+ "goblet-squat": {
+  "primary": "Quads",
+  "secondary": [
+   "Glutes",
+   "Core"
+  ],
+  "equipment": "Dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "smith-machine-squat": {
+  "primary": "Quads",
+  "secondary": [
+   "Glutes",
+   "Core"
+  ],
+  "equipment": "Machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0124-tension.svg"
+ },
+ "belt-squat": {
+  "primary": "Quads",
+  "secondary": [
+   "Glutes"
+  ],
+  "equipment": "Machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "sumo-deadlift": {
+  "primary": "Posterior Chain",
+  "secondary": [
+   "Glutes",
+   "Quads"
+  ],
+  "equipment": "Barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "trap-bar-deadlift": {
+  "primary": "Posterior Chain",
+  "secondary": [
+   "Quads",
+   "Grip"
+  ],
+  "equipment": "Barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "lying-leg-curl": {
+  "primary": "Hamstrings",
+  "secondary": [
+   "Calves"
+  ],
+  "equipment": "Machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0117-tension.svg"
+ },
+ "nordic-hamstring-curl": {
+  "primary": "Hamstrings",
+  "secondary": [
+   "Glutes",
+   "Calves"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "single-leg-romanian-deadlift": {
+  "primary": "Hamstrings",
+  "secondary": [
+   "Glutes",
+   "Core"
+  ],
+  "equipment": "Dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "reverse-lunge": {
+  "primary": "Quads",
+  "secondary": [
+   "Glutes",
+   "Hamstrings"
+  ],
+  "equipment": "Dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0129-tension.svg"
+ },
+ "split-squat": {
+  "primary": "Quads",
+  "secondary": [
+   "Glutes",
+   "Core"
+  ],
+  "equipment": "Dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "cable-kickback": {
+  "primary": "Glutes",
+  "secondary": [
+   "Hamstrings"
+  ],
+  "equipment": "Cable",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0112-tension.svg"
+ },
+ "hip-abduction-machine": {
+  "primary": "Glutes",
+  "secondary": [
+   "Core"
+  ],
+  "equipment": "Machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "single-leg-glute-bridge": {
+  "primary": "Glutes",
+  "secondary": [
+   "Hamstrings"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "barbell-glute-bridge": {
+  "primary": "Glutes",
+  "secondary": [
+   "Hamstrings",
+   "Core"
+  ],
+  "equipment": "Barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "dumbbell-glute-bridge": {
+  "primary": "Glutes",
+  "secondary": [
+   "Hamstrings",
+   "Core"
+  ],
+  "equipment": "Dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "dumbbell-hip-thrust": {
+  "primary": "Glutes",
+  "secondary": [
+   "Hamstrings"
+  ],
+  "equipment": "Dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "smith-machine-hip-thrust": {
+  "primary": "Glutes",
+  "secondary": [
+   "Hamstrings",
+   "Core"
+  ],
+  "equipment": "Machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "smith-machine-romanian-deadlift": {
+  "primary": "Hamstrings",
+  "secondary": [
+   "Glutes",
+   "Lower Back"
+  ],
+  "equipment": "Machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "dumbbell-romanian-deadlift": {
+  "primary": "Hamstrings",
+  "secondary": [
+   "Glutes",
+   "Lower Back"
+  ],
+  "equipment": "Dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "kettlebell-romanian-deadlift": {
+  "primary": "Hamstrings",
+  "secondary": [
+   "Glutes",
+   "Lower Back"
+  ],
+  "equipment": "Kettlebell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "cable-pull-through": {
+  "primary": "Glutes",
+  "secondary": [
+   "Hamstrings",
+   "Lower Back"
+  ],
+  "equipment": "Cable",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "machine-glute-kickback": {
+  "primary": "Glutes",
+  "secondary": [
+   "Hamstrings"
+  ],
+  "equipment": "Machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "cable-standing-hip-abduction": {
+  "primary": "Glutes",
+  "secondary": [
+   "Core"
+  ],
+  "equipment": "Cable",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "cable-standing-hip-adduction": {
+  "primary": "Adductors",
+  "secondary": [
+   "Core",
+   "Glutes"
+  ],
+  "equipment": "Cable",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "hip-adduction-machine": {
+  "primary": "Adductors",
+  "secondary": [
+   "Core"
+  ],
+  "equipment": "Machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "smith-machine-bulgarian-split-squat": {
+  "primary": "Quads",
+  "secondary": [
+   "Glutes",
+   "Core"
+  ],
+  "equipment": "Machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "smith-machine-reverse-lunge": {
+  "primary": "Quads",
+  "secondary": [
+   "Glutes",
+   "Hamstrings",
+   "Core"
+  ],
+  "equipment": "Machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "smith-machine-split-squat": {
+  "primary": "Quads",
+  "secondary": [
+   "Glutes",
+   "Core"
+  ],
+  "equipment": "Machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "heel-elevated-goblet-squat": {
+  "primary": "Quads",
+  "secondary": [
+   "Glutes",
+   "Core"
+  ],
+  "equipment": "Dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "dumbbell-sumo-squat": {
+  "primary": "Glutes",
+  "secondary": [
+   "Quads",
+   "Adductors",
+   "Hamstrings"
+  ],
+  "equipment": "Dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "dumbbell-sumo-deadlift": {
+  "primary": "Posterior Chain",
+  "secondary": [
+   "Glutes",
+   "Quads",
+   "Adductors"
+  ],
+  "equipment": "Dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "front-foot-elevated-split-squat": {
+  "primary": "Quads",
+  "secondary": [
+   "Glutes",
+   "Core"
+  ],
+  "equipment": "Dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "deficit-reverse-lunge": {
+  "primary": "Glutes",
+  "secondary": [
+   "Quads",
+   "Hamstrings",
+   "Core"
+  ],
+  "equipment": "Dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "dumbbell-lateral-lunge": {
+  "primary": "Quads",
+  "secondary": [
+   "Glutes",
+   "Adductors",
+   "Hamstrings"
+  ],
+  "equipment": "Dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "dumbbell-curtsy-lunge": {
+  "primary": "Glutes",
+  "secondary": [
+   "Quads",
+   "Hamstrings",
+   "Core"
+  ],
+  "equipment": "Dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "landmine-squat": {
+  "primary": "Quads",
+  "secondary": [
+   "Glutes",
+   "Core"
+  ],
+  "equipment": "Barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "landmine-romanian-deadlift": {
+  "primary": "Hamstrings",
+  "secondary": [
+   "Glutes",
+   "Lower Back"
+  ],
+  "equipment": "Barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "kettlebell-swing": {
+  "primary": "Glutes",
+  "secondary": [
+   "Hamstrings",
+   "Core",
+   "Cardio"
+  ],
+  "equipment": "Kettlebell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "glute-focused-back-extension": {
+  "primary": "Glutes",
+  "secondary": [
+   "Hamstrings",
+   "Lower Back"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "reverse-hyperextension": {
+  "primary": "Glutes",
+  "secondary": [
+   "Hamstrings",
+   "Lower Back"
+  ],
+  "equipment": "Machine",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "donkey-calf-raise": {
+  "primary": "Calves",
+  "secondary": [],
+  "equipment": "Machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0275-tension.svg"
+ },
+ "leg-press-calf-raise": {
+  "primary": "Calves",
+  "secondary": [],
+  "equipment": "Machine",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0273-tension.svg"
+ },
+ "wall-sit": {
+  "primary": "Quads",
+  "secondary": [
+   "Glutes",
+   "Core"
+  ],
+  "equipment": "Bodyweight",
+  "type": "duration",
+  "stretch": false,
+  "src": ""
+ },
+ "jump-squat": {
+  "primary": "Quads",
+  "secondary": [
+   "Glutes",
+   "Calves"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "incline-dumbbell-curl": {
+  "primary": "Biceps",
+  "secondary": [
+   "Forearms"
+  ],
+  "equipment": "Dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0214-tension.svg"
+ },
+ "concentration-curl": {
+  "primary": "Biceps",
+  "secondary": [
+   "Forearms"
+  ],
+  "equipment": "Dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0220-tension.svg"
+ },
+ "ez-bar-curl": {
+  "primary": "Biceps",
+  "secondary": [
+   "Forearms"
+  ],
+  "equipment": "Barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0226-tension.svg"
+ },
+ "spider-curl": {
+  "primary": "Biceps",
+  "secondary": [
+   "Forearms"
+  ],
+  "equipment": "Dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0245-tension.svg"
+ },
+ "rope-hammer-curl": {
+  "primary": "Biceps",
+  "secondary": [
+   "Forearms"
+  ],
+  "equipment": "Cable",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0216-tension.svg"
+ },
+ "drag-curl": {
+  "primary": "Biceps",
+  "secondary": [
+   "Forearms"
+  ],
+  "equipment": "Barbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0222-tension.svg"
+ },
+ "rope-tricep-pushdown": {
+  "primary": "Triceps",
+  "secondary": [
+   "Shoulders"
+  ],
+  "equipment": "Cable",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0206-tension.svg"
+ },
+ "dumbbell-skull-crusher": {
+  "primary": "Triceps",
+  "secondary": [
+   "Shoulders"
+  ],
+  "equipment": "Dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0181-tension.svg"
+ },
+ "single-dumbbell-skullcrusher": {
+  "primary": "Triceps",
+  "secondary": [
+   "Shoulders"
+  ],
+  "equipment": "Dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "dumbbell-overhead-tricep-extension": {
+  "primary": "Triceps",
+  "secondary": [
+   "Shoulders"
+  ],
+  "equipment": "Dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0194-tension.svg"
+ },
+ "single-arm-dumbbell-tricep-extension": {
+  "primary": "Triceps",
+  "secondary": [
+   "Shoulders"
+  ],
+  "equipment": "Dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "bench-dip": {
+  "primary": "Triceps",
+  "secondary": [
+   "Chest",
+   "Shoulders"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0162-tension.svg"
+ },
+ "tricep-kickback": {
+  "primary": "Triceps",
+  "secondary": [
+   "Shoulders"
+  ],
+  "equipment": "Dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0204-tension.svg"
+ },
+ "wrist-extension": {
+  "primary": "Forearms",
+  "secondary": [],
+  "equipment": "Dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "farmer-carry": {
+  "primary": "Forearms",
+  "secondary": [
+   "Upper Back",
+   "Core"
+  ],
+  "equipment": "Dumbbell",
+  "type": "distance_duration",
+  "stretch": false,
+  "src": ""
+ },
+ "crunch": {
+  "primary": "Core",
+  "secondary": [],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0291-tension.svg"
+ },
+ "reverse-crunch": {
+  "primary": "Core",
+  "secondary": [],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0287-tension.svg"
+ },
+ "russian-twist": {
+  "primary": "Core",
+  "secondary": [
+   "Shoulders"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "bicycle-crunch": {
+  "primary": "Core",
+  "secondary": [
+   "Legs"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": "https://github.com/everkinetic/data/blob/main/dist/svg/0284-tension.svg"
+ },
+ "mountain-climber": {
+  "primary": "Core",
+  "secondary": [
+   "Shoulders",
+   "Legs"
+  ],
+  "equipment": "Bodyweight",
+  "type": "duration",
+  "stretch": false,
+  "src": ""
+ },
+ "dead-bug": {
+  "primary": "Core",
+  "secondary": [
+   "Legs"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "bird-dog": {
+  "primary": "Core",
+  "secondary": [
+   "Glutes",
+   "Shoulders"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "pallof-press": {
+  "primary": "Core",
+  "secondary": [
+   "Shoulders"
+  ],
+  "equipment": "Cable",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "cable-woodchop": {
+  "primary": "Core",
+  "secondary": [
+   "Shoulders"
+  ],
+  "equipment": "Cable",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "half-kneeling-pallof-press": {
+  "primary": "Core",
+  "secondary": [
+   "Glutes",
+   "Shoulders"
+  ],
+  "equipment": "Cable",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "cable-pallof-hold": {
+  "primary": "Core",
+  "secondary": [
+   "Glutes",
+   "Shoulders"
+  ],
+  "equipment": "Cable",
+  "type": "duration",
+  "stretch": false,
+  "src": ""
+ },
+ "hanging-knee-raise": {
+  "primary": "Core",
+  "secondary": [
+   "Grip"
+  ],
+  "equipment": "Pull-up Bar",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "captains-chair-knee-raise": {
+  "primary": "Core",
+  "secondary": [
+   "Shoulders"
+  ],
+  "equipment": "Machine",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "decline-sit-up": {
+  "primary": "Core",
+  "secondary": [
+   "Quads"
+  ],
+  "equipment": "Bench",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "weighted-crunch": {
+  "primary": "Core",
+  "secondary": [],
+  "equipment": "Plate",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "weighted-russian-twist": {
+  "primary": "Core",
+  "secondary": [
+   "Shoulders"
+  ],
+  "equipment": "Dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "dumbbell-side-bend": {
+  "primary": "Core",
+  "secondary": [
+   "Grip"
+  ],
+  "equipment": "Dumbbell",
+  "type": "weight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "elliptical": {
+  "primary": "Legs",
+  "secondary": [
+   "Cardio"
+  ],
+  "equipment": "Cardio",
+  "type": "duration",
+  "stretch": false,
+  "src": ""
+ },
+ "swimming": {
+  "primary": "Back",
+  "secondary": [
+   "Shoulders",
+   "Cardio"
+  ],
+  "equipment": "Cardio",
+  "type": "distance_duration",
+  "stretch": false,
+  "src": ""
+ },
+ "jump-rope": {
+  "primary": "Calves",
+  "secondary": [
+   "Cardio",
+   "Shoulders"
+  ],
+  "equipment": "Cardio",
+  "type": "duration",
+  "stretch": false,
+  "src": ""
+ },
+ "assault-bike": {
+  "primary": "Legs",
+  "secondary": [
+   "Cardio",
+   "Shoulders"
+  ],
+  "equipment": "Cardio",
+  "type": "distance_duration",
+  "stretch": false,
+  "src": ""
+ },
+ "skierg": {
+  "primary": "Back",
+  "secondary": [
+   "Triceps",
+   "Core",
+   "Cardio"
+  ],
+  "equipment": "Cardio",
+  "type": "distance_duration",
+  "stretch": false,
+  "src": ""
+ },
+ "hiking": {
+  "primary": "Legs",
+  "secondary": [
+   "Glutes",
+   "Cardio"
+  ],
+  "equipment": "Cardio",
+  "type": "distance_duration",
+  "stretch": false,
+  "src": ""
+ },
+ "treadmill-incline-walk": {
+  "primary": "Legs",
+  "secondary": [
+   "Glutes",
+   "Cardio"
+  ],
+  "equipment": "Cardio",
+  "type": "distance_duration",
+  "stretch": false,
+  "src": ""
+ },
+ "battle-ropes": {
+  "primary": "Shoulders",
+  "secondary": [
+   "Core",
+   "Cardio"
+  ],
+  "equipment": "Cardio",
+  "type": "duration",
+  "stretch": false,
+  "src": ""
+ },
+ "incline-push-up": {
+  "primary": "Chest",
+  "secondary": [
+   "Triceps",
+   "Shoulders",
+   "Core"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "knee-push-up": {
+  "primary": "Chest",
+  "secondary": [
+   "Triceps",
+   "Shoulders",
+   "Core"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "wide-push-up": {
+  "primary": "Chest",
+  "secondary": [
+   "Shoulders",
+   "Triceps",
+   "Core"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "diamond-push-up": {
+  "primary": "Triceps",
+  "secondary": [
+   "Chest",
+   "Shoulders",
+   "Core"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "decline-push-up": {
+  "primary": "Chest",
+  "secondary": [
+   "Shoulders",
+   "Triceps",
+   "Core"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "pike-push-up": {
+  "primary": "Shoulders",
+  "secondary": [
+   "Triceps",
+   "Chest",
+   "Core"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "feet-elevated-pike-push-up": {
+  "primary": "Shoulders",
+  "secondary": [
+   "Triceps",
+   "Chest",
+   "Core"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "archer-push-up": {
+  "primary": "Chest",
+  "secondary": [
+   "Triceps",
+   "Shoulders",
+   "Core"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "typewriter-push-up": {
+  "primary": "Chest",
+  "secondary": [
+   "Triceps",
+   "Shoulders",
+   "Core"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "explosive-push-up": {
+  "primary": "Chest",
+  "secondary": [
+   "Triceps",
+   "Shoulders",
+   "Core"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "hindu-push-up": {
+  "primary": "Chest",
+  "secondary": [
+   "Shoulders",
+   "Triceps",
+   "Core"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "scapular-push-up": {
+  "primary": "Upper Back",
+  "secondary": [
+   "Chest",
+   "Shoulders",
+   "Core"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "push-up-shoulder-tap": {
+  "primary": "Core",
+  "secondary": [
+   "Chest",
+   "Shoulders",
+   "Triceps"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "wall-push-up": {
+  "primary": "Chest",
+  "secondary": [
+   "Triceps",
+   "Shoulders"
+  ],
+  "equipment": "Wall",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "wall-walk": {
+  "primary": "Shoulders",
+  "secondary": [
+   "Core",
+   "Chest",
+   "Triceps"
+  ],
+  "equipment": "Wall",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "wall-handstand-push-up": {
+  "primary": "Shoulders",
+  "secondary": [
+   "Triceps",
+   "Core",
+   "Chest"
+  ],
+  "equipment": "Wall",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "handstand-push-up": {
+  "primary": "Shoulders",
+  "secondary": [
+   "Triceps",
+   "Core",
+   "Chest"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "chair-dip": {
+  "primary": "Triceps",
+  "secondary": [
+   "Chest",
+   "Shoulders"
+  ],
+  "equipment": "Chair",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "doorway-row": {
+  "primary": "Back",
+  "secondary": [
+   "Biceps",
+   "Upper Back",
+   "Core"
+  ],
+  "equipment": "Doorway",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "towel-row": {
+  "primary": "Back",
+  "secondary": [
+   "Biceps",
+   "Upper Back",
+   "Core"
+  ],
+  "equipment": "Towel",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "prone-y-raise": {
+  "primary": "Upper Back",
+  "secondary": [
+   "Rear Delts",
+   "Shoulders"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "prone-t-raise": {
+  "primary": "Upper Back",
+  "secondary": [
+   "Rear Delts",
+   "Shoulders"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "superman": {
+  "primary": "Lower Back",
+  "secondary": [
+   "Glutes",
+   "Upper Back",
+   "Hamstrings"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "superman-hold": {
+  "primary": "Lower Back",
+  "secondary": [
+   "Glutes",
+   "Upper Back",
+   "Hamstrings"
+  ],
+  "equipment": "Bodyweight",
+  "type": "duration",
+  "stretch": false,
+  "src": ""
+ },
+ "reverse-snow-angel": {
+  "primary": "Upper Back",
+  "secondary": [
+   "Rear Delts",
+   "Lower Back",
+   "Shoulders"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "dead-hang": {
+  "primary": "Forearms",
+  "secondary": [
+   "Lats",
+   "Shoulders",
+   "Core"
+  ],
+  "equipment": "Pull-up Bar",
+  "type": "duration",
+  "stretch": false,
+  "src": ""
+ },
+ "active-hang": {
+  "primary": "Lats",
+  "secondary": [
+   "Upper Back",
+   "Forearms",
+   "Core"
+  ],
+  "equipment": "Pull-up Bar",
+  "type": "duration",
+  "stretch": false,
+  "src": ""
+ },
+ "scapular-pull-up": {
+  "primary": "Lats",
+  "secondary": [
+   "Upper Back",
+   "Forearms",
+   "Core"
+  ],
+  "equipment": "Pull-up Bar",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "negative-pull-up": {
+  "primary": "Lats",
+  "secondary": [
+   "Biceps",
+   "Upper Back",
+   "Forearms"
+  ],
+  "equipment": "Pull-up Bar",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "commando-pull-up": {
+  "primary": "Lats",
+  "secondary": [
+   "Biceps",
+   "Upper Back",
+   "Core"
+  ],
+  "equipment": "Pull-up Bar",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "l-sit-pull-up": {
+  "primary": "Lats",
+  "secondary": [
+   "Biceps",
+   "Core",
+   "Forearms"
+  ],
+  "equipment": "Pull-up Bar",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "towel-pull-up": {
+  "primary": "Lats",
+  "secondary": [
+   "Biceps",
+   "Forearms",
+   "Upper Back"
+  ],
+  "equipment": "Towel",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "bodyweight-squat": {
+  "primary": "Quads",
+  "secondary": [
+   "Glutes",
+   "Hamstrings",
+   "Core"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "pistol-squat": {
+  "primary": "Quads",
+  "secondary": [
+   "Glutes",
+   "Hamstrings",
+   "Core"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "assisted-pistol-squat": {
+  "primary": "Quads",
+  "secondary": [
+   "Glutes",
+   "Hamstrings",
+   "Core"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "shrimp-squat": {
+  "primary": "Quads",
+  "secondary": [
+   "Glutes",
+   "Hamstrings",
+   "Core"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "cossack-squat": {
+  "primary": "Quads",
+  "secondary": [
+   "Glutes",
+   "Hamstrings",
+   "Core"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "sissy-squat": {
+  "primary": "Quads",
+  "secondary": [
+   "Core",
+   "Calves"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "forward-lunge": {
+  "primary": "Quads",
+  "secondary": [
+   "Glutes",
+   "Hamstrings",
+   "Core"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "lateral-lunge": {
+  "primary": "Quads",
+  "secondary": [
+   "Glutes",
+   "Hamstrings",
+   "Core"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "curtsy-lunge": {
+  "primary": "Glutes",
+  "secondary": [
+   "Quads",
+   "Hamstrings",
+   "Core"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "skater-squat": {
+  "primary": "Quads",
+  "secondary": [
+   "Glutes",
+   "Hamstrings",
+   "Core"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "single-leg-box-squat": {
+  "primary": "Quads",
+  "secondary": [
+   "Glutes",
+   "Hamstrings",
+   "Core"
+  ],
+  "equipment": "Box",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "step-down": {
+  "primary": "Quads",
+  "secondary": [
+   "Glutes",
+   "Hamstrings",
+   "Calves"
+  ],
+  "equipment": "Box",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "calf-raise": {
+  "primary": "Calves",
+  "secondary": [],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "single-leg-calf-raise": {
+  "primary": "Calves",
+  "secondary": [
+   "Core"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "glute-bridge-march": {
+  "primary": "Glutes",
+  "secondary": [
+   "Hamstrings",
+   "Core"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "frog-pump": {
+  "primary": "Glutes",
+  "secondary": [
+   "Hamstrings"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "donkey-kick": {
+  "primary": "Glutes",
+  "secondary": [
+   "Hamstrings",
+   "Core"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "fire-hydrant": {
+  "primary": "Glutes",
+  "secondary": [
+   "Core"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "clamshell": {
+  "primary": "Glutes",
+  "secondary": [
+   "Core"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "hip-airplane": {
+  "primary": "Glutes",
+  "secondary": [
+   "Hamstrings",
+   "Core"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "side-lying-hip-abduction": {
+  "primary": "Glutes",
+  "secondary": [
+   "Core"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "side-lying-leg-raise": {
+  "primary": "Glutes",
+  "secondary": [
+   "Core"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "lying-hamstring-walkout": {
+  "primary": "Hamstrings",
+  "secondary": [
+   "Glutes",
+   "Core"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "towel-hamstring-curl": {
+  "primary": "Hamstrings",
+  "secondary": [
+   "Glutes",
+   "Core"
+  ],
+  "equipment": "Towel",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "stability-ball-hamstring-curl": {
+  "primary": "Hamstrings",
+  "secondary": [
+   "Glutes",
+   "Core"
+  ],
+  "equipment": "Stability Ball",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "banded-glute-bridge": {
+  "primary": "Glutes",
+  "secondary": [
+   "Hamstrings",
+   "Core"
+  ],
+  "equipment": "Resistance Band",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "banded-hip-thrust": {
+  "primary": "Glutes",
+  "secondary": [
+   "Hamstrings",
+   "Core"
+  ],
+  "equipment": "Resistance Band",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "banded-frog-pump": {
+  "primary": "Glutes",
+  "secondary": [
+   "Hamstrings"
+  ],
+  "equipment": "Resistance Band",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "banded-clamshell": {
+  "primary": "Glutes",
+  "secondary": [
+   "Core"
+  ],
+  "equipment": "Resistance Band",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "banded-lateral-walk": {
+  "primary": "Glutes",
+  "secondary": [
+   "Quads",
+   "Core"
+  ],
+  "equipment": "Resistance Band",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "banded-monster-walk": {
+  "primary": "Glutes",
+  "secondary": [
+   "Quads",
+   "Hamstrings",
+   "Core"
+  ],
+  "equipment": "Resistance Band",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "banded-squat": {
+  "primary": "Quads",
+  "secondary": [
+   "Glutes",
+   "Hamstrings",
+   "Core"
+  ],
+  "equipment": "Resistance Band",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "banded-donkey-kick": {
+  "primary": "Glutes",
+  "secondary": [
+   "Hamstrings",
+   "Core"
+  ],
+  "equipment": "Resistance Band",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "banded-fire-hydrant": {
+  "primary": "Glutes",
+  "secondary": [
+   "Core"
+  ],
+  "equipment": "Resistance Band",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "banded-kickback": {
+  "primary": "Glutes",
+  "secondary": [
+   "Hamstrings",
+   "Core"
+  ],
+  "equipment": "Resistance Band",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "banded-standing-hip-abduction": {
+  "primary": "Glutes",
+  "secondary": [
+   "Core"
+  ],
+  "equipment": "Resistance Band",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "banded-seated-hip-abduction": {
+  "primary": "Glutes",
+  "secondary": [
+   "Core"
+  ],
+  "equipment": "Resistance Band",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "band-pull-apart": {
+  "primary": "Upper Back",
+  "secondary": [
+   "Rear Delts",
+   "Shoulders"
+  ],
+  "equipment": "Resistance Band",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "banded-face-pull": {
+  "primary": "Upper Back",
+  "secondary": [
+   "Rear Delts",
+   "Shoulders"
+  ],
+  "equipment": "Resistance Band",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "banded-row": {
+  "primary": "Back",
+  "secondary": [
+   "Biceps",
+   "Upper Back"
+  ],
+  "equipment": "Resistance Band",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "banded-lat-pulldown": {
+  "primary": "Lats",
+  "secondary": [
+   "Biceps",
+   "Core"
+  ],
+  "equipment": "Resistance Band",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "banded-pallof-press": {
+  "primary": "Core",
+  "secondary": [
+   "Glutes",
+   "Shoulders"
+  ],
+  "equipment": "Resistance Band",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "banded-woodchop": {
+  "primary": "Core",
+  "secondary": [
+   "Shoulders",
+   "Glutes"
+  ],
+  "equipment": "Resistance Band",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "banded-dead-bug": {
+  "primary": "Core",
+  "secondary": [
+   "Glutes",
+   "Shoulders"
+  ],
+  "equipment": "Resistance Band",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "hollow-body-hold": {
+  "primary": "Core",
+  "secondary": [
+   "Quads"
+  ],
+  "equipment": "Bodyweight",
+  "type": "duration",
+  "stretch": false,
+  "src": ""
+ },
+ "hollow-rock": {
+  "primary": "Core",
+  "secondary": [
+   "Quads"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "v-up": {
+  "primary": "Core",
+  "secondary": [
+   "Quads"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "flutter-kick": {
+  "primary": "Core",
+  "secondary": [
+   "Quads"
+  ],
+  "equipment": "Bodyweight",
+  "type": "duration",
+  "stretch": false,
+  "src": ""
+ },
+ "lying-leg-raise": {
+  "primary": "Core",
+  "secondary": [
+   "Quads"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "toe-touch": {
+  "primary": "Core",
+  "secondary": [],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "heel-tap": {
+  "primary": "Core",
+  "secondary": [],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "plank-shoulder-tap": {
+  "primary": "Core",
+  "secondary": [
+   "Shoulders",
+   "Chest"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "plank-jack": {
+  "primary": "Core",
+  "secondary": [
+   "Shoulders",
+   "Cardio"
+  ],
+  "equipment": "Bodyweight",
+  "type": "duration",
+  "stretch": false,
+  "src": ""
+ },
+ "bear-plank": {
+  "primary": "Core",
+  "secondary": [
+   "Quads",
+   "Shoulders"
+  ],
+  "equipment": "Bodyweight",
+  "type": "duration",
+  "stretch": false,
+  "src": ""
+ },
+ "bear-crawl": {
+  "primary": "Core",
+  "secondary": [
+   "Shoulders",
+   "Quads",
+   "Cardio"
+  ],
+  "equipment": "Bodyweight",
+  "type": "duration",
+  "stretch": false,
+  "src": ""
+ },
+ "crab-walk": {
+  "primary": "Triceps",
+  "secondary": [
+   "Glutes",
+   "Core",
+   "Shoulders"
+  ],
+  "equipment": "Bodyweight",
+  "type": "duration",
+  "stretch": false,
+  "src": ""
+ },
+ "inchworm": {
+  "primary": "Core",
+  "secondary": [
+   "Shoulders",
+   "Hamstrings",
+   "Chest"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "l-sit-hold": {
+  "primary": "Core",
+  "secondary": [
+   "Triceps",
+   "Quads",
+   "Shoulders"
+  ],
+  "equipment": "Bodyweight",
+  "type": "duration",
+  "stretch": false,
+  "src": ""
+ },
+ "seated-knee-tuck": {
+  "primary": "Core",
+  "secondary": [
+   "Quads"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "side-plank-hip-dip": {
+  "primary": "Core",
+  "secondary": [
+   "Shoulders",
+   "Glutes"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "copenhagen-plank": {
+  "primary": "Core",
+  "secondary": [
+   "Quads",
+   "Glutes"
+  ],
+  "equipment": "Bodyweight",
+  "type": "duration",
+  "stretch": false,
+  "src": ""
+ },
+ "dragon-flag": {
+  "primary": "Core",
+  "secondary": [
+   "Lats",
+   "Quads"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "burpee": {
+  "primary": "Legs",
+  "secondary": [
+   "Chest",
+   "Shoulders",
+   "Core",
+   "Cardio"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "half-burpee": {
+  "primary": "Core",
+  "secondary": [
+   "Legs",
+   "Shoulders",
+   "Cardio"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "squat-thrust": {
+  "primary": "Core",
+  "secondary": [
+   "Legs",
+   "Shoulders",
+   "Cardio"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "high-knees": {
+  "primary": "Legs",
+  "secondary": [
+   "Core",
+   "Cardio"
+  ],
+  "equipment": "Bodyweight",
+  "type": "duration",
+  "stretch": false,
+  "src": ""
+ },
+ "jumping-jack": {
+  "primary": "Legs",
+  "secondary": [
+   "Shoulders",
+   "Calves",
+   "Cardio"
+  ],
+  "equipment": "Bodyweight",
+  "type": "duration",
+  "stretch": false,
+  "src": ""
+ },
+ "skater-hop": {
+  "primary": "Legs",
+  "secondary": [
+   "Glutes",
+   "Calves",
+   "Cardio"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "lateral-shuffle": {
+  "primary": "Legs",
+  "secondary": [
+   "Glutes",
+   "Calves",
+   "Cardio"
+  ],
+  "equipment": "Bodyweight",
+  "type": "duration",
+  "stretch": false,
+  "src": ""
+ },
+ "fast-feet": {
+  "primary": "Calves",
+  "secondary": [
+   "Legs",
+   "Cardio"
+  ],
+  "equipment": "Bodyweight",
+  "type": "duration",
+  "stretch": false,
+  "src": ""
+ },
+ "sprawl": {
+  "primary": "Legs",
+  "secondary": [
+   "Core",
+   "Shoulders",
+   "Cardio"
+  ],
+  "equipment": "Bodyweight",
+  "type": "bodyweight_reps",
+  "stretch": false,
+  "src": ""
+ },
+ "seal-jack": {
+  "primary": "Chest",
+  "secondary": [
+   "Shoulders",
+   "Legs",
+   "Cardio"
+  ],
+  "equipment": "Bodyweight",
+  "type": "duration",
+  "stretch": false,
+  "src": ""
+ },
+ "cat-cow-stretch": {
+  "primary": "Mobility",
+  "secondary": [
+   "Back",
+   "Core"
+  ],
+  "equipment": "Bodyweight",
+  "type": "duration",
+  "stretch": true,
+  "src": ""
+ },
+ "arm-circles": {
+  "primary": "Shoulders",
+  "secondary": [
+   "Chest",
+   "Upper Back",
+   "Mobility"
+  ],
+  "equipment": "Bodyweight",
+  "type": "duration",
+  "stretch": true,
+  "src": ""
+ },
+ "worlds-greatest-stretch": {
+  "primary": "Mobility",
+  "secondary": [
+   "Hips",
+   "Hamstrings",
+   "Upper Back"
+  ],
+  "equipment": "Bodyweight",
+  "type": "duration",
+  "stretch": true,
+  "src": ""
+ },
+ "leg-swings-stretch": {
+  "primary": "Mobility",
+  "secondary": [
+   "Hips",
+   "Hamstrings",
+   "Quads"
+  ],
+  "equipment": "Bodyweight",
+  "type": "duration",
+  "stretch": true,
+  "src": ""
+ },
+ "torso-twist-stretch": {
+  "primary": "Mobility",
+  "secondary": [
+   "Core",
+   "Back"
+  ],
+  "equipment": "Bodyweight",
+  "type": "duration",
+  "stretch": true,
+  "src": ""
+ },
+ "doorway-chest-stretch": {
+  "primary": "Chest",
+  "secondary": [
+   "Shoulders",
+   "Mobility"
+  ],
+  "equipment": "Doorway",
+  "type": "duration",
+  "stretch": true,
+  "src": ""
+ },
+ "childs-pose": {
+  "primary": "Back",
+  "secondary": [
+   "Shoulders",
+   "Hips",
+   "Mobility"
+  ],
+  "equipment": "Bodyweight",
+  "type": "duration",
+  "stretch": true,
+  "src": ""
+ },
+ "kneeling-hip-flexor-stretch": {
+  "primary": "Hips",
+  "secondary": [
+   "Quads",
+   "Mobility"
+  ],
+  "equipment": "Bodyweight",
+  "type": "duration",
+  "stretch": true,
+  "src": ""
+ },
+ "hamstring-stretch": {
+  "primary": "Hamstrings",
+  "secondary": [
+   "Calves",
+   "Mobility"
+  ],
+  "equipment": "Bodyweight",
+  "type": "duration",
+  "stretch": true,
+  "src": ""
+ },
+ "standing-quad-stretch": {
+  "primary": "Quads",
+  "secondary": [
+   "Hips",
+   "Mobility"
+  ],
+  "equipment": "Bodyweight",
+  "type": "duration",
+  "stretch": true,
+  "src": ""
+ },
+ "seated-forward-fold-stretch": {
+  "primary": "Hamstrings",
+  "secondary": [
+   "Back",
+   "Calves",
+   "Mobility"
+  ],
+  "equipment": "Bodyweight",
+  "type": "duration",
+  "stretch": true,
+  "src": ""
+ },
+ "cross-body-shoulder-stretch": {
+  "primary": "Shoulders",
+  "secondary": [
+   "Upper Back",
+   "Mobility"
+  ],
+  "equipment": "Bodyweight",
+  "type": "duration",
+  "stretch": true,
+  "src": ""
+ },
+ "wall-calf-stretch": {
+  "primary": "Calves",
+  "secondary": [
+   "Mobility"
+  ],
+  "equipment": "Bodyweight",
+  "type": "duration",
+  "stretch": true,
+  "src": ""
+ },
+ "butterfly-stretch": {
+  "primary": "Hips",
+  "secondary": [
+   "Groin",
+   "Mobility"
+  ],
+  "equipment": "Bodyweight",
+  "type": "duration",
+  "stretch": true,
+  "src": ""
+ }
+}

@@ -117,12 +117,18 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 // Each part: where it is, its job in one line, what it handles, everyday moments that use it, and what damage shows.
 const PARTS=[
- {id:"frontal", name:"Frontal lobe", c:"#e58a9b", deep:false, short:"planning, self-control, movement, speaking",
-  where:"Behind the forehead. The largest lobe, and the last to finish maturing (around the mid-twenties).",
-  job:"The part that decides. It plans ahead, weighs choices, holds back impulses and sends the orders that move your muscles.",
-  does:["Planning, judgement and solving problems","Self-control and holding a thought in mind","Starting every deliberate movement (the motor strip at its back edge)","Turning thoughts into spoken words (Broca's area, usually on the left)"],
-  when:["You want to snap at a rude driver, and you don't. That braking is the frontal lobe.","You plan a trip: book the flight first, then the hotel, then pack. Ordering the steps happens here.","You reach for a cup. The motor strip sends the command to your arm and fingers."],
-  hurt:"Injury here can change a person's character: more impulsive, less able to plan. Damage to Broca's area leaves someone knowing what they want to say but struggling to get the words out."},
+ {id:"prefrontal", name:"Prefrontal cortex", c:"#e58a9b", deep:false, short:"planning, decisions, self-control",
+  where:"The front of the frontal lobe, right behind the forehead. The last part of the brain to finish maturing, around the mid-twenties. On the model it is the frontal lobe minus the motor strip, so its rear edge also includes the areas that prepare movements and form speech.",
+  job:"The part that decides. It plans ahead, weighs choices, keeps a goal in mind and holds back impulses. It is the closest thing the brain has to a manager.",
+  does:["Planning, judgement and solving problems","Self-control: stopping an urge before you act on it","Working memory: holding a phone number or a thought in mind","Personality and behaving appropriately with other people","Turning thoughts into spoken words (Broca's area, at its lower rear edge, usually on the left)"],
+  when:["You want to snap at a rude driver, and you don't. That braking is the prefrontal cortex.","You plan a trip: book the flight first, then the hotel, then pack. Ordering the steps happens here.","You repeat a door code to yourself while walking to the door.","You skip the second slice of cake because of a goal you set last week."],
+  hurt:"Injury here can change a person's character while leaving intelligence and memory intact: more impulsive, less able to plan, careless of consequences. The classic case is Phineas Gage, a railway foreman who survived an iron rod through this area in 1848 and was 'no longer Gage'. Damage to Broca's area leaves someone knowing what they want to say but struggling to get the words out."},
+ {id:"motor", name:"Motor cortex", c:"#c4506a", deep:false, short:"sends the orders that move your muscles",
+  where:"A strip at the back edge of the frontal lobe, running over the top of the head from ear to ear. The rest of the frontal lobe in front of it is the prefrontal cortex.",
+  job:"The part that moves you. Every deliberate movement starts as a signal here. The body is mapped along the strip, and each side controls the opposite side of the body.",
+  does:["Starting every deliberate movement","Fine control of the hands, face and tongue, which get far more of the strip than the legs or back","Controlling the opposite side of the body: the left strip moves the right hand"],
+  when:["You reach for a cup and close your fingers around it.","You sign your name.","You wiggle one toe on purpose."],
+  hurt:"A stroke here causes weakness or paralysis on the opposite side of the body, often in just the face and arm or just the leg, depending on which part of the strip is hit."},
  {id:"parietal", name:"Parietal lobe", c:"#e9b872", deep:false, short:"touch, body position, sense of space",
   where:"Top and back of the head, behind the frontal lobe.",
   job:"The part that maps your body and the space around it. It receives touch, and it knows where your limbs are without looking.",
@@ -198,7 +204,7 @@ const SCENES=[
    [["thalamus"],"The signal from your eyes arrives and is passed straight on to the back of the brain."],
    [["occipital"],"You see it: an object, moving, falling."],
    [["parietal"],"Works out where the glass is heading and where your hand is right now."],
-   [["frontal"],"The motor strip fires the order: arm out, fingers open."],
+   [["motor"],"Fires the order: arm out, fingers open."],
    [["basal"],"Lets that one movement through and holds every other movement back."],
    [["cerebellum"],"Corrects the reach in mid-air so your hand arrives at the right place at the right time."],
    [["brainstem"],"Carries the commands down to the spinal cord and out to the arm. The whole thing took about a quarter of a second."]]},
@@ -208,21 +214,22 @@ const SCENES=[
    [["amygdala"],"Alarm: something loud and close. It reacts before you know what the sound is."],
    [["hypothalamus"],"Orders adrenaline. Your heart pounds, your muscles tense, your breathing quickens."],
    [["temporal"],"Now the sound is identified: a car horn."],
-   [["frontal"],"Judges the situation. The car is turning away, there is no danger, and it tells the alarm to stand down."]]},
+   [["prefrontal"],"Judges the situation. The car is turning away, there is no danger, and it tells the alarm to stand down."]]},
  {id:"bread", title:"You smell fresh bread and remember your grandmother's kitchen", steps:[
    [["temporal"],"Smell is the one sense that skips the thalamus. It goes directly to the smell area on the inner side of the temporal lobe."],
    [["amygdala"],"A warm feeling arrives before any picture does. Smell has a short path to emotion."],
    [["hippocampus"],"Pulls the pieces of the old memory back together: the room, the person, the time of year."],
    [["occipital","parietal"],"The areas that first saw the kitchen become active again, so you picture it."],
-   [["frontal"],"You realise what just happened, and decide to buy a loaf."]]},
+   [["prefrontal"],"You realise what just happened, and decide to buy a loaf."]]},
  {id:"cafe", title:"You chat with a friend in a noisy café", steps:[
    [["thalamus"],"Passes on your friend's voice and turns down the clatter around you."],
    [["temporal"],"Hears the sounds and turns them into words with meaning."],
-   [["frontal"],"Keeps your attention on one voice, chooses a reply and builds the sentence."],
+   [["prefrontal"],"Keeps your attention on one voice, chooses a reply and builds the sentence."],
+   [["motor"],"Sends the orders to your tongue, lips and jaw."],
    [["callosum"],"Links the words, handled mostly on the left, with the tone of voice and humour, handled mostly on the right."],
    [["cerebellum","brainstem"],"Time your tongue, lips, voice box and breath so the sentence comes out smoothly."]]},
  {id:"bike", title:"You learn to ride a bicycle", steps:[
-   [["frontal"],"At first every action is deliberate: pedal, steer, look ahead. It is slow and tiring."],
+   [["prefrontal","motor"],"At first every action is deliberate: pedal, steer, look ahead. It is slow and tiring."],
    [["parietal"],"Tracks where your body is and how far you are leaning."],
    [["cerebellum"],"Notes every wobble and adjusts the next attempt. This is where practice pays off."],
    [["basal"],"After enough repeats, the routine is taken over as a habit and no longer needs your attention."],
@@ -232,7 +239,7 @@ const SCENES=[
    [["brainstem"],"Receives signals from the empty stomach and passes them upward."],
    [["basal"],"The reward system makes the doughnut on the counter look especially good."],
    [["hippocampus"],"Reminds you there is a proper meal in the fridge at home."],
-   [["frontal"],"Weighs it up and makes the choice. When you are tired, this part loses more often."]]},
+   [["prefrontal"],"Weighs it up and makes the choice. When you are tired, this part loses more often."]]},
  {id:"sleep", title:"You are asleep at 3 a.m.", steps:[
    [["hypothalamus"],"The body clock set the time for sleep and keeps your temperature lowered."],
    [["brainstem"],"Keeps you breathing and your heart beating, and relaxes your muscles so you do not act out dreams."],
@@ -246,7 +253,7 @@ const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
 
 // ---- the model: BodyParts3D meshes, one or two per part (left and right), packed in brain-assets/brain.bin
 let view="surface";
-const SURFACE=new Set(["frontal","parietal","temporal","occipital","other"]);   // what "Deep inside" turns to glass
+const SURFACE=new Set(["prefrontal","motor","parietal","temporal","occipital","other"]);   // what "Deep inside" turns to glass
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
 const world=new THREE.Scene(), camera=new THREE.PerspectiveCamera(32,1,.05,20);

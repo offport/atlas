@@ -8,7 +8,8 @@ from array import array
 OUT = sys.argv[1]
 Z = zipfile.ZipFile("isa.zip")
 PARTS = {  # part id -> {side: [element files]}
- "frontal": {"L": [1744,1787,1800,1833,1793], "R": [1745,1788,1801,1834,1794]},
+ "prefrontal": {"L": [1744,1787,1833,1793], "R": [1745,1788,1834,1794]},   # superior, middle, inferior frontal and orbital gyri
+ "motor": {"L": [1800], "R": [1801]},                                      # precentral gyrus
  "parietal": {"L": [1732,1797,1835,1841], "R": [1733,1798,1836,1842]},
  "temporal": {"L": [1746,1783,1785,1789,1837,1839], "R": [1747,1784,1786,1790,1838,1840]},
  "occipital": {"L": [1791], "R": [1792]},

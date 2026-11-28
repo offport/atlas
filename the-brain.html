@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Brain</title>
+<style>
+/* Layout: a 3D model of the brain on the left, a reading panel on the right (stacked on a phone).
+   Two ways in: pick a part to read what it does, or pick an everyday moment and watch the parts light up in order.
+   Look: a stained microscope slide. Lilac paper, aubergine ink, each part its own stain. Single theme by choice. */
+:root{
+  --paper:#f4eff4; --card:#fcf9fc; --ink:#2a1e36; --muted:#6b5e78; --rule:#ddd3e2; --stain:#c2457a;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);display:flex;flex-direction:column;overflow:hidden}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--stain);outline-offset:2px;border-radius:4px}
+
+header{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border-bottom:1px solid var(--rule)}
+h1{font-family:var(--serif);font-size:20px;font-weight:600;margin:0;letter-spacing:.01em}
+.seg{display:flex;border:1px solid var(--ink);border-radius:999px;overflow:hidden;flex:none}
+.seg button{border:0;background:transparent;padding:6px 14px;font-size:13px;cursor:pointer;color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--card)}
+
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+#fig{min-height:0;display:flex;flex-direction:column;padding:10px 12px 12px 16px}
+#fig .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none}
+#fig .bar .hint{font-size:12.5px;color:var(--muted)}
+#fig .seg button{padding:4px 12px;font-size:12.5px}
+#cap{flex:none;min-height:2.6em;margin:0;font-size:14px;line-height:1.3;text-align:center;color:var(--muted)}
+#cap b{color:var(--ink);font-family:var(--serif);font-size:16px;font-weight:600}
+#panel{min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;border-left:1px solid var(--rule);background:var(--card);padding:16px 18px 28px}
+@media (max-width:760px){
+  main{grid-template-columns:1fr;grid-template-rows:minmax(210px,40%) minmax(0,1fr)}
+  #fig{padding:6px 10px 4px}
+  #panel{border-left:0;border-top:1px solid var(--rule);padding:14px 16px 28px}
+  #cap{min-height:1.4em;font-size:13px} #cap span{display:none}
+  #fig .bar .hint{display:none} #fig .bar{justify-content:flex-end}
+}
+
+/* the model */
+#stage{flex:1;min-height:0;position:relative}
+#brain{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#brain.point{cursor:pointer}
+#load{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:14px;color:var(--muted);padding:20px;pointer-events:none}
+
+/* the panel */
+.lead{font-size:15px;line-height:1.55;margin:0 0 14px;max-width:60ch}
+h2{font-family:var(--serif);font-size:25px;font-weight:600;line-height:1.15;margin:0 0 4px;text-wrap:balance}
+h3{font-size:13.5px;font-weight:700;margin:18px 0 6px;color:var(--muted)}
+.job{font-size:16px;line-height:1.5;margin:0;max-width:60ch}
+.where{font-size:13.5px;line-height:1.45;color:var(--muted);margin:6px 0 0;max-width:60ch}
+ul,ol{margin:0;padding:0;list-style:none}
+.does li{font-size:15px;line-height:1.45;padding:3px 0 3px 18px;position:relative;max-width:60ch}
+.does li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--c)}
+.when li{font-size:15px;line-height:1.5;padding:9px 12px;margin:0 0 6px;background:var(--paper);border-left:4px solid var(--c);border-radius:0 6px 6px 0;max-width:60ch}
+.hurt{font-size:14.5px;line-height:1.5;margin:0;max-width:60ch}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px}
+.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--rule);background:var(--card);border-radius:999px;padding:6px 12px 6px 9px;font-size:13.5px;cursor:pointer}
+.chip i{width:11px;height:11px;border-radius:50%;background:var(--c);border:1px solid rgba(42,30,54,.35);flex:none}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--card)}
+.grp{font-size:12.5px;color:var(--muted);margin:10px 0 6px}
+hr{border:0;border-top:1px solid var(--rule);margin:16px 0}
+.pick{display:block;width:100%;text-align:left;border:1px solid var(--rule);background:var(--card);border-radius:10px;padding:10px 12px;margin:0 0 6px;font-size:15px;line-height:1.35;cursor:pointer}
+.pick:hover{border-color:var(--ink)}
+.pick[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 4px 0 0 var(--stain)}
+.steps li{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:10px 10px 10px 8px;border-radius:8px;cursor:pointer;border:1px solid transparent}
+.steps li .n{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.steps li.on{background:var(--paper);border-color:var(--rule)}
+.steps li.on .n{background:var(--ink);color:var(--card)}
+.steps li.done .n{background:var(--rule)}
+.steps .who{font-family:var(--serif);font-size:16.5px;font-weight:600;line-height:1.25}
+.steps .txt{font-size:14.5px;line-height:1.5;margin-top:2px;color:var(--ink)}
+.ctl{display:flex;gap:8px;margin:12px 0 4px}
+.ctl button{border:1px solid var(--ink);background:var(--card);border-radius:999px;padding:7px 16px;font-size:13.5px;cursor:pointer}
+.ctl button.go{background:var(--ink);color:var(--card)}
+.ctl button:disabled{opacity:.4;cursor:default}
+.foot{font-size:12.5px;line-height:1.55;color:var(--muted);margin:22px 0 0;max-width:62ch}
+</style>
+</head>
+<body>
+<header>
+  <h1>The Brain</h1>
+  <div class="seg" role="group" aria-label="How to explore">
+    <button id="m-parts" type="button" aria-pressed="true">Parts</button>
+    <button id="m-scenes" type="button" aria-pressed="false">Everyday moments</button>
+  </div>
+</header>
+<main>
+  <section id="fig" aria-label="3D model of the brain">
+    <div class="bar">
+      <span class="hint">Drag to turn it, scroll or pinch to zoom. It starts on its left side, face to the left.</span>
+      <div class="seg" role="group" aria-label="What the model shows">
+        <button id="v-surface" type="button" aria-pressed="true">Surface</button>
+        <button id="v-inside" type="button" aria-pressed="false">Deep inside</button>
+      </div>
+    </div>
+    <div id="stage">
+      <canvas id="brain" aria-label="3D model of the brain. Drag to turn it. The parts are also listed as buttons beside it."></canvas>
+      <div id="load">Loading the model…</div>
+    </div>
+    <p id="cap" aria-live="polite"></p>
+  </section>
+  <section id="panel" aria-live="polite"></section>
+</main>
+
+<script type="importmap">
+{ "imports": { "three": "./anatomy-assets/vendor/three/three.module.js", "three/addons/": "./anatomy-assets/vendor/three/addons/" } }
+</script>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+// Each part: where it is, its job in one line, what it handles, everyday moments that use it, and what damage shows.
+const PARTS=[
+ {id:"frontal", name:"Frontal lobe", c:"#e58a9b", deep:false, short:"planning, self-control, movement, speaking",
+  where:"Behind the forehead. The largest lobe, and the last to finish maturing (around the mid-twenties).",
+  job:"The part that decides. It plans ahead, weighs choices, holds back impulses and sends the orders that move your muscles.",
+  does:["Planning, judgement and solving problems","Self-control and holding a thought in mind","Starting every deliberate movement (the motor strip at its back edge)","Turning thoughts into spoken words (Broca's area, usually on the left)"],
+  when:["You want to snap at a rude driver, and you don't. That braking is the frontal lobe.","You plan a trip: book the flight first, then the hotel, then pack. Ordering the steps happens here.","You reach for a cup. The motor strip sends the command to your arm and fingers."],
+  hurt:"Injury here can change a person's character: more impulsive, less able to plan. Damage to Broca's area leaves someone knowing what they want to say but struggling to get the words out."},
+ {id:"parietal", name:"Parietal lobe", c:"#e9b872", deep:false, short:"touch, body position, sense of space",
+  where:"Top and back of the head, behind the frontal lobe.",
+  job:"The part that maps your body and the space around it. It receives touch, and it knows where your limbs are without looking.",
+  does:["Touch, pressure, pain and temperature","Knowing where your body parts are (body position)","Judging distance, direction and size","Numbers and simple arithmetic"],
+  when:["You find your keys in a bag by feel alone.","You walk through a doorway carrying a wide box and turn it without thinking.","You touch your nose with your eyes shut."],
+  hurt:"Damage on the right side can cause neglect: the person ignores the left half of the world, eating from only the right half of the plate, without noticing anything is missing."},
+ {id:"temporal", name:"Temporal lobe", c:"#86c5a4", deep:false, short:"hearing, understanding words, recognising things",
+  where:"On the side of the head, behind the temple and above the ear.",
+  job:"The part that makes sense of sound and puts names to things. It hears, understands speech and recognises faces and objects.",
+  does:["Hearing: pitch, loudness, rhythm","Understanding spoken and written words (Wernicke's area, usually on the left)","Recognising faces and objects","Smell, and storing knowledge about the world"],
+  when:["You pick out your own name across a noisy room.","You recognise a friend's face in a crowd before you can say why.","A song starts and you know it within two notes."],
+  hurt:"Damage to Wernicke's area leaves speech fluent but empty of meaning, and the person cannot follow what others say. Damage on the underside can remove the ability to recognise faces."},
+ {id:"occipital", name:"Occipital lobe", c:"#8fb4e3", deep:false, short:"sight",
+  where:"At the very back of the head, as far from the eyes as it can be.",
+  job:"The part that sees. The eyes only collect light; this lobe turns the signal into edges, colours, shapes and movement.",
+  does:["Detecting edges, shapes and colour","Following movement","Passing the picture on: 'what is it' to the temporal lobe, 'where is it' to the parietal lobe"],
+  when:["You read this sentence.","You judge whether a ball is coming toward you or going away.","You see stars after a knock to the back of the head: the lobe was jolted, not your eyes."],
+  hurt:"A stroke here can blind part of the field of view even though both eyes are perfectly healthy."},
+ {id:"cerebellum", name:"Cerebellum", c:"#b79ad9", deep:false, short:"balance, coordination, timing",
+  where:"Tucked under the back of the brain. About a tenth of the brain's volume, yet it holds most of its nerve cells.",
+  job:"The part that makes movement smooth. It compares what you meant to do with what your body is doing, and corrects the difference many times a second.",
+  does:["Balance and posture","Coordination and precise timing","Learning physical skills by practice","Fine-tuning speech and eye movements"],
+  when:["You ride a bicycle without thinking about staying upright.","You type, play piano or tie a shoelace quickly.","You walk a straight line. Alcohol dulls the cerebellum, which is why the roadside test works."],
+  hurt:"Damage does not paralyse. It makes movement clumsy: a wide, unsteady walk, a hand that overshoots, slurred speech."},
+ {id:"brainstem", name:"Brainstem", c:"#c9a28b", deep:false, short:"breathing, heartbeat, sleep and waking",
+  where:"The stalk joining the brain to the spinal cord. Three parts from top to bottom: midbrain, pons, medulla.",
+  job:"The part that keeps you alive. It runs the things you never have to think about, and every signal between brain and body passes through it.",
+  does:["Breathing, heart rate and blood pressure","Sleeping, waking and staying alert","Swallowing, coughing, sneezing, vomiting","Carrying all messages between the brain and the body"],
+  when:["You keep breathing all night while asleep.","You cough the instant water goes down the wrong way.","A sudden bang makes you jump before you know what it was."],
+  hurt:"Even small damage is dangerous, because breathing and heartbeat are controlled here."},
+ {id:"thalamus", name:"Thalamus", c:"#e0703a", deep:true, short:"the relay station for the senses",
+  where:"Dead centre of the brain, one egg-shaped half on each side.",
+  job:"The switchboard. Sight, sound, touch and taste all stop here first and are sent on to the right part of the surface. Smell is the only sense that skips it.",
+  does:["Relaying sight, hearing, touch and taste to the cortex","Deciding what gets through and what is filtered out","Helping set alertness and sleep"],
+  when:["You stop noticing the hum of the fridge. The thalamus has stopped passing it on.","You sleep through traffic but wake to your baby's cry.","You feel a tap on the shoulder: the signal went skin, spinal cord, thalamus, parietal lobe."],
+  hurt:"A stroke here can cause numbness, or burning pain with no injury, on the opposite side of the body. Damage to both halves can cause coma."},
+ {id:"hypothalamus", name:"Hypothalamus and pituitary", c:"#c2457a", deep:true, short:"hunger, thirst, temperature, hormones",
+  where:"Below the thalamus, about the size of an almond. The pea-sized pituitary gland hangs beneath it.",
+  job:"The thermostat. It keeps the body's inner conditions steady and tells the pituitary which hormones to release.",
+  does:["Hunger and thirst","Body temperature: shivering and sweating","The daily body clock","Stress, growth and sex hormones, through the pituitary"],
+  when:["You feel thirsty after salty food.","You shiver in the cold and sweat in the heat.","You get sleepy at about the same time each night, and jet lag is this clock being wrong."],
+  hurt:"Damage can upset appetite, temperature control, sleep and hormone levels all at once."},
+ {id:"hippocampus", name:"Hippocampus", c:"#2f8f83", deep:true, short:"making new memories, finding your way",
+  where:"Curled deep inside each temporal lobe. Named after the seahorse, which it resembles.",
+  job:"The part that files new memories. It records facts and events and keeps your mental map of places. Old memories are stored elsewhere.",
+  does:["Turning today's events into lasting memories","Remembering facts you have just learned","Building a mental map for finding your way","Replaying the day during sleep to fix it in place"],
+  when:["You remember where you parked this morning.","You learn a new colleague's name and still know it next week.","You find your way home by a route you took only once."],
+  hurt:"A patient known as H.M. had both removed in 1953. He kept his old memories and his intelligence, but could not form a new memory for the rest of his life. It is also one of the first areas affected in Alzheimer's disease."},
+ {id:"amygdala", name:"Amygdala", c:"#7a4fb5", deep:true, short:"fear, alarm, emotional memory",
+  where:"An almond-shaped cluster at the front tip of each hippocampus.",
+  job:"The alarm. It spots possible danger faster than conscious thought and marks emotional moments so they are remembered strongly.",
+  does:["Detecting threats and triggering fear","Reading emotion in other people's faces","Stamping memories with feeling, so they stick"],
+  when:["You jump back from a stick on the path before you see it is not a snake.","Your heart pounds before you speak in public.","You remember exactly where you were when you heard shocking news."],
+  hurt:"People with damage on both sides feel little fear and are poor at seeing fear in others' faces."},
+ {id:"basal", name:"Basal ganglia", c:"#3f6fb5", deep:true, short:"starting movements, habits, reward",
+  where:"A group of clusters deep under the surface, wrapped around the thalamus.",
+  job:"The gate for action. It lets the movement you want go ahead, holds back the ones you do not, and turns repeated actions into habits.",
+  does:["Starting and stopping movements smoothly","Blocking unwanted movements","Forming habits and routines","Learning from reward"],
+  when:["You drive home on a familiar route and barely remember the journey.","You brush your teeth in the same order every day without planning it.","You feel the pull to check your phone when it buzzes."],
+  hurt:"In Parkinson's disease the cells that supply it with dopamine die: movement becomes slow and hard to start, with a tremor at rest. In Huntington's disease the gate fails the other way, and movements happen that were never intended."},
+ {id:"callosum", name:"Corpus callosum", c:"#f0dcae", deep:true, short:"the bridge between the two halves",
+  where:"A thick arch of about 200 million nerve fibres joining the left and right halves of the brain.",
+  job:"The bridge. Each half of the brain controls the opposite side of the body, and this cable keeps the two halves informed of each other.",
+  does:["Sharing information between left and right halves","Coordinating the two hands","Joining the left and right halves of what you see"],
+  when:["You tie shoelaces or button a shirt, each hand doing a different job in step.","You name an object you are holding in your left hand: the feeling arrives on the right, the word is found on the left.","You clap in time."],
+  hurt:"When it is cut (once done to treat severe epilepsy), each half works alone: a person may be unable to name an object seen only by the right half of the brain, yet can pick it out by hand."}
+];
+const P=Object.fromEntries(PARTS.map(p=>[p.id,p]));
+
+// Everyday moments. Each step names the part(s) doing the work, in the order the work happens.
+const SCENES=[
+ {id:"glass", title:"A glass slips off the table and you catch it", steps:[
+   [["thalamus"],"The signal from your eyes arrives and is passed straight on to the back of the brain."],
+   [["occipital"],"You see it: an object, moving, falling."],
+   [["parietal"],"Works out where the glass is heading and where your hand is right now."],
+   [["frontal"],"The motor strip fires the order: arm out, fingers open."],
+   [["basal"],"Lets that one movement through and holds every other movement back."],
+   [["cerebellum"],"Corrects the reach in mid-air so your hand arrives at the right place at the right time."],
+   [["brainstem"],"Carries the commands down to the spinal cord and out to the arm. The whole thing took about a quarter of a second."]]},
+ {id:"horn", title:"A car horn blares right behind you", steps:[
+   [["brainstem"],"You flinch. The startle reflex runs through the brainstem before you are aware of any sound."],
+   [["thalamus"],"The sound is relayed onward, and a rough copy goes straight to the alarm."],
+   [["amygdala"],"Alarm: something loud and close. It reacts before you know what the sound is."],
+   [["hypothalamus"],"Orders adrenaline. Your heart pounds, your muscles tense, your breathing quickens."],
+   [["temporal"],"Now the sound is identified: a car horn."],
+   [["frontal"],"Judges the situation. The car is turning away, there is no danger, and it tells the alarm to stand down."]]},
+ {id:"bread", title:"You smell fresh bread and remember your grandmother's kitchen", steps:[
+   [["temporal"],"Smell is the one sense that skips the thalamus. It goes directly to the smell area on the inner side of the temporal lobe."],
+   [["amygdala"],"A warm feeling arrives before any picture does. Smell has a short path to emotion."],
+   [["hippocampus"],"Pulls the pieces of the old memory back together: the room, the person, the time of year."],
+   [["occipital","parietal"],"The areas that first saw the kitchen become active again, so you picture it."],
+   [["frontal"],"You realise what just happened, and decide to buy a loaf."]]},
+ {id:"cafe", title:"You chat with a friend in a noisy café", steps:[
+   [["thalamus"],"Passes on your friend's voice and turns down the clatter around you."],
+   [["temporal"],"Hears the sounds and turns them into words with meaning."],
+   [["frontal"],"Keeps your attention on one voice, chooses a reply and builds the sentence."],
+   [["callosum"],"Links the words, handled mostly on the left, with the tone of voice and humour, handled mostly on the right."],
+   [["cerebellum","brainstem"],"Time your tongue, lips, voice box and breath so the sentence comes out smoothly."]]},
+ {id:"bike", title:"You learn to ride a bicycle", steps:[
+   [["frontal"],"At first every action is deliberate: pedal, steer, look ahead. It is slow and tiring."],
+   [["parietal"],"Tracks where your body is and how far you are leaning."],
+   [["cerebellum"],"Notes every wobble and adjusts the next attempt. This is where practice pays off."],
+   [["basal"],"After enough repeats, the routine is taken over as a habit and no longer needs your attention."],
+   [["hippocampus"],"Remembers the day you learned. The skill itself is not kept here, which is why people with memory loss can still ride."]]},
+ {id:"lunch", title:"It is mid-afternoon and you skipped lunch", steps:[
+   [["hypothalamus"],"Detects that energy is running low and raises the feeling of hunger."],
+   [["brainstem"],"Receives signals from the empty stomach and passes them upward."],
+   [["basal"],"The reward system makes the doughnut on the counter look especially good."],
+   [["hippocampus"],"Reminds you there is a proper meal in the fridge at home."],
+   [["frontal"],"Weighs it up and makes the choice. When you are tired, this part loses more often."]]},
+ {id:"sleep", title:"You are asleep at 3 a.m.", steps:[
+   [["hypothalamus"],"The body clock set the time for sleep and keeps your temperature lowered."],
+   [["brainstem"],"Keeps you breathing and your heart beating, and relaxes your muscles so you do not act out dreams."],
+   [["thalamus"],"Shuts the gate on most sounds and touches so they do not wake you."],
+   [["hippocampus"],"Replays the day's events, passing them to the surface of the brain for long-term storage."],
+   [["amygdala","occipital"],"Active during dreams, which is why dreams are so visual and so emotional."]]}
+];
+
+const $=id=>document.getElementById(id), canvas=$("brain"), stage=$("stage"), panel=$("panel"), cap=$("cap");
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+
+// ---- the model: BodyParts3D meshes, one or two per part (left and right), packed in brain-assets/brain.bin
+let view="surface";
+const SURFACE=new Set(["frontal","parietal","temporal","occipital","other"]);   // what "Deep inside" turns to glass
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+const world=new THREE.Scene(), camera=new THREE.PerspectiveCamera(32,1,.05,20);
+camera.position.set(2.5,.25,0);
+world.add(new THREE.HemisphereLight(0xffffff,0x8a7a96,1.5));
+const sun=new THREE.DirectionalLight(0xffffff,1.9); sun.position.set(-.6,.9,1); camera.add(sun); world.add(camera);
+const controls=new OrbitControls(camera,canvas);
+controls.enablePan=false; controls.minDistance=1.2; controls.maxDistance=4.5; controls.target.set(0,.04,0); controls.update();
+let queued=false;
+function draw(){ if(queued) return; queued=true; requestAnimationFrame(()=>{ queued=false; renderer.render(world,camera); }); }
+controls.addEventListener("change",draw);
+new ResizeObserver(()=>{ const w=stage.clientWidth,h=stage.clientHeight; if(!w||!h) return;
+  renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); draw(); }).observe(stage);
+
+const meshes=[];      // every mesh, each with userData.part
+let lit=[];
+function paint(){
+  const focus=lit.length>0;
+  for(const m of meshes){
+    const id=m.userData.part, on=lit.includes(id), glass=view==="inside"&&SURFACE.has(id);
+    let o=1;
+    if(focus) o=on?1:(glass?.06:.14); else if(glass) o=.13;
+    if(id==="other"&&focus) o=Math.min(o,.08);
+    m.material.opacity=o; m.material.transparent=o<1; m.material.depthWrite=o===1; m.renderOrder=o<1?2:1;
+    m.material.emissive.setHex(on?0x2a1020:0x000000);
+    m.userData.solid=o===1;
+  }
+  draw();
+}
+(async function load(){
+  try{
+    const [idx,buf]=await Promise.all([fetch("brain-assets/brain.json").then(r=>r.json()), fetch("brain-assets/brain.bin").then(r=>r.arrayBuffer())]);
+    for(const d of idx.meshes){
+      const q=new Uint16Array(buf,d.v[0],d.v[1]*3), pos=new Float32Array(q.length);
+      for(let i=0;i<q.length;i++) pos[i]=q[i]/65535-.5;
+      const g=new THREE.BufferGeometry();
+      g.setAttribute("position",new THREE.BufferAttribute(pos,3));
+      g.setIndex(new THREE.BufferAttribute(d.u32?new Uint32Array(buf,d.i[0],d.i[1]):new Uint16Array(buf,d.i[0],d.i[1]),1));
+      g.computeVertexNormals();
+      const p=P[d.part];
+      const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:p?p.c:"#dccfd8",roughness:.7,metalness:0,side:THREE.DoubleSide}));
+      m.userData.part=d.part; world.add(m); meshes.push(m);
+    }
+    $("load").remove(); paint();
+  }catch(e){
+    console.error(e);
+    $("load").textContent="The 3D model could not be loaded. The parts are still listed beside it. (Opened straight from a file? It needs to be served over http.)";
+  }
+})();
+
+// picking: a click that was not a drag. Solid parts win over the glass ones in front of them.
+const ray=new THREE.Raycaster(), ndc=new THREE.Vector2();
+function partAt(e){
+  const r=canvas.getBoundingClientRect();
+  ndc.set((e.clientX-r.left)/r.width*2-1, -(e.clientY-r.top)/r.height*2+1);
+  ray.setFromCamera(ndc,camera);
+  const hits=ray.intersectObjects(meshes,false).filter(h=>h.object.userData.part!=="other");
+  const h=hits.find(h=>h.object.userData.solid)||hits[0];
+  return h?h.object.userData.part:null;
+}
+let down=null, hoverQ=false;
+canvas.addEventListener("pointerdown",e=>{ down=[e.clientX,e.clientY]; });
+canvas.addEventListener("pointerup",e=>{
+  if(!down) return; const moved=Math.hypot(e.clientX-down[0],e.clientY-down[1]); down=null;
+  if(moved<6){ const id=partAt(e); if(id) pick(id); }
+});
+canvas.addEventListener("pointermove",e=>{
+  if(e.pointerType!=="mouse"||e.buttons||hoverQ) return; hoverQ=true;
+  requestAnimationFrame(()=>{ hoverQ=false; const id=partAt(e); canvas.classList.toggle("point",!!id); caption(id); });
+});
+canvas.addEventListener("pointerleave",()=>{ canvas.classList.remove("point"); caption(null); });
+
+let mode="parts", sel=null, scene=null, step=0, timer=0, resting="";
+
+function caption(id){
+  const p=id&&P[id];
+  cap.innerHTML=p?`<b>${esc(p.name)}</b><span> · ${esc(p.short)}</span>`:resting;
+}
+function setView(v){
+  view=v; paint();
+  $("v-surface").setAttribute("aria-pressed",v==="surface"); $("v-inside").setAttribute("aria-pressed",v==="inside");
+}
+function light(ids){ lit=ids; paint(); }
+function chips(){
+  const row=deep=>PARTS.filter(p=>p.deep===deep).map(p=>
+    `<button class="chip" type="button" data-part="${p.id}" style="--c:${p.c}" aria-pressed="${sel===p.id}"><i></i>${esc(p.name)}</button>`).join("");
+  return `<p class="grp">On the surface</p><div class="chips">${row(false)}</div><p class="grp">Deep inside</p><div class="chips">${row(true)}</div>`;
+}
+function foot(){
+  return `<p class="foot">The model is real anatomy: BodyParts3D, © The Database Center for Life Science, licensed under CC Attribution 4.0 International. Most parts exist as a pair, one in each half of the brain. No part works alone: every task uses several of them together, and the brain uses all of itself, not a tenth.</p>`;
+}
+
+// ---- parts
+function renderParts(){
+  const p=sel&&P[sel];
+  let h="";
+  if(!p){
+    h+=`<p class="lead">The brain weighs about 1.4 kg and holds some 86 billion nerve cells. Different regions do different work. Pick one on the model or below to see what it does and when you use it.</p>`+chips();
+    resting="Pick a part of the brain, on the model or in the list."; light([]);
+  }else{
+    h+=`<div style="--c:${p.c}"><h2>${esc(p.name)}</h2><p class="job">${esc(p.job)}</p><p class="where">${esc(p.where)}</p>
+      <h3>What it handles</h3><ul class="does">${p.does.map(d=>`<li>${esc(d)}</li>`).join("")}</ul>
+      <h3>You are using it when</h3><ul class="when">${p.when.map(d=>`<li>${esc(d)}</li>`).join("")}</ul>
+      <h3>When it is damaged</h3><p class="hurt">${esc(p.hurt)}</p></div><hr>`+chips();
+    resting=`<b>${esc(p.name)}</b><span> · ${esc(p.short)}</span>`; light([p.id]);
+  }
+  panel.innerHTML=h+foot(); caption(null);
+}
+function pick(id){
+  if(mode!=="parts"){ setMode("parts",true); }
+  sel=id; const p=P[id];
+  if(p.deep) setView("inside"); else if(id!=="brainstem"&&id!=="cerebellum") setView("surface");
+  renderParts(); panel.scrollTop=0;
+}
+
+// ---- everyday moments
+function stop(){ clearInterval(timer); timer=0; }
+function renderScenes(){
+  let h=`<p class="lead">Pick a moment. The parts of the brain doing the work light up one after another.</p>`;
+  h+=SCENES.map(s=>`<button class="pick" type="button" data-scene="${s.id}" aria-pressed="${scene===s.id}">${esc(s.title)}</button>`).join("");
+  const s=SCENES.find(x=>x.id===scene);
+  if(s){
+    h+=`<hr><h2 id="stitle">${esc(s.title)}</h2>
+      <div class="ctl"><button type="button" id="prev" ${step===0?"disabled":""}>Back</button>
+      <button type="button" id="next" class="go" ${step>=s.steps.length-1?"disabled":""}>Next step</button>
+      <button type="button" id="play">${timer?"Pause":"Play all"}</button></div>
+      <ol class="steps">${s.steps.map(([ids,txt],i)=>`<li data-step="${i}" class="${i===step?"on":i<step?"done":""}"><span class="n">${i+1}</span>
+        <span><span class="who">${ids.map(k=>esc(P[k].name)).join(" and ")}</span><div class="txt">${esc(txt)}</div></span></li>`).join("")}</ol>`;
+    const ids=s.steps[step][0];
+    light(ids); resting=`<b>${ids.map(k=>esc(P[k].name)).join(" and ")}</b><span> · step ${step+1} of ${s.steps.length}</span>`;
+  }else{ light([]); resting="Pick a moment on the right."; }
+  panel.innerHTML=h+foot(); caption(null);
+}
+function go(i){
+  const s=SCENES.find(x=>x.id===scene); if(!s) return;
+  step=Math.max(0,Math.min(s.steps.length-1,i));
+  if(step>=s.steps.length-1) stop();
+  renderScenes();
+  const li=panel.querySelector(".steps li.on"); if(li&&li.scrollIntoView) li.scrollIntoView({block:"nearest"});
+}
+
+function setMode(m,quiet){
+  mode=m; stop();
+  $("m-parts").setAttribute("aria-pressed",m==="parts"); $("m-scenes").setAttribute("aria-pressed",m==="scenes");
+  if(m==="scenes"){ setView("inside"); renderScenes(); } else if(!quiet){ setView(sel&&P[sel].deep?"inside":"surface"); renderParts(); }
+  panel.scrollTop=0;
+}
+
+panel.addEventListener("click",e=>{
+  const t=e.target.closest("[data-part],[data-scene],[data-step],#prev,#next,#play"); if(!t) return;
+  if(t.dataset.part){ pick(t.dataset.part); return; }
+  if(t.dataset.scene){ stop(); scene=t.dataset.scene; step=0; renderScenes();
+    const st=$("stitle"); if(st&&st.scrollIntoView) st.scrollIntoView({block:"start"}); return; }
+  if(t.dataset.step){ stop(); go(+t.dataset.step); return; }
+  if(t.id==="prev"){ stop(); go(step-1); }
+  else if(t.id==="next"){ stop(); go(step+1); }
+  else if(t.id==="play"){
+    if(timer){ stop(); renderScenes(); return; }
+    const s=SCENES.find(x=>x.id===scene); if(step>=s.steps.length-1) step=0;
+    timer=setInterval(()=>go(step+1),3200); renderScenes();
+  }
+});
+$("m-parts").onclick=()=>setMode("parts"); $("m-scenes").onclick=()=>setMode("scenes");
+$("v-surface").onclick=()=>setView("surface"); $("v-inside").onclick=()=>setView("inside");
+renderParts();
+</script>
+</body>
+</html>

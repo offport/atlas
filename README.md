@@ -25,7 +25,6 @@
 | 🪙 | **The Story of Money** | Scroll through 5,000 years of money, from barter and cowrie shells to coins, paper, the gold standard, plastic and code, with each kind compared for carrying, lasting and trust. |
 | 🧩 | **16 Personality Types** | The sixteen Myers‑Briggs types: flip four switches to build a type, tap any figure to meet it, and see how common each one is. |
 | 𓂀 | **The Pharaohs** | Three thousand years on the Nile: the timeline, the pharaohs, Giza and the Sphinx, with every claim tagged as confirmed, likely, hypothesis, no evidence or open. |
-| ☪️ | **The Story of Islam** | A scrolling timeline from Adam to today, prophet by prophet and century by century, with every entry labelled by where the knowledge comes from. |
 
 ### Screenshots
 

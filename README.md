@@ -6,6 +6,8 @@
 
 **A small library of things worth understanding.** Atlas is a tabbed hub of self‑contained, interactive pages — each one explores a single topic, and keeps its own look. Open one in a tab, play with it, and switch between them freely.
 
+**Live → https://offport.github.io/atlas/**
+
 ### Topics
 
 | | Topic | What it does |
@@ -24,6 +26,18 @@
 | 🧩 | **16 Personality Types** | The sixteen Myers‑Briggs types: flip four switches to build a type, tap any figure to meet it, and see how common each one is. |
 | 𓂀 | **The Pharaohs** | Three thousand years on the Nile: the timeline, the pharaohs, Giza and the Sphinx, with every claim tagged as confirmed, likely, hypothesis, no evidence or open. |
 | ☪️ | **The Story of Islam** | A scrolling timeline from Adam to today, prophet by prophet and century by century, with every entry labelled by where the knowledge comes from. |
+
+### Screenshots
+
+The hub: every topic is a card, and each one opens in its own tab along the top.
+
+<p><img src="screenshots/hub.png" width="640" alt="The Atlas hub: topic cards under a row of tabs"> <img src="screenshots/phone.png" width="213" alt="The hub at phone width"></p>
+
+| | |
+|---|---|
+| <img src="screenshots/solar-system.png" alt="Solar System: the planets on their orbits for today's date"><br><sub>Solar System, with the planets where they are today</sub> | <img src="screenshots/earth.png" alt="Earth: the 3D globe with clouds and city lights"><br><sub>Earth, with clouds, city lights and the seasons</sub> |
+| <img src="screenshots/countries.png" alt="Countries Atlas: the world map coloured by region beside the country list"><br><sub>Countries Atlas, searchable and filterable</sub> | <img src="screenshots/periodic.png" alt="Periodic Table: all 118 elements coloured by family"><br><sub>Periodic Table; click an element for its atom in 3D</sub> |
+| <img src="screenshots/brain.png" alt="The Brain: a 3D brain with its regions coloured and listed"><br><sub>The Brain, part by part</sub> | <img src="screenshots/big-bang.png" alt="Big Bang to Today: the stretched timeline"><br><sub>Big Bang to Today, 13.8 billion years on one timeline</sub> |
 
 ### Running it
 

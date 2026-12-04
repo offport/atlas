@@ -6,7 +6,7 @@
 
 **A small library of things worth understanding.** Atlas is a tabbed hub of self‑contained, interactive pages — each one explores a single topic, and keeps its own look. Open one in a tab, play with it, and switch between them freely.
 
-**Live → https://offport.github.io/atlas/**
+**Live → https://offport.github.io/Atlas/**
 
 ### Topics
 
